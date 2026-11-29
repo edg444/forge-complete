@@ -491,6 +491,19 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+### 2026-11-28, fifty-first deploy (desktop, Android, GitHub) - Exclude Funny Cards removed; upstream merge
+
+- **Exclude Funny Cards is gone** (the setting, `FPref.EXCLUDE_FUNNY_CARDS`, `StaticData.isFunnyCard`,
+  `PaperCardPredicates.NOT_FUNNY`, `CardEdition.getEternalCards()`, `DeckgenUtil.randomDeckCards()` and
+  `ExcludeFunnyCardsTest`). Upstream's Excluded Sets list has a Funny print tag (#13079) that covers the Un-cards.
+  Exclude The List stays.
+- **Upstream merge** (6 commits, 2 conflicts): AI mulligan and fixes (#13098, #13111), a NonEnglish print tag
+  (#13107), Arzakon for Adventure Shandalar, a server-watcher fix, GitHub Actions updates. AiAttackController keeps
+  the fork's `SelfGrantedKeywords.asAttacking` blocker check and adds upstream's blockers removed by an attack trigger
+  (Phelia); AiController's rollout veto list keeps `NeedsToPlayCriteriaNotMet` and adds upstream's `WouldBeRecast`.
+- The uncommitted mobile Rogue Commander port (worktree `Forge-Fork-roguemobile`, branch `rogue-mobile`) was dropped
+  for upstream's own mobile port (#13023); a patch of it is on the Desktop as `rogue-mobile-2026-11-24.patch`.
+
 ### 2026-11-27, fiftieth deploy (desktop, Android, GitHub) - Planar Conquest on desktop, upstream merges
 
 - **Planar Conquest on desktop** (branch `conquest-desktop`): upstream only ever built the mode's screens for
@@ -1192,7 +1205,7 @@ off, a human plays through the prompts of phases 1 and 2).
   checks) saw `{0}`. Bombardment changes every card you own off the battlefield, so the whole hand stayed marked
   once it ended. The `{0}` part is now replaced. Upstream has the same code. Test: `BombardmentTest.afterTheTurnCardsCostWhatTheyDidAndArentHighlighted`.
 
-- **Setting: Exclude Funny Cards** (`FPref.EXCLUDE_FUNNY_CARDS`, off by default; desktop Preferences and mobile
+- **Setting: Exclude Funny Cards** (removed 2026-11-28, fifty-first deploy) (`FPref.EXCLUDE_FUNNY_CARDS`, off by default; desktop Preferences and mobile
   Settings, under Random Deck Generation, next to Exclude The List). Random decks and Full card pool draft and sealed
   packs leave out Un-cards. A card is one when every printing of it is acorn-stamped, or from a silver-bordered or
   Funny-type set (the Un-sets, Heroes of the Realm, Ponies: The Galloping, HasCon, Happy Holidays, Celebration
