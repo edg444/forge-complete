@@ -451,8 +451,6 @@ public final class CardEdition implements Comparable<CardEdition> {
     public DraftType getDraftType() { return draftType; }
 
     public List<EditionEntry> getCards() { return cardMap.get(EditionSectionWithCollectorNumbers.CARDS.getName()); }
-    // fork: StaticData.isFunnyCard keeps an Un-set's [eternal] cards out of the Un-cards
-    public List<EditionEntry> getEternalCards() { return cardMap.get(EditionSectionWithCollectorNumbers.ETERNAL.getName()); }
     public List<EditionEntry> getRebalancedCards() { return cardMap.get(EditionSectionWithCollectorNumbers.REBALANCED.getName()); }
     public List<EditionEntry> getObtainableCards() { 
         List<EditionEntry> allCards = new ArrayList<>(getAllCardsInSet());

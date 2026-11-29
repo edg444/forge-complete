@@ -55,16 +55,12 @@ public enum LimitedPoolType {
     }
 
     /**
-     * Packs for a Full card pool draft or sealed: every printing, less The List's and the Un-cards when the
-     * preferences say so.
+     * Packs for a Full card pool draft or sealed: every printing, less The List's when the preference says so.
      */
     public static IUnOpenedProduct fullCardpoolBooster() {
         Predicate<PaperCard> filter = null;
         if (FModel.getPreferences().getPrefBoolean(FPref.EXCLUDE_THE_LIST)) {
             filter = PaperCardPredicates.NOT_ON_THE_LIST;
-        }
-        if (FModel.getPreferences().getPrefBoolean(FPref.EXCLUDE_FUNNY_CARDS)) {
-            filter = filter == null ? PaperCardPredicates.NOT_FUNNY : filter.and(PaperCardPredicates.NOT_FUNNY);
         }
         if (filter != null) {
             return new UnOpenedProduct(SealedTemplate.genericDraftBooster, filter);
