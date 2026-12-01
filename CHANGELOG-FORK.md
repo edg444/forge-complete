@@ -491,6 +491,8 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+### 2026-11-30, fifty-second deploy (desktop, Android, GitHub) - Nissa, planeswalker attacks, deck races; upstream merge
+
 - **AI: Nissa, Genesis Mage's +2 stopped untapping the same two untapped lands.** Two causes. When the ability was
   played, each untargeted part was asked for targets as "mandatory", and with no tapped land UntapAi fell back to its
   best untapped ones; an "up to" untap (`TargetMin$ 0`) now takes no targets there. And Flat MC picked the play with
@@ -506,6 +508,14 @@ off, a human plays through the prompts of phases 1 and 2).
   its "may draw" confirmation, and Flat MC draw plays via ComboGuard) when every opponent can be decked, the furthest
   is within 10 cards of empty, and the draw turns a race the AI wins into one it loses. It doesn't apply while the
   AI's life is in danger on the board.
+- **Upstream merge** (31 commits, 10 conflicts): Banned and Restricted for November 30, 2026, 16 card and rules
+  fixes (#13133), loop planners for more AI combos (#13117), a Borderless Fullscreen display mode (#12981), a card
+  grid in dialog prompts (#13114), experimental Rogue Codex commanders (#13146), copy, UnlessCost and state-based
+  action fixes. AiCardMemory keeps the fork's `KEPT_ON_TOP` next to upstream's `PLANNED_FETCHES`; CharmAi and
+  `PlayerControllerAi.chooseModeForAbility` take upstream's untap-mode choice after the fork's Judge check;
+  ChangeZoneEffect and `PlayerControllerHuman.confirmAction` take upstream's affected-cards prompt with the fork's
+  OptionalPrompt and Judge decline check. Charred Foyer, Hoarding Dragon, See Beyond, Tevesh Szat and Uro take
+  upstream's script fixes with the fork's Scryfall wording.
 
 ### 2026-11-28, fifty-first deploy (desktop, Android, GitHub) - Exclude Funny Cards removed; upstream merge
 
