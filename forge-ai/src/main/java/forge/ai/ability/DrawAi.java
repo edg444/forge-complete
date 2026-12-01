@@ -23,6 +23,7 @@ import java.util.Map;
 import forge.ai.*;
 import forge.ai.simulation.AiCardLists;
 import forge.ai.simulation.AlurenPlan;
+import forge.ai.simulation.DeckRaceGuard;
 import forge.ai.simulation.DoomsdayPile;
 import forge.ai.simulation.LifeDrawGuard;
 import forge.game.Game;
@@ -516,6 +517,9 @@ public class DrawAi extends SpellAbilityAi {
                         aiTarget = false;
                     }
                 }
+                if (aiTarget && !mandatory && !drawback && DeckRaceGuard.losesRace(ai, numCards)) {
+                    aiTarget = false;
+                }
 
                 if (loseLife != null && ai.canLoseLife()) {
                     if (numCards >= ai.getLife() + 5) {
@@ -630,6 +634,9 @@ public class DrawAi extends SpellAbilityAi {
                 // Don't deck yourself
                 return false;
             }
+            if (!drawback && DeckRaceGuard.losesRace(ai, numCards)) {
+                return false;
+            }
 
             if (computerHandSize + numCards > computerMaxHandSize
                     && !AlurenPlan.digging(ai)) {
@@ -679,7 +686,7 @@ public class DrawAi extends SpellAbilityAi {
         int numCards = sa.hasParam("NumCards") ? AbilityUtils.calculateAmount(sa.getHostCard(), sa.getParam("NumCards"), sa) : 1;
         // AI shouldn't mill itself
         if (numCards < player.getZone(ZoneType.Library).size())
-            return true;
+            return !DeckRaceGuard.losesRace(player, numCards);
         // except it has Laboratory Maniac
         return player.isCardInPlay("Laboratory Maniac");
     }

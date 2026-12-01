@@ -82,6 +82,37 @@ public class UntapAi extends SpellAbilityAi {
         return new AiAbilityDecision(0, AiPlayDecision.MissingNeededCards);
     }
 
+    /**
+     * An "up to N" untap in a play the AI has chosen (Nissa, Genesis Mage's +2): its own permanents that are untapped
+     * already are dropped as targets and the room is filled with its tapped ones, best first. Flat Monte Carlo picks
+     * such a play with whatever targets its rollouts tried, and to them untapping two untapped lands looks the same as
+     * untapping two tapped ones.
+     */
+    public static void settleUpToTargets(final Player ai, final SpellAbility play) {
+        for (SpellAbility a = play; a != null; a = a.getSubAbility()) {
+            if (a.getApi() != ApiType.Untap || !a.usesTargeting() || a.getMinTargets() != 0 || a.isCurse()) {
+                continue;
+            }
+            for (final Card c : new CardCollection(a.getTargets().getTargetCards())) {
+                if (!c.isTapped() && ai.equals(c.getController())) {
+                    a.getTargets().remove(c);
+                }
+            }
+            final CardCollection tapped = CardLists.filter(
+                    CardLists.getTargetableCards(ai.getCardsIn(ZoneType.Battlefield), a), CardPredicates.TAPPED);
+            tapped.removeAll(a.getTargets().getTargetCards());
+            while (a.canAddMoreTarget() && !tapped.isEmpty()) {
+                final Card c = CardLists.getNotType(tapped, "Creature").isEmpty()
+                        ? ComputerUtilCard.getBestCreatureAI(tapped) : ComputerUtilCard.getMostExpensivePermanentAI(tapped);
+                if (c == null) {
+                    break;
+                }
+                tapped.remove(c);
+                a.getTargets().add(c);
+            }
+        }
+    }
+
     /** For the simulation, which does not go through checkApiLogic: an untap of the card itself that is not worth its cost. */
     public static boolean isPointlessSelfUntap(final Player ai, final SpellAbility sa) {
         if (sa.getApi() != ApiType.Untap || sa.usesTargeting()) {
@@ -138,6 +169,12 @@ public class UntapAi extends SpellAbilityAi {
         } else if (untapPrefTargeting(ai, sa, mandatory)) {
             return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
         } else if (mandatory) {
+            // "up to" targets (Nissa, Genesis Mage): none is a legal choice, and untapping what is untapped already does
+            // nothing. Forcing a target here untapped the same two untapped lands every turn.
+            if (sa.getMinTargets() == 0) {
+                sa.resetTargets();
+                return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+            }
             // not enough preferred targets, but mandatory so keep going:
             if (untapUnpreferredTargeting(sa, mandatory)) {
                 return new AiAbilityDecision(50, AiPlayDecision.MandatoryPlay);

@@ -1092,6 +1092,35 @@ public class AiAttackController {
         return prefDefender;
     }
 
+    /**
+     * How many of the possible blockers the defending player can spend on the attackers of a planeswalker, when the
+     * attackers still to be assigned go at the player: blocks that keep the player alive come first. Counting every
+     * blocker against the planeswalker sent five 7/7s (Gigantomancer) at a 4-loyalty planeswalker and none at the player.
+     */
+    private int blockersFreeForPlaneswalker(final List<Card> rest, final Combat combat) {
+        if (defendingOpponent == null || !defendingOpponent.canLoseLife()) {
+            return this.blockers.size();
+        }
+        final List<Integer> blockable = new ArrayList<>();
+        int total = 0;
+        for (final Card attacker : rest) {
+            if (!canAttackWrapper(attacker, defendingOpponent)) {
+                continue;
+            }
+            final int dmg = ComputerUtilCombat.damageIfUnblocked(attacker, defendingOpponent, combat, false);
+            total += dmg;
+            if (CombatUtil.canBeBlocked(attacker, this.blockers, combat)) {
+                blockable.add(dmg);
+            }
+        }
+        blockable.sort(Collections.reverseOrder());
+        int needed = 0;
+        while (total >= defendingOpponent.getLife() && needed < blockable.size()) {
+            total -= blockable.get(needed++);
+        }
+        return Math.max(0, this.blockers.size() - needed);
+    }
+
     final boolean LOG_AI_ATTACKS = false;
 
     /**
@@ -1651,20 +1680,27 @@ public class AiAttackController {
 
                         // check if attackers are enough to finish the attacked planeswalker
                         if (i < left.size() - 1 && defender instanceof Card card) {
-                            final int blockNum = this.blockers.size();
+                            final int blockNum = blockersFreeForPlaneswalker(left.subList(i + 1, left.size()), combat);
                             int attackNum = 0;
                             int damage = 0;
+                            int killers = 0;
                             List<Card> attacking = combat.getAttackersOf(defender);
                             CardLists.sortByPowerDesc(attacking);
+                            final int toKill = ComputerUtilCombat.getDamageToKill(card, true);
                             for (Card atta : attacking) {
+                                final int dmg = ComputerUtilCombat.damageIfUnblocked(atta, defender, null, false);
+                                if (dmg >= toKill) {
+                                    killers++;
+                                }
                                 if (attackNum >= blockNum || !CombatUtil.canBeBlocked(atta, this.blockers, combat)) {
-                                    damage += ComputerUtilCombat.damageIfUnblocked(atta, defender, null, false);
+                                    damage += dmg;
                                 } else {
                                     attackNum++;
                                 }
                             }
-                            // if enough damage: switch to next planeswalker
-                            if (damage >= ComputerUtilCombat.getDamageToKill(card, true)) {
+                            // if enough damage: switch to next planeswalker. Two attackers that each kill it alone are
+                            // enough too: every further one is a body the player doesn't have to block
+                            if (damage >= toKill || killers >= 2) {
                                 break;
                             }
                         }

@@ -1989,6 +1989,11 @@ public class AiController {
                 SimAudit.checkpoint(game, player);
             }
             final List<SpellAbility> chosen = chooseSpellAbilityToPlayImpl();
+            if (chosen != null) {
+                for (final SpellAbility sa : chosen) {
+                    forge.ai.ability.UntapAi.settleUpToTargets(player, sa);
+                }
+            }
             if (SimAudit.ENABLED) {
                 SimAudit.afterChoice(game, player, chosen);
             }

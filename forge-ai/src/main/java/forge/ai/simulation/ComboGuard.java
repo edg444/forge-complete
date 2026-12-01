@@ -159,6 +159,10 @@ public final class ComboGuard {
         if (LifeDrawGuard.reckless(ai, sa, plan)) {
             return "life-draw-reckless";
         }
+        // a draw spell or ability that runs the AI out of cards before an opponent who is about to deck out
+        if (sa.getApi() == ApiType.Draw && DeckRaceGuard.losesRace(ai, DeckRaceGuard.ownDraws(ai, sa))) {
+            return "loses-deck-race";
+        }
         // Void Mirror and Chalice of the Void (anyone's) counter spells: a free spell is countered by either of them
         final String walled = counterWall(ai, sa, host);
         if (walled != null) {
