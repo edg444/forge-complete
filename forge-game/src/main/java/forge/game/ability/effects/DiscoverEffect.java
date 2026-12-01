@@ -1,5 +1,7 @@
 package forge.game.ability.effects;
 
+import forge.game.player.PlayerController;
+import java.util.Collections;
 import forge.game.Game;
 import forge.game.ability.AbilityKey;
 import forge.game.ability.AbilityUtils;
@@ -83,6 +85,7 @@ public class DiscoverEffect extends SpellAbilityEffect {
             Map<String, Object> params = new HashMap<>();
             params.put("Card", found);
             if (found != null) {
+                params.putAll(PlayerController.affectedCardsParams(Collections.singletonList(found)));
                 String prompt = Localizer.getInstance().getMessage("lblDiscoverChoice",
                         found.getTranslatedName());
                 final Zone origin = found.getZone();

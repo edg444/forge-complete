@@ -285,6 +285,11 @@ public class GameAction {
         // this move, so no replacement effects, zone-change triggers, or "entered/left this turn" records
         final boolean unnoticed = params != null && params.containsKey(AbilityKey.Unnoticed);
 
+        // CR 800.4a objects owned by a player who left the game stay out of it
+        if (c.getOwner() != null && !c.getOwner().isInGame()) {
+            return c;
+        }
+
         // Rule 111.8: A token that has left the battlefield can't move to another zone
         if (!c.isSpell() && c.isToken() && !fromBattlefield && zoneFrom != null && !zoneFrom.is(ZoneType.Stack)
                 && (cause == null || !(cause instanceof SpellPermanent || cause.isCastFaceDown()) || !cause.isCastFromPlayEffect())
@@ -2156,9 +2161,13 @@ public class GameAction {
 
         for (int q = 0; q < 9; q++) {
             boolean checkAgain = false;
-            CardCollection cardsToUpdateLKI = new CardCollection();
 
             checkStaticAbilities(false, affectedCards, CardCollection.EMPTY);
+
+            if (performedSBA) {
+                // CR 704.3 each check is a new event, look back to the result of the previous one
+                game.copyLastState();
+            }
 
             CardZoneTable table = new CardZoneTable(game.getLastStateBattlefield(), game.getLastStateGraveyard());
             Map<AbilityKey, Object> mapParams = AbilityKey.newMap();
@@ -2284,10 +2293,7 @@ public class GameAction {
                     noRegCreats.add(c);
                     checkAgainCard = true;
                 }
-                if (checkAgainCard) {
-                    cardsToUpdateLKI.add(c);
-                    checkAgain = true;
-                }
+                checkAgain |= checkAgainCard;
             }
             for (Card u : unAttachList) {
                 u.unattachFromEntity(u.getEntityAttachedTo());
@@ -2376,10 +2382,6 @@ public class GameAction {
 
             if (game.getCombat() != null) {
                 game.getCombat().removeAbsentCombatants();
-            }
-
-            for (final Card c : cardsToUpdateLKI) {
-                game.updateLastStateForCard(c);
             }
 
             if (checkAgain) {
@@ -3045,6 +3047,12 @@ public class GameAction {
         if (params != null) {
             runParams.putAll(params);
         }
+        // triggers are tested after the card has moved
+        Card destroyedLKI = null;
+        if (params != null && params.get(AbilityKey.LastStateBattlefield) instanceof CardCollectionView lastState) {
+            destroyedLKI = lastState.get(c);
+        }
+        runParams.put(AbilityKey.CardLKI, destroyedLKI != null ? destroyedLKI : CardCopyService.getLKICopy(c));
         game.getTriggerHandler().runTrigger(TriggerType.Destroyed, runParams, false);
 
         final Card sacrificed = sacrificeDestroy(c, sa, params);

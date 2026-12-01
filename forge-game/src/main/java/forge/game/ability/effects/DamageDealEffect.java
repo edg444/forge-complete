@@ -9,6 +9,7 @@ import org.apache.commons.lang3.StringUtils;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 
+import forge.game.player.PlayerController;
 import forge.game.Game;
 import forge.game.GameEntity;
 import forge.game.GameEntityCounterTable;
@@ -213,7 +214,7 @@ public class DamageDealEffect extends DamageBaseEffect {
             Player decider = Iterables.getFirst(AbilityUtils.getDefinedPlayers(hostCard, sa.getParam("OptionalDecider"), sa), null);
             final Card cardToShow = tgts.size() == 1 && tgts.get(0) instanceof Card ? (Card) tgts.get(0) : null;
             if (decider != null && !decider.getController().confirmAction(sa, null,
-                    Localizer.getInstance().getMessage("lblDoyouWantDealTargetDamageToTarget", dmg, tgts), cardToShow, null)) {
+                    Localizer.getInstance().getMessage("lblDoyouWantDealTargetDamageToTarget", dmg, tgts), cardToShow, PlayerController.affectedCardsParams(tgts))) {
                 return;
             }
         }
