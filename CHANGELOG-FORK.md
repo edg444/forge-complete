@@ -491,6 +491,23 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+### 2026-12-08, fifty-third deploy (desktop, Android, GitHub) - upstream merge
+
+- **Upstream merge** (82 commits, 20 conflicting files): Duel Commander (#12090), a DualCardBox prompt that replaces
+  the desktop's ListCardArea arrange window (#10719), font selection on desktop and mobile (#13202), Flat MC and AI
+  fixes (Devour #13071, aristocrat outlets #13070, untap-all spells #13228, Repurposing Bay, Glissa Sunseeker),
+  negative maximum hand size, new Duelist puzzles, Adventure map and Rogue Commander updates.
+  - Kept from the fork: `ListCardArea` (Hot Fix's timed arrangement still uses it), so `GuiChoose` keeps
+    `oneInTime`/`rearrangeInTime` and drops only `manipulateCardList`; the Sterling Keykeeper check moves into
+    upstream's `AiAttackController.holdsBackForTapAbility`; the fork's own `PhaseHandler.discardToMaximumHandSize`
+    takes upstream's negative-hand-size fix; UntapAllAi keeps the Battle Cry timing and casts untap-all spells
+    without a sub-ability; `FontCharacters` adds the infinity sign the fork's FSkinFont used to add; the commander
+    color identity checks both the fork's college/faction choice and upstream's wild-card color.
+  - Both sides kept: AiController (CardFlowTiming and Main 2 guards, then the SacAndUpgrade plan), ActivationGuard,
+    CardProperty (`IsPartner`, `NoOtherCommanderCastFromCommandZone`), SimulateMatch (Archenemy, Duel Commander),
+    the Format lists (Duel Commander joins the commander types), Two-Headed Giant also unchecks Duel Commander.
+  - Carrion Feeder, Grist, Mardu Siegebreaker take upstream's script fixes with the fork's Scryfall wording.
+
 ### 2026-11-30, fifty-second deploy (desktop, Android, GitHub) - Nissa, planeswalker attacks, deck races; upstream merge
 
 - **AI: Nissa, Genesis Mage's +2 stopped untapping the same two untapped lands.** Two causes. When the ability was
