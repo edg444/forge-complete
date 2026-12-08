@@ -68,6 +68,7 @@ public enum TrackableProperty {
     IsCommander(TrackableTypes.BooleanType),
     IsRingBearer(TrackableTypes.BooleanType),
     CommanderAltType(TrackableTypes.StringType),
+    LockedInCommandZone(TrackableTypes.BooleanType),
     Damage(TrackableTypes.IntegerType),
     AssignedDamage(TrackableTypes.IntegerType),
     LethalDamage(TrackableTypes.IntegerType),

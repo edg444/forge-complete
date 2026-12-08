@@ -949,6 +949,7 @@ public class VLobby implements ILobbyView {
         case Commander:
         case Oathbreaker:
         case TinyLeaders:
+        case DuelCommander:
         case Brawl:
             decksFrame.add(getDeckChooser(playerWithFocus), "grow, push");
             break;
@@ -1361,6 +1362,11 @@ public class VLobby implements ILobbyView {
                 forCommander = true;
                 deckType = iSlot == 0 ? DeckType.TINY_LEADERS_DECK : DeckType.RANDOM_CARDGEN_COMMANDER_DECK;
                 prefKey = FPref.TINY_LEADER_DECK_STATES[iSlot];
+                break;
+            case DuelCommander:
+                forCommander = true;
+                deckType = iSlot == 0 ? DeckType.COMMANDER_DECK : DeckType.RANDOM_CARDGEN_COMMANDER_DECK;
+                prefKey = FPref.COMMANDER_DECK_STATES[iSlot];
                 break;
             case Oathbreaker:
                 forCommander = true;

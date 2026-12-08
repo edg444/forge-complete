@@ -16,12 +16,18 @@ import forge.game.spellability.SpellAbility;
 import forge.game.zone.ZoneType;
 
 public class UntapAllAi extends SpellAbilityAi {
+    // Runs inside SpellAbilityAi.canPlay, so restrictions, phase/AILogic, runaway, cost (willPayCosts) and condition checks still apply
     @Override
-    protected AiAbilityDecision canPlay(Player aiPlayer, SpellAbility sa) {
+    protected AiAbilityDecision checkApiLogic(Player aiPlayer, SpellAbility sa) {
         final Card source = sa.getHostCard();
 
         final AbilitySub abSub = sa.getSubAbility();
         final PhaseHandler ph = source.getGame().getPhaseHandler();
+        if (abSub == null && !sa.isSpell()) {
+            // activated abilities without a sub-ability (e.g. Beledros Witherbloom, Patron of the Orochi) keep the
+            // previous behavior: they need a strategic evaluation, not just "at least one matching permanent is tapped"
+            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
         if (abSub != null && ApiType.AddPhase == abSub.getApi() && ph.getPhase().isBefore(PhaseType.COMBAT_END)) {
             return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         }
@@ -44,7 +50,7 @@ public class UntapAllAi extends SpellAbilityAi {
             return mine.size() >= 2 || abSub != null ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
                     : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         }
-        return abSub != null ? new AiAbilityDecision(100, AiPlayDecision.WillPlay) : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        return new AiAbilityDecision(100, AiPlayDecision.WillPlay); // a spell without a sub-ability too (Dramatic Reversal)
     }
 
     @Override

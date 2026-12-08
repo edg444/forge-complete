@@ -1441,6 +1441,10 @@ public class GameAction {
     }
     /** Into one particular library of its owner's (Split Screen). */
     public final Card moveToLibrary(Card c, final PlayerZone library, int libPosition, SpellAbility cause, Map<AbilityKey, Object> params) {
+        // reordering within the library (Ponder, scry): where the card that was known to be on top is now, nobody is told
+        if (c == c.getOwner().getKnownTopCard() && library.contains(c)) {
+            c.getOwner().setKnownTopCard(null);
+        }
         if (libPosition == -1 || libPosition > library.size()) {
             libPosition = library.size();
         }
@@ -1634,6 +1638,52 @@ public class GameAction {
             }
         }
         return false;
+    }
+
+    /**
+     * Cheap pre-check for lookahead checks: does any continuous static ability that applies to {@code zone} (of any
+     * layer) affect {@code card} as it is right now, for example a copy of a spell set up as if it were on the stack?
+     * If none does, a full static check cannot change anything about that card. Deliberately conservative: it also
+     * counts the card's own and hidden static abilities, and ignores layers, since an effect that does not touch the
+     * card at first can only start to apply after another effect that does.
+     */
+    public boolean hasStaticAbilityAffectingCard(final ZoneType zone, final Card card) {
+        final CardCollection preList = new CardCollection(card);
+        for (final Card ca : Iterables.concat(game.getCardsIn(ZoneType.STATIC_ABILITIES_SOURCE_ZONES), preList)) {
+            for (final StaticAbility stAb : Iterables.concat(ca.getStaticAbilities(), ca.getHiddenStaticAbilities())) {
+                if (!stAb.checkConditions(StaticAbilityMode.Continuous)) {
+                    continue;
+                }
+                if (!ZoneType.listValueOf(stAb.getParamOrDefault("AffectedZone", ZoneType.Battlefield.toString())).contains(zone)) {
+                    continue;
+                }
+                if (StaticAbilityContinuous.getAffectedCards(stAb, preList).contains(card)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Cheap pre-check for the ETB replacement lookahead (CR 614.12): could a full static check with {@code lki} (the
+     * card as it would be on the battlefield) substituted for {@code real} (the card where it is now) change
+     * anything? It cannot when no continuous static ability applies to the LKI card, and neither version of the card
+     * has continuous static abilities (or static commands) of its own that could start or stop affecting other
+     * cards. Conservative: any doubt answers true.
+     */
+    public boolean canStaticLookaheadChangeAnything(final ZoneType zone, final Card lki, final Card real) {
+        for (final Card c : new Card[] { lki, real }) {
+            if (!c.getStaticCommandList().isEmpty()) {
+                return true;
+            }
+            for (final StaticAbility stAb : Iterables.concat(c.getStaticAbilities(), c.getHiddenStaticAbilities())) {
+                if (stAb.checkMode(StaticAbilityMode.Continuous)) {
+                    return true;
+                }
+            }
+        }
+        return hasStaticAbilityAffectingCard(zone, lki);
     }
 
     public final void checkStaticAbilities() {
@@ -2200,7 +2250,6 @@ public class GameAction {
             CardCollection sacrificeList = new CardCollection();
             PlayerCollection spaceSculptors = new PlayerCollection();
             for (final Card c : game.getCardsIn(ZoneType.Battlefield)) {
-                boolean checkAgainCard = false;
                 c.refreshHiddenMarker();
                 if (c.hasKeyword(Keyword.SPACE_SCULPTOR)) {
                     spaceSculptors.add(c.getController());
@@ -2222,7 +2271,7 @@ public class GameAction {
                     // (1/2 toughness is above 0, so Little Girl doesn't die on arrival)
                     if (c.getNetToughnessInHalves() <= 0 && !StaticAbilityIgnoreStateBasedActions.ignoresZeroToughness(c)) {
                         noRegCreats.add(c);
-                        checkAgainCard = true;
+                        checkAgain = true;
                     } else if (c.hasKeyword(Keyword.INDESTRUCTIBLE)) {
                         //702.12b. A permanent with indestructible can't be destroyed.
                         // Such permanents aren't destroyed by lethal damage, and they
@@ -2234,7 +2283,7 @@ public class GameAction {
                             }
                             desCreats.add(c);
                             c.setHasBeenDealtDeathtouchDamage(false);
-                            checkAgainCard = true;
+                            checkAgain = true;
                         }
                     }
                     // Rule 704.5g - Destroy due to lethal damage
@@ -2248,29 +2297,29 @@ public class GameAction {
                         }
                         desCreats.add(c);
                         c.setHasBeenDealtDeathtouchDamage(false);
-                        checkAgainCard = true;
+                        checkAgain = true;
                     }
                 }
 
                 if (!ignoresSBA) {
-                    checkAgainCard |= stateBasedAction_Saga(c, sacrificeList);
-                    checkAgainCard |= stateBasedAction_Battle(c, noRegCreats);
-                    checkAgainCard |= stateBasedAction_Contraption(c, noRegCreats);
+                    checkAgain |= stateBasedAction_Saga(c, sacrificeList);
+                    checkAgain |= stateBasedAction_Battle(c, noRegCreats);
+                    checkAgain |= stateBasedAction_Contraption(c, noRegCreats);
 
-                    checkAgainCard |= stateBasedAction704_5q(c); // annihilate +1/+1 counters with -1/-1 ones
+                    checkAgain |= stateBasedAction704_5q(c); // annihilate +1/+1 counters with -1/-1 ones
 
-                    checkAgainCard |= stateBasedAction704_5r(c);
+                    checkAgain |= stateBasedAction704_5r(c);
 
                     // Unstable: cards with augment "can't exist by themselves on the battlefield" - one that isn't
                     // combined with a host goes to the graveyard (with its partner, if it was combined with a non-host)
                     if (c.isCreature() && c.hasKeyword(Keyword.AUGMENT) && !c.isAugmentedOntoHost()) {
                         noRegCreats.add(c);
-                        checkAgainCard = true;
+                        checkAgain = true;
                     }
                 }
                 // these two run for every host: the Roles/attachments being judged may belong to someone else
-                checkAgainCard |= stateBasedAction_Role(c, unAttachList);
-                checkAgainCard |= stateBasedAction704_attach(c, unAttachList, ignoresSBA);
+                checkAgain |= stateBasedAction_Role(c, unAttachList);
+                checkAgain |= stateBasedAction704_attach(c, unAttachList, ignoresSBA);
 
                 if (c.hasKeyword("The number of loyalty counters on CARDNAME is equal to the number of Beebles you control.")) {
                     int beeble = CardLists.getValidCardCount(game.getCardsIn(ZoneType.Battlefield), "Beeble.YouCtrl", c.getController(), c, null);
@@ -2284,16 +2333,15 @@ public class GameAction {
                     }
                     // Only check again if counters actually changed
                     if (c.getCounters(CounterEnumType.LOYALTY) != loyal) {
-                        checkAgainCard = true;
+                        checkAgain = true;
                     }
                 }
 
                 // cleanup aura
                 if (!ignoresSBA && c.isAura() && c.isInPlay() && !c.isEnchanting() && c.getEnchantedZone() == null) {
                     noRegCreats.add(c);
-                    checkAgainCard = true;
+                    checkAgain = true;
                 }
-                checkAgain |= checkAgainCard;
             }
             for (Card u : unAttachList) {
                 u.unattachFromEntity(u.getEntityAttachedTo());
@@ -2314,6 +2362,7 @@ public class GameAction {
 
                 if ((game.getRules().hasAppliedVariant(GameType.Commander)
                         || game.getRules().hasAppliedVariant(GameType.Brawl)
+                        || game.getRules().hasAppliedVariant(GameType.DuelCommander)
                         || game.getRules().hasAppliedVariant(GameType.Planeswalker)) && !checkAgain) {
                     for (final Card c : p.getCardsIn(ZoneType.Graveyard).threadSafeIterable()) {
                         checkAgain |= stateBasedAction_Commander(c, mapParams);

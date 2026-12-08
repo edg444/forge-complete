@@ -1074,6 +1074,12 @@ public class AiController {
     private AiPlayDecision canPlayAndPayForFace(final SpellAbility sa) {
         final Card host = sa.getHostCard();
 
+        // the source's own {T}/{Q} first: the API AI below answers CantPlayAi for a tapped or sick tapper, and that is
+        // not "can't afford" to the discovery of the rollouts (a Samite Healer used again and again)
+        if (!ComputerUtilCost.canPaySourceStateCost(sa, player)) {
+            return AiPlayDecision.CantAfford;
+        }
+
         if (sa.hasParam("AICheckSVar") && !aiShouldRun(sa, sa, host, null)) {
             return AiPlayDecision.NeedsToPlayCriteriaNotMet;
         }
@@ -3342,6 +3348,10 @@ public class AiController {
 
         sa.setActivatingPlayer(player);
 
+        if (!ComputerUtilCost.canPaySourceStateCost(sa, player)) {
+            return false; // a tapped or summoning-sick source cannot pay its own {T}, whatever the heuristics said of the ability
+        }
+
         if (!sa.checkRestrictions(player)) {
             return false;
         }
@@ -3392,11 +3402,21 @@ public class AiController {
         if (FlatMcMain1Guard.waitsForMain2(this, player, sa)) {
             return false; // the pass line's rollout never casts it after combat, so "now" would always look better
         }
+        // only where the planner can tell: it needs to know what is fetched before anything has been sacrificed
+        final String upgradeGoal = sa.getParamOrDefault("ChangeType", sa.getParam("Type"));
+        if (sa.getParamOrDefault("AILogic", "").startsWith("SacAndUpgrade")
+                && upgradeGoal != null && !upgradeGoal.contains("Sacrificed") // not Pyre of Heroes
+                && !forge.ai.ability.ChangeZoneAi.planSacAndUpgrade(player, sa)) {
+            return false; // Repurposing Bay: nothing to sacrifice leads to a card in the library
+        }
         final String problem = ActivationGuard.problem(player, sa) != null ? ActivationGuard.problem(player, sa)
                 : ActivationGuard.spellProblem(player, sa);
         if (problem != null && !("valuable-sacrifice".equals(problem) && deckPlan(player).combos.isKeyCard(sa.getHostCard()))) {
             VetoLog.refused(player, sa, problem, "discovery");
             return false; // nothing to act on: a discovered tap or mana for no effect (Oran-Rief with no new green creature)
+        }
+        if (FlatMonteCarloPicker.comparesWithUnspentMana(sa) && FlatMonteCarloPicker.unspentManaTarget(player, sa) == null) {
+            return false; // Glissa Sunseeker: no opposing target matches the pool, so the ability would do nothing
         }
         final Card host = sa.getHostCard();
         final ComboPlan combos = deckPlan(player).combos;
@@ -3591,7 +3611,8 @@ public class AiController {
                     }
                     final AiPlayDecision opinion;
                     try {
-                        opinion = ruling == ComboPlan.Ruling.PLAY ? AiPlayDecision.WillPlay : canPlayAndPayFor(sa);
+                        opinion = ruling == ComboPlan.Ruling.PLAY && ComputerUtilCost.canPaySourceStateCost(sa, player)
+                                ? AiPlayDecision.WillPlay : canPlayAndPayFor(sa);
                     } finally {
                         // reset LastStateBattlefield - also when the deadline fired inside canPlayAndPayFor
                         sa.clearLastState();
@@ -4219,7 +4240,7 @@ public class AiController {
 
         // TODO: Hack for Phyrexian Dreadnought. Might need generalization (possibly its own AI logic)
         if ("Phyrexian Dreadnought".equals(ComputerUtilAbility.getAbilitySourceName(sa))) {
-            result = SpecialCardAi.PhyrexianDreadnought.reviseCreatureSacList(player, sa, result);
+            result = SpecialCardAi.PhyrexianDreadnought.reviseCreatureSacList(player, sa, new CardCollection(pool));
         }
 
         return result;

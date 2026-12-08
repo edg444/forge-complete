@@ -95,9 +95,9 @@ public class CharmAi extends SpellAbilityAi {
             }
         } else if ("Triskaidekaphobia".equals(ComputerUtilAbility.getAbilitySourceName(sa))) {
             chosenList = chooseTriskaidekaphobia(choices, ai);
-        } else if (num == 1 && min <= 1 && forge.ai.simulation.FlickerLoopPlan.untapsMana(sa.getHostCard()) > 0
-                && forge.ai.simulation.FlickerLoopPlan.lotusLoop(ai) && untapMode(choices) != null) {
-            // the flicker loop: the creature that came back untaps the big mana source
+        } else if (num == 1 && min <= 1 && forge.ai.simulation.FlickerLoopPlan.untapGoal(ai, sa.getHostCard()) != null
+                && untapMode(choices) != null) {
+            // the flicker and copy loops: the creature untaps the big mana source, or the engine that copies it
             chosenList = Lists.newArrayList(untapMode(choices));
         } else if (UnCardAi.handlesCharm(sa)) {
             chosenList = UnCardAi.chooseNight(ai, choices);
@@ -157,8 +157,8 @@ public class CharmAi extends SpellAbilityAi {
             }
         }
 
-        if (num > 1 && !chosenList.isEmpty() && forge.ai.simulation.FlickerLoopPlan.untapsMana(sa.getHostCard()) > 0
-                && forge.ai.simulation.FlickerLoopPlan.lotusLoop(ai) && untapMode(choices) != null
+        if (num > 1 && !chosenList.isEmpty() && forge.ai.simulation.FlickerLoopPlan.untapGoal(ai, sa.getHostCard()) != null
+                && untapMode(choices) != null
                 && !chosenList.contains(untapMode(choices))) {
             // the flicker loop with several modes to choose: the number stays, the Untap mode takes the first place
             chosenList = new ArrayList<>(chosenList);
