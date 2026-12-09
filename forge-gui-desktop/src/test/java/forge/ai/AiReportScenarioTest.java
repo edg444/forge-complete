@@ -5127,6 +5127,8 @@ public class AiReportScenarioTest extends AITest {
         ai.setTeam(1);
         opponent.setTeam(2);
         opponentTeammate.setTeam(2);
+        // The fork's Two-Headed Giant teams are formed by the game, not by the variant flag alone.
+        game.formGiantTeam(List.of(opponent, opponentTeammate), 30);
 
         final Card attacker = addCard("Grizzly Bears", ai);
         addCard("Deadly Recluse", opponentTeammate);
@@ -5167,6 +5169,8 @@ public class AiReportScenarioTest extends AITest {
         ai.setTeam(1);
         opponent.setTeam(2);
         opponentTeammate.setTeam(2);
+        // The fork's Two-Headed Giant teams are formed by the game, not by the variant flag alone.
+        game.formGiantTeam(List.of(opponent, opponentTeammate), 30);
 
         final Card attacker = addCard("Craw Wurm", ai); // 6/4: either 3/3 alone cannot kill it, both together can
         addCard("Hill Giant", opponent);
@@ -5279,6 +5283,8 @@ public class AiReportScenarioTest extends AITest {
         ai.setTeam(1);
         opponent.setTeam(2);
         opponentTeammate.setTeam(2);
+        // The fork's Two-Headed Giant teams are formed by the game, not by the variant flag alone.
+        game.formGiantTeam(List.of(opponent, opponentTeammate), 30);
 
         final Card attacker = addCard("Grizzly Bears", ai);
         final Card brute = addCard("Inescapable Brute", ai); // must be blocked if able

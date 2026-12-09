@@ -491,6 +491,16 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+### 2026-12-08, fifty-fourth deploy (desktop, Android, GitHub) - upstream merge
+
+- **Upstream merge** (9 commits, 2 conflicts): Rogue Commander Act-based Planebound generation and run modifiers
+  (#13257), macros as rules-based loop shortcuts with mobile support (#13234), real card faces under Dev Mode "View All
+  Cards" (#13189), AI use of "can't be blocked this turn" effects (#13256), Equip/aggression regression fix (#13250).
+  - `EffectAi` MakeUnblockable takes upstream's shared `makeUnblockable` and keeps the fork's Minamo Sightbender X
+    handling around it; `PlayerControllerHuman.mayAutoPass` keeps the Judge Tower guard inside upstream's macro check.
+  - Upstream's three new 2HG attack-safety tests now call `Game.formGiantTeam`, since the fork's giant teams are
+    formed by the game rather than by the variant flag.
+
 - **AI picker (lobby, desktop and mobile):** with Experimental AI Picker on, each AI player's dropdown now starts on
   the AI Personality setting instead of always Default, and lists the two Random entries too (a per-player Random
   resolves like the global one; Random (Every Game) now also picks a real profile for the first game). Mobile gets
