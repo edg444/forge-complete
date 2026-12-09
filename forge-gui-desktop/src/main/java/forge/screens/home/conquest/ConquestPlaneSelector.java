@@ -76,7 +76,8 @@ public class ConquestPlaneSelector extends JPanel {
                 setCursor(Cursor.getPredefinedCursor(hot ? Cursor.HAND_CURSOR : Cursor.DEFAULT_CURSOR));
             }
         });
-        reset();
+        // No reset() here: it fires onSelectionChange(), and a subclass override would run before
+        // the owning screen has assigned its selector field. The field initializers are the reset state.
     }
 
     private static List<ConquestPlane> reachablePlanes() {

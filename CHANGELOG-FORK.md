@@ -491,6 +491,9 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+- **Desktop Planar Conquest:** fixed a startup crash (`ExceptionInInitializerError` in `VHomeUI`) caused by the
+  Planeswalk screen's plane selector firing its selection callback before the screen had stored the selector.
+
 ### 2026-12-08, fifty-third deploy (desktop, Android, GitHub) - upstream merge
 
 - **Upstream merge** (82 commits, 20 conflicting files): Duel Commander (#12090), a DualCardBox prompt that replaces
