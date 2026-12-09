@@ -220,6 +220,9 @@ public class SettingsPage extends TabPage<SettingsScreen> {
             Forge.getLocalizer().getMessage("cbpAiProfiles"),
             Forge.getLocalizer().getMessage("nlpAiProfiles"),
             AiProfileUtil.getProfilesArray()), 1);
+        lstSettings.addItem(new BooleanSetting(FPref.UI_ENABLE_AI_PICKER,
+            Forge.getLocalizer().getMessage("lblAiPickerSettings"),
+            Forge.getLocalizer().getMessage("nlAiPickerSettings")), 1);
         lstSettings.addItem(new BooleanSetting(FPref.UI_ANTE,
             Forge.getLocalizer().getMessage("cbAnte"),
             Forge.getLocalizer().getMessage("nlAnte")), 1);

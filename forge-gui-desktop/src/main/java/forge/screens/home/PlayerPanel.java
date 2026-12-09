@@ -525,16 +525,16 @@ public class PlayerPanel extends FPanel {
     }
 
     /**
-     * Setup the AI Picker combo box with the known AI profiles.
-     * Default the combo box selection to the default value of FPref.UI_CURRENT_AI_PROFILE.
+     * Setup the AI Picker combo box with the known AI profiles, starting on the user's AI Personality.
      */
     private void populateAiPickerComboBox() {
         aiPickerComboBox.removeAllItems();
-        final List<String> aiProfiles = AiProfileUtil.getAvailableProfiles();
+        final List<String> aiProfiles = AiProfileUtil.getProfilesDisplayList();
         for (final String profile : aiProfiles) {
             aiPickerComboBox.addItem(profile);
         }
-        aiPickerComboBox.setSelectedItem(FPref.UI_CURRENT_AI_PROFILE.getDefault());
+        final String personality = prefs.getPref(FPref.UI_CURRENT_AI_PROFILE);
+        aiPickerComboBox.setSelectedItem(aiProfiles.contains(personality) ? personality : FPref.UI_CURRENT_AI_PROFILE.getDefault());
         aiPickerComboBox.setEnabled(true);
     }
 

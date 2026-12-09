@@ -766,6 +766,7 @@ public abstract class LobbyScreen extends LaunchScreen implements ILobbyView {
                     slot.setSleeveIndex(panel.getSleeveIndex());
                 }
                 panel.setTeam(slot.getTeam());
+                panel.setAiProfile(slot.getAiProfile());
                 panel.setIsReady(slot.isReady());
                 panel.setIsDevMode(slot.isDevMode());
                 panel.setIsArchenemy(slot.isArchenemy());
@@ -1019,6 +1020,11 @@ public abstract class LobbyScreen extends LaunchScreen implements ILobbyView {
             playerChangeListener.update(index, UpdateLobbyPlayerEvent.teamUpdate(team));
         }
     }
+    void updateMyAiProfile(int index, String aiProfile) {
+        if (playerChangeListener != null) {
+            playerChangeListener.update(index, UpdateLobbyPlayerEvent.aiProfileUpdate(aiProfile));
+        }
+    }
     void updateMyDeck(int index) {
         /* updateMyDeck is called via button handler when the user set their deck on network play*/
 
@@ -1047,7 +1053,7 @@ public abstract class LobbyScreen extends LaunchScreen implements ILobbyView {
                 panel.isArchenemy(),
                 panel.isDevMode(),
                 panel.getAiOptions(),
-                null); // TODO implement AI profile support for mobile
+                panel.getAiProfile());
     }
 
     public List<PlayerPanel> getPlayerPanels() {

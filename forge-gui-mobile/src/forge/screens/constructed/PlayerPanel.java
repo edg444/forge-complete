@@ -17,6 +17,7 @@ import com.google.common.collect.ImmutableSet;
 import forge.Forge;
 import forge.Graphics;
 import forge.ai.AIOption;
+import forge.ai.AiProfileUtil;
 import forge.assets.FSkin;
 import forge.assets.FSkinFont;
 import forge.assets.FSkinImage;
@@ -85,6 +86,7 @@ public class PlayerPanel extends FContainer {
 
     private FComboBox<Object> cbTeam = new FComboBox<>();
     private FComboBox<Object> cbArchenemyTeam = new FComboBox<>();
+    private final FComboBox<String> cbAiProfile = new FComboBox<>();
 
     private final FLabel btnDeck            = new FLabel.ButtonBuilder().text(Forge.getLocalizer().getMessage("lblLoadingDeck")).build();
     private final FLabel btnSchemeDeck      = new FLabel.ButtonBuilder().text(Forge.getLocalizer().getMessage("lblSchemeDeckRandomGenerated")).build();
@@ -275,6 +277,10 @@ public class PlayerPanel extends FContainer {
         cbArchenemyTeam.setChangedHandler(teamChangedHandler);
         add(cbTeam);
         add(cbArchenemyTeam);
+
+        populateAiProfileComboBox();
+        cbAiProfile.setChangedHandler(aiProfileChangedHandler);
+        add(cbAiProfile);
 
         if (isNetworkHost()) {
             devModeSwitch.setChangedHandler(devModeSwitched);
@@ -516,6 +522,11 @@ public class PlayerPanel extends FContainer {
         }
         if (btnHeroCards.isVisible()) {
             btnHeroCards.setBounds(x, y, w, fieldHeight);
+            y += dy;
+        }
+        cbAiProfile.setVisible(showAiPicker());
+        if (cbAiProfile.isVisible()) {
+            cbAiProfile.setBounds(PADDING, y, width - 2 * PADDING, fieldHeight);
         }
     }
 
@@ -545,6 +556,9 @@ public class PlayerPanel extends FContainer {
             rows++;
         }
         if (devModeSwitch.isVisible()) {
+            rows++;
+        }
+        if (showAiPicker()) {
             rows++;
         }
         return rows * (txtPlayerName.getHeight() + PADDING) + PADDING;
@@ -1111,6 +1125,47 @@ public class PlayerPanel extends FContainer {
         }
     };
 
+    private boolean applyingAiProfileFromLobby;
+
+    private void populateAiProfileComboBox() {
+        final List<String> profiles = AiProfileUtil.getProfilesDisplayList();
+        for (final String profile : profiles) {
+            cbAiProfile.addItem(profile);
+        }
+        final String personality = prefs.getPref(FPref.UI_CURRENT_AI_PROFILE);
+        cbAiProfile.setSelectedItem(profiles.contains(personality) ? personality : FPref.UI_CURRENT_AI_PROFILE.getDefault());
+    }
+
+    private boolean showAiPicker() {
+        return isAi() && prefs.getPrefBoolean(FPref.UI_ENABLE_AI_PICKER);
+    }
+
+    private final FEventHandler aiProfileChangedHandler = new FEventHandler() {
+        @Override
+        public void handleEvent(FEvent e) {
+            if (applyingAiProfileFromLobby || !mayEdit || cbAiProfile.getSelectedItem() == null) {
+                return;
+            }
+            screen.updateMyAiProfile(index, cbAiProfile.getSelectedItem());
+        }
+    };
+
+    /** The lobby picker's choice for this AI, or null when the picker is off (the AI Personality setting then applies). */
+    public String getAiProfile() {
+        return showAiPicker() ? cbAiProfile.getSelectedItem() : null;
+    }
+    public void setAiProfile(final String aiProfile) {
+        if (aiProfile == null) {
+            return;
+        }
+        applyingAiProfileFromLobby = true;
+        try {
+            cbAiProfile.setSelectedItem(aiProfile);
+        } finally {
+            applyingAiProfileFromLobby = false;
+        }
+    }
+
     public void toggleIsPlayerArchenemy() {
         if (screen.hasVariant(GameType.Archenemy)) {
             setIsArchenemy(screen.lastArchenemy == index);
@@ -1362,6 +1417,7 @@ public class PlayerPanel extends FContainer {
         nameRandomiser.setEnabled(mayEdit);
         refreshSlotToggle();
         cbTeam.setEnabled(mayEdit);
+        cbAiProfile.setEnabled(mayEdit);
         if (devModeSwitch != null) {
             devModeSwitch.setEnabled(mayEdit);
         }

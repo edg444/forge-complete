@@ -73,22 +73,22 @@ public final class GamePlayerUtil {
         final LobbyPlayerAi player = new LobbyPlayerAi(name, options);
 
         // TODO: implement specific AI profiles for quest mode.
-        String profile = "";
+        String profile;
         if (profileOverride == null || profileOverride.isEmpty()) {
-            String lastProfileChosen = FModel.getPreferences().getPref(FPref.UI_CURRENT_AI_PROFILE);
-            if (!AiProfileUtil.getProfilesDisplayList().contains(lastProfileChosen)) {
-                System.out.println("[AI Preferences] Unknown profile " + lastProfileChosen + " was requested, resetting to default.");
-                lastProfileChosen = "Default";
+            profile = FModel.getPreferences().getPref(FPref.UI_CURRENT_AI_PROFILE);
+            if (!AiProfileUtil.getProfilesDisplayList().contains(profile)) {
+                System.out.println("[AI Preferences] Unknown profile " + profile + " was requested, resetting to default.");
+                profile = "Default";
                 FModel.getPreferences().setPref(FPref.UI_CURRENT_AI_PROFILE, "Default");
                 FModel.getPreferences().save();
             }
-            player.setRotateProfileEachGame(lastProfileChosen.equals(AiProfileUtil.AI_PROFILE_RANDOM_DUEL));
-            if (lastProfileChosen.equals(AiProfileUtil.AI_PROFILE_RANDOM_MATCH)) {
-                lastProfileChosen = AiProfileUtil.getRandomProfile();
-            }
-            profile = lastProfileChosen;
         } else {
             profile = profileOverride;
+        }
+        // The lobby's AI picker offers the Random entries too, so an override can name one.
+        player.setRotateProfileEachGame(profile.equals(AiProfileUtil.AI_PROFILE_RANDOM_DUEL));
+        if (profile.equals(AiProfileUtil.AI_PROFILE_RANDOM_MATCH) || profile.equals(AiProfileUtil.AI_PROFILE_RANDOM_DUEL)) {
+            profile = AiProfileUtil.getRandomProfile();
         }
 
         assert (!profile.isEmpty()); // TODO test instead of assert

@@ -491,6 +491,11 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+- **AI picker (lobby, desktop and mobile):** with Experimental AI Picker on, each AI player's dropdown now starts on
+  the AI Personality setting instead of always Default, and lists the two Random entries too (a per-player Random
+  resolves like the global one; Random (Every Game) now also picks a real profile for the first game). Mobile gets
+  the picker for the first time: the setting in Gameplay settings and an AI row under each AI player in the lobby.
+
 - **Desktop Planar Conquest:** fixed a startup crash (`ExceptionInInitializerError` in `VHomeUI`) caused by the
   Planeswalk screen's plane selector firing its selection callback before the screen had stored the selector.
 
