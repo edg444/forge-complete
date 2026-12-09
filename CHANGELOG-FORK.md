@@ -491,6 +491,11 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+### 2026-12-08, fifty-fifth deploy (desktop, Android, GitHub)
+
+- **Mobile AI picker:** switching a player from Human to AI now shows its AI dropdown right away (the lobby was not
+  re-laid out on that switch, so the new row stayed hidden).
+
 ### 2026-12-08, fifty-fourth deploy (desktop, Android, GitHub) - upstream merge
 
 - **Upstream merge** (9 commits, 2 conflicts): Rogue Commander Act-based Planebound generation and run modifiers

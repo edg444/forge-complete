@@ -651,6 +651,10 @@ public class PlayerPanel extends FContainer {
         lstPlanarDecks.setIsAi(isAi);
         lstSchemeDecks.setIsAi(isAi);
         lstVanguardAvatars.setIsAi(isAi);
+        // The AI picker row comes and goes with AI-ness, so the panel's height changes with it.
+        if (getHeight() > 0 && prefs.getPrefBoolean(FPref.UI_ENABLE_AI_PICKER)) {
+            screen.getPlayersScroll().revalidate();
+        }
     }
 
     //Listens to name text fields and gives the appropriate player focus.
