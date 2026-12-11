@@ -265,29 +265,7 @@ public class AiBlockController {
                 // 5.Blockers that can destroy the attacker and are worth less
                 if (blocker == null && !killingBlockers.isEmpty()) {
                     final Card worst = ComputerUtilCard.getWorstCreatureAI(killingBlockers);
-                    int value = ComputerUtilCard.evaluateCreature(attacker);
-
-                    // check for triggers when unblocked
-                    for (Trigger trigger : attacker.getTriggers()) {
-                        TriggerType mode = trigger.getMode();
-
-                        if (!trigger.requirementsCheck(attacker.getGame())) {
-                            continue;
-                        }
-
-                        if (mode == TriggerType.DamageDone) {
-                            if (trigger.matchesValidParam("ValidSource", attacker)
-                                    && !"False".equals(trigger.getParam("CombatDamage")) && attacker.getNetCombatDamage() > 0
-                                    && trigger.matchesValidParam("ValidTarget", combat.getDefenderByAttacker(attacker))) {
-                                value += 50;
-                            }
-                        } else if (mode == TriggerType.AttackerUnblocked) {
-                            if (trigger.matchesValidParam("ValidCard", attacker)) {
-                                value += 50;
-                            }
-                        }
-                    }
-
+                    final int value = ComputerUtilCard.evaluateCreature(attacker) + unblockedTriggerValue(attacker, combat);
                     if (ComputerUtilCard.evaluateCreature(worst) + diff < value) {
                         blocker = worst;
                     }
@@ -325,6 +303,55 @@ public class AiBlockController {
                 combat.addBlocker(attacker, blocker);
             }
         }
+    }
+
+    /**
+     * What letting the attacker through gives its controller besides the damage: its own "when unblocked" and combat
+     * damage triggers, and the combat damage triggers of its controller's other permanents that it sets off (Shroofus
+     * Sproutsire for every Saproling, Coastal Piracy). A trigger that makes a token per point of damage is worth those
+     * tokens: a flat bonus let a 4/1 Shroofus through for four Saprolings to save a 2/2.
+     */
+    private int unblockedTriggerValue(final Card attacker, final Combat combat) {
+        final GameEntity defender = combat.getDefenderByAttacker(attacker);
+        final int damage = attacker.getNetCombatDamage();
+        int value = 0;
+        for (final Card source : attacker.getController().getCardsIn(ZoneType.Battlefield)) {
+            for (final Trigger trigger : source.getTriggers()) {
+                if (!trigger.requirementsCheck(attacker.getGame())) {
+                    continue;
+                }
+                final TriggerType mode = trigger.getMode();
+                if (mode == TriggerType.DamageDone) {
+                    if (damage > 0 && trigger.matchesValidParam("ValidSource", attacker)
+                            && !"False".equals(trigger.getParam("CombatDamage"))
+                            && trigger.matchesValidParam("ValidTarget", defender)) {
+                        value += 50 + tokensForDamageValue(trigger, damage);
+                    }
+                } else if (mode == TriggerType.AttackerUnblocked && source.equals(attacker)) {
+                    if (trigger.matchesValidParam("ValidCard", attacker)) {
+                        value += 50;
+                    }
+                }
+            }
+        }
+        return value;
+    }
+
+    /** The tokens a combat damage trigger makes, when it makes one per point of damage ("create that many"). */
+    private static int tokensForDamageValue(final Trigger trigger, final int damage) {
+        final SpellAbility effect = trigger.ensureAbility();
+        if (effect == null || effect.getApi() != ApiType.Token || !effect.hasParam("TokenScript")) {
+            return 0;
+        }
+        final String amount = effect.getParamOrDefault("TokenAmount", "1");
+        final String svar = trigger.getHostCard().getSVar(amount);
+        if (!"TriggerCount$DamageAmount".equals(svar)) {
+            return 0;
+        }
+        final Card token = forge.game.card.token.TokenInfo.getProtoType(effect.getParam("TokenScript").split(",")[0], effect,
+                trigger.getHostCard().getController(), false);
+        final int each = token != null && token.isCreature() ? ComputerUtilCard.evaluateCreature(token) : 50;
+        return damage * each;
     }
 
     private Predicate<Card> rampagesOrNeedsManyToBlock(final Combat combat) {

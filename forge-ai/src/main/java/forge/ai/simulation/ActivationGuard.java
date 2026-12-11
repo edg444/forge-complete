@@ -110,6 +110,9 @@ public final class ActivationGuard {
         if (poorSacrifice(ai, sa)) {
             return "poor-sacrifice";
         }
+        if (forge.ai.ability.CopyPermanentAi.isIdleEquipmentCopy(ai, sa)) {
+            return "nothing-to-affect"; // Improvised Arsenal copied with no creature to wear the copy
+        }
         if (enoughCopies(ai, sa)) {
             return "enough-copies";
         }

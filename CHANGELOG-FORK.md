@@ -491,6 +491,19 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+- **AI: blocks a pumped Shroofus Sproutsire.** A 4/1 Shroofus went through unblocked: a combat damage trigger only
+  added a flat 50 to the attacker's value, so trading a creature worth more than Shroofus itself never looked right,
+  even with four Saprolings at stake. `AiBlockController.unblockedTriggerValue` now counts the tokens a "create that
+  many" trigger makes from the attacker's damage, and the combat damage triggers of the attacker's controller's other
+  permanents (Shroofus for every Saproling, Coastal Piracy), not only the attacker's own.
+- **The Faction Dragon stays out of random non-Commander decks** (`AI:RemoveDeck:NonCommander`): its mana cost exists
+  only when it is someone's commander. Card-based random decks (`CardThemedDeckBuilder`) now honor that flag too; only
+  the color-based generators did before.
+- **AI: no idle Improvised Arsenal copies.** At 3 life facing lethal, with no creature at all, the AI spent its mana on
+  copy after copy. An Equipment's copy of itself (`CopyPermanentAi.isIdleEquipmentCopy`, also an ActivationGuard veto
+  for Flat MC) is made only while more creatures go without one than copies lie unattached, or when the Equipment
+  counts artifacts and a creature already wears one.
+
 ### 2026-12-08, fifty-fifth deploy (desktop, Android, GitHub)
 
 - **Mobile AI picker:** switching a player from Human to AI now shows its AI dropdown right away (the lobby was not

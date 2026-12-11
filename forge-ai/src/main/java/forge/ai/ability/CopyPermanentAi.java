@@ -21,6 +21,42 @@ import java.util.Map;
 import java.util.function.Predicate;
 
 public class CopyPermanentAi extends SpellAbilityAi {
+    /**
+     * An Equipment that copies itself (Improvised Arsenal) makes a copy that does something only once a creature wears
+     * it: worth it while more of the AI's creatures go without one than there are copies lying unattached, or when the
+     * Equipment counts artifacts and a creature already wears one (each copy pumps it). Otherwise the AI sank five
+     * mana a time into copies with no creature to equip, at 3 life with lethal damage across the table.
+     */
+    public static boolean isIdleEquipmentCopy(final Player ai, final SpellAbility sa) {
+        final SpellAbility root = sa == null ? null : sa.getRootAbility();
+        if (root == null || root.getApi() != forge.game.ability.ApiType.CopyPermanent || root.usesTargeting()
+                || !"Self".equals(root.getParam("Defined")) || root.hasParam("Choices")) {
+            return false;
+        }
+        final Card host = root.getHostCard();
+        if (host == null || !host.isEquipment() || host.isCreature()) {
+            return false;
+        }
+        final String name = host.getName();
+        int unworn = 0;
+        for (final Card c : ai.getCardsIn(ZoneType.Battlefield)) {
+            if (c.isEquipment() && c.getName().equals(name) && !c.isAttachedToEntity()) {
+                unworn++;
+            }
+        }
+        int bare = 0;
+        boolean worn = false;
+        for (final Card c : ai.getCreaturesInPlay()) {
+            if (c.getAttachedCards().anyMatch(a -> a.getName().equals(name))) {
+                worn = true;
+            } else {
+                bare++;
+            }
+        }
+        final boolean countsArtifacts = host.getSVar("BuffedBy").contains("Artifact");
+        return bare <= unworn && !(countsArtifacts && worn);
+    }
+
     @Override
     protected AiAbilityDecision checkApiLogic(Player aiPlayer, SpellAbility sa) {
         Card source = sa.getHostCard();
@@ -53,6 +89,10 @@ public class CopyPermanentAi extends SpellAbilityAi {
 
         if (sa.hasParam("AtEOT") && !ph.is(PhaseType.MAIN1)) {
             return new AiAbilityDecision(0, AiPlayDecision.AnotherTime);
+        }
+
+        if (isIdleEquipmentCopy(aiPlayer, sa)) {
+            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         }
 
         if (sa.hasParam("Defined")) {

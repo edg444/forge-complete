@@ -591,6 +591,7 @@ public class CardThemedDeckBuilder extends DeckGeneratorBase {
                         && !forge.card.CardAiHints.isRemovedFromAiDecks(card.getRules())
                         && !forge.card.CardAiHints.isRemovedFromRandomDecks(card.getRules())
                         && !card.getRules().getAiHints().getRemNoSideboardDecks()
+                        && (!card.getRules().getAiHints().getRemNonCommanderDecks() || format.hasCommander())
                         && !card.getRules().getMainPart().getType().isLand();
             }
         };
@@ -806,6 +807,7 @@ public class CardThemedDeckBuilder extends DeckGeneratorBase {
                 && !forge.card.CardAiHints.isRemovedFromAiDecks(card.getRules())
                 && !forge.card.CardAiHints.isRemovedFromRandomDecks(card.getRules())
                 && !card.getRules().getAiHints().getRemNoSideboardDecks()
+                && (!card.getRules().getAiHints().getRemNonCommanderDecks() || format.hasCommander())
                 && !card.getRules().getMainPart().getType().isLand();
 
         List<PaperCard> possibleList = Lists.newArrayList(pool.getAllCards(possibleFromFullPool));
