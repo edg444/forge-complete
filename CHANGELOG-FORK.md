@@ -491,6 +491,8 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+### 2026-12-11, fifty-sixth deploy (desktop, Android, GitHub) - Shroofus blocks, Equipment copies, Faction Dragon; upstream merge
+
 - **AI: blocks a pumped Shroofus Sproutsire.** A 4/1 Shroofus went through unblocked: a combat damage trigger only
   added a flat 50 to the attacker's value, so trading a creature worth more than Shroofus itself never looked right,
   even with four Saprolings at stake. `AiBlockController.unblockedTriggerValue` now counts the tokens a "create that
@@ -503,6 +505,13 @@ off, a human plays through the prompts of phases 1 and 2).
   copy after copy. An Equipment's copy of itself (`CopyPermanentAi.isIdleEquipmentCopy`, also an ActivationGuard veto
   for Flat MC) is made only while more creatures go without one than copies lie unattached, or when the Equipment
   counts artifacts and a creature already wears one.
+- **Upstream merge** (25 commits, 16 conflicting files): Divine Intervention draws on the last counter removed any
+  way (#13298), AI fixes (Arachnogenesis, legendary copies, multikicker #13272, chosen basic land types #13281,
+  player choice for triggered token copies #13285), March cycle exile cap (#13245), `ThisTargetedPlayer` for charm
+  modes (#13263), Adventure map search and scaling settings, Rogue Commander Planebound updates. ComputerUtil keeps
+  both sides' new helpers. Card text conflicts kept the fork's Scryfall wording (checked 2026-12-11) with upstream's
+  mechanics; Radioactive Spider keeps its `PrecostDesc$ Fateful Bite` ability word, which upstream's typo pass
+  dropped.
 
 ### 2026-12-08, fifty-fifth deploy (desktop, Android, GitHub)
 
