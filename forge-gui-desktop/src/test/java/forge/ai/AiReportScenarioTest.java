@@ -4911,8 +4911,9 @@ public class AiReportScenarioTest extends AITest {
             forge.util.MyRandom.setRandom(new AlternatingDefenderRandom());
             final Player first = AiAttackController.choosePreferredDefenderPlayer(c.ai);
             final Player second = AiAttackController.choosePreferredDefenderPlayer(c.ai);
-            AssertJUnit.assertNotSame("the regression setup must make consecutive preferred-defender selections differ",
-                    first, second);
+            // the fork keeps one pick per turn and purpose (AiController.preferredDefender), so a second selection
+            // can't differ from the first; upstream's version of this test relies on it differing
+            AssertJUnit.assertSame("a second preferred-defender selection in the same turn is the first one", first, second);
 
             forge.util.MyRandom.setRandom(new AlternatingDefenderRandom());
             AssertJUnit.assertNull("a second preferred-defender selection must not turn a worthwhile attack into a free draw",

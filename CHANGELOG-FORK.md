@@ -491,6 +491,33 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+### 2026-12-20, fifty-seventh deploy (desktop, Android, GitHub) - upstream merge
+
+- **Upstream merge** (94 commits, 14 conflicting files): random decks follow the lobby's format (#13415, #13418,
+  #13423), AI spreads attacks across opponents (#13400) and forecasts what defenders can animate, crew or transform
+  with real payment accounting (`getPotentialCombatCreatures`), Peace in Our Time AI (#13327), RunawayLoop trigger
+  limit (#13413), Forge Launcher and Android IncrementalUpdater (#13347, #13116), any card as commander with deck
+  conformance off (#13365), Rogue Commander and Adventure fixes, GO TO JAIL and Underdome scripted upstream.
+  Resolutions:
+  - Upstream's random-deck format support replaces the fork's: `RandomDeckGenerator` now reads
+    `IHasGameType.getFormat()` (same value as the fork's `getRequiredFormat()`), so `getRandomDecks` lost its
+    `Supplier<GameFormat>`; an empty pick shows upstream's no-legal-deck message instead of falling back to a
+    generated deck. The fork's Commander bracket cap still filters the picks. `DeckgenUtil.buildFormatColorDeck`
+    keeps the fork's version (restricted cards get one copy rather than being left out); `DeckGeneratorBase.addSome`
+    takes the lower of the fork's restricted-card limit and upstream's format copy limit.
+  - `AiAttackController.getOpponentCreatures` sums upstream's per-player forecast over the defender's Two-Headed
+    Giant team (CR 805.10d).
+  - 2HG priority keeps the fork's team-first-player rule plus upstream's priority indicator refresh (#13343).
+  - `CdnUuidCache.getCdnUrlIfCached` takes a PaperCard upstream (meld backs); a collector-number overload stays for
+    the fork's token CDN lookups in `ImageFetcher`.
+  - Card scripts: GO TO JAIL and Underdome keep the fork's versions (owner's-upkeep trigger; Un-costs for any
+    silver-bordered ability); Braids, Arisen Nightmare gets upstream's sacrifice AI params and Prison Barricade its
+    `ETB$ True`, both with the fork's wording.
+  - Upstream's `peaceInOurTimeDoesNotRechooseTheMultiplayerDefender` set up two different consecutive defender
+    picks, which the fork's one-pick-per-turn cache rules out; its setup check now asserts the cached pick, and its
+    Peace in Our Time assertion is unchanged. Suite 5997 run, 1 failed (that test), 16 skipped; AiReportScenarioTest
+    rerun 675/0.
+
 ### 2026-12-11, fifty-sixth deploy (desktop, Android, GitHub) - Shroofus blocks, Equipment copies, Faction Dragon; upstream merge
 
 - **AI: blocks a pumped Shroofus Sproutsire.** A 4/1 Shroofus went through unblocked: a combat damage trigger only
