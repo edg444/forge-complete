@@ -611,9 +611,23 @@ public class DeckRecognizer {
     public List<Token> parseCardList(String[] cardList) {
         List<Token> tokens = new ArrayList<>();
         DeckSection referenceDeckSectionInParsing = null;  // default
-        
+        // True while the current Commander section was inferred from the leading cards rather than declared by a header
+        boolean commanderSectionInferred = false;
+        // Section to recognise the next card against, when it should differ from the last section emitted
+        DeckSection pendingRecognitionSection = null;
+
         for (String line : cardList) {
-            Token token = this.recognizeLine(line, referenceDeckSectionInParsing);
+            if (StringUtils.isBlank(line)) {
+                // A blank line closes an inferred Commander section (e.g. "1 Commander", "", "1 Card", ...),
+                // so the following cards are not pulled into it just because they could also be commanders
+                if (commanderSectionInferred && referenceDeckSectionInParsing == DeckSection.Commander) {
+                    pendingRecognitionSection = DeckSection.Main;
+                    commanderSectionInferred = false;
+                }
+                continue;
+            }
+            DeckSection recognitionSection = pendingRecognitionSection != null ? pendingRecognitionSection : referenceDeckSectionInParsing;
+            Token token = this.recognizeLine(line, recognitionSection);
             if (token == null)
                 continue;
 
@@ -632,6 +646,8 @@ public class DeckRecognizer {
 
             if (token.getType() == TokenType.DECK_SECTION_NAME) {
                 referenceDeckSectionInParsing = DeckSection.valueOf(token.getText());
+                commanderSectionInferred = false;
+                pendingRecognitionSection = null;
                 tokens.add(token);
                 continue;
             }
@@ -649,8 +665,11 @@ public class DeckRecognizer {
                         tokens.add(tokens.size() - 1, sectionToken);
                     else
                         tokens.add(sectionToken);
+                    // Only the very first section of a list without headers can be an inferred Commander one
+                    commanderSectionInferred = referenceDeckSectionInParsing == null && tokenSection == DeckSection.Commander;
                     referenceDeckSectionInParsing = tokenSection;
                 }
+                pendingRecognitionSection = null;
                 tokens.add(token);
                 continue;
             }

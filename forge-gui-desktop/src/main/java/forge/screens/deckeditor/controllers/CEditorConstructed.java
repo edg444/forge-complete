@@ -614,7 +614,7 @@ public final class CEditorConstructed extends CDeckEditor<Deck> {
                 DeckFormat df = gameType.getDeckFormat();
                 ItemPool<PaperCard> pool = commanderPool;
                 if (!FModel.getPreferences().getPrefBoolean(FPref.ENFORCE_DECK_LEGALITY) && !df.hasSignatureSpell()) {
-                    pool = normalPool.getFilteredPool(c -> df.isAllowedCommander(c.getRules(), false));
+                    pool = normalPool;
                 }
                 this.getCatalogManager().setup(ItemManagerConfig.COMMANDER_POOL);
                 this.getCatalogManager().setPool(pool, true);

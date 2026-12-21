@@ -257,7 +257,10 @@ public class ImageUtil {
 
         if (cp.getRules().getSplitType() == CardSplitType.Meld) {
             if (face.equals("back")) {
-                cardCollectorNumber = cp.getMeldBaseCard().getCollectorNumber().replaceAll("(\\d+)([sp]?)", "$1b$2");
+                cardCollectorNumber = getMeldResultCollectorNumber(cp);
+                if (cardCollectorNumber == null) {
+                    return null;
+                }
             }
             faceParam = "&face=front";
         } else if (cp.getRules().getOtherPart() != null) {
@@ -286,6 +289,12 @@ public class ImageUtil {
         String versionParam = useArtCrop ? "art_crop" : "normal";
         return String.format("%s/%s/%s?format=image&version=%s%s", ref.editionCode, encodeUtf8(ref.collectorNumber),
                 langCode, versionParam, ref.faceParam);
+    }
+
+    /** Scryfall lists a melded card on its own, under the base card's number with a "b". Null if the set lacks the base card. */
+    public static String getMeldResultCollectorNumber(PaperCard cp) {
+        PaperCard base = cp.getMeldBaseCard();
+        return base == null ? null : base.getCollectorNumber().replaceAll("(\\d+)([sp]?)", "$1b$2");
     }
 
     public static String getScryfallTokenDownloadUrl(String collectorNumber, String setCode, String langCode, String faceParam) {

@@ -21,6 +21,7 @@ import forge.deck.FormatChoices;
 import forge.deck.RandomDeckGenerator;
 import forge.game.GameFormat;
 import forge.game.GameType;
+import forge.game.IHasGameType;
 import forge.gamemodes.match.LocalLobby;
 import forge.item.PaperCard;
 import forge.model.FModel;
@@ -74,7 +75,7 @@ public class FormatRandomDeckTest extends AITest {
         initAndCreateGame();
         for (final String name : FORMATS) {
             final GameFormat format = FModel.getFormats().get(name);
-            final List<DeckProxy> decks = RandomDeckGenerator.getRandomDecks(() -> GameType.Constructed, () -> format, true);
+            final List<DeckProxy> decks = RandomDeckGenerator.getRandomDecks(constructedIn(format), true);
             for (int i = 0; i < 8; i++) {
                 assertLegal(format, decks.get(0).getDeck());
             }
@@ -85,8 +86,24 @@ public class FormatRandomDeckTest extends AITest {
     public void aRandomUserDeckIsLegalInTheFormat() {
         initAndCreateGame();
         final GameFormat format = FModel.getFormats().getStandard();
-        final List<DeckProxy> decks = RandomDeckGenerator.getRandomDecks(() -> GameType.Constructed, () -> format, true);
-        AssertJUnit.assertNull(format.getDeckConformanceProblem(decks.get(1).getDeck()));
+        final List<DeckProxy> decks = RandomDeckGenerator.getRandomDecks(constructedIn(format), true);
+        // with no legal saved deck the chooser shows getNoDeckMessage instead of a deck
+        final Deck deck = decks.get(1).getDeck();
+        AssertJUnit.assertTrue(deck == null || format.getDeckConformanceProblem(deck) == null);
+    }
+
+    private static IHasGameType constructedIn(final GameFormat format) {
+        return new IHasGameType() {
+            @Override
+            public GameType getGameType() {
+                return GameType.Constructed;
+            }
+
+            @Override
+            public GameFormat getFormat() {
+                return format;
+            }
+        };
     }
 
     @Test

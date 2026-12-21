@@ -394,7 +394,7 @@ public class DeckgenUtil {
 
             DeckGeneratorBase gen = null;
             CardDb cardDb = FModel.getMagicDb().getCommonCards();
-            if (formatFilter == null){
+            if (formatFilter == null) {
                 if (selection.size() == 1) {
                     gen = new DeckGeneratorMonoColor(cardDb, DeckFormat.Constructed, selection.get(0));
                 }
@@ -408,7 +408,7 @@ public class DeckgenUtil {
                     gen = new DeckGenerator5Color(cardDb, DeckFormat.Constructed);
                     deckName = "5 colors";
                 }
-            }else {
+            } else {
                 if (selection.size() == 1) {
                     gen = new DeckGeneratorMonoColor(cardDb, DeckFormat.Constructed, formatFilter, selection.get(0));
                 } else if (selection.size() == 2) {
@@ -737,7 +737,6 @@ public class DeckgenUtil {
         return generateRandomCommanderDeck(commander, format, forAi, isCardGen,
                 CommanderBracketEnforcement.generationCap(FModel.getPreferences().getPrefInt(ForgePreferences.FPref.DECKGEN_MAXIMUM_COMMANDER_BRACKET)));
     }
-
     /** Generate a random Commander deck with an optional maximum bracket. */
     public static Deck generateRandomCommanderDeck(PaperCard commander, DeckFormat format, boolean forAi, boolean isCardGen, int maxBracket) {
         final Deck deck;
@@ -779,7 +778,7 @@ public class DeckgenUtil {
                 selectedPartner = getRandomPartnerCommander(preSelectedCards, commander, format);
             }
             if (selectedPartner != null) {
-                preSelectedCards.removeAll(StaticData.instance().getCommonCards().getAllCards(selectedPartner));
+                preSelectedCards.removeIf(PaperCardPredicates.name(selectedPartner.getName()));
             }
 
             //randomly remove cards
@@ -802,7 +801,7 @@ public class DeckgenUtil {
                 ++i;
             }
             preSelectedCards.removeAll(toRemove);
-            preSelectedCards.removeAll(StaticData.instance().getCommonCards().getAllCards(commander));
+            preSelectedCards.removeIf(PaperCardPredicates.name(commander.getName()));
             preSelectedCards = limitCardsToCommanderBracket(preSelectedCards, commander, selectedPartner, maxBracket);
         } else {
             IDeckGenPool cardDb = FModel.getMagicDb().getCommonCards();

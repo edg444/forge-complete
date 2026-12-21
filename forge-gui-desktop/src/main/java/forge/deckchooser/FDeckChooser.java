@@ -61,6 +61,7 @@ public class FDeckChooser extends JPanel implements IDecksComboBoxListener {
     private String lastLoadedUrlDeckName;
     private UiCommand deckSelectionCommand;
     private boolean updatingDeckPool;
+    private DeckProxy lastSelectedDeck;
 
     private boolean isAi;
 
@@ -245,7 +246,7 @@ public class FDeckChooser extends JPanel implements IDecksComboBoxListener {
     }
 
     private void updateCommanderPrecons() {
-        updateDecks(DeckProxy.getAllCommanderPreconDecks(), ItemManagerConfig.COMMANDER_DECKS);
+        updateDecks(DeckProxy.getAllCommanderPreconDecks(), ItemManagerConfig.COMMANDER_PRECON_DECKS);
     }
 
     private void updateQuestEvents() {
@@ -253,7 +254,7 @@ public class FDeckChooser extends JPanel implements IDecksComboBoxListener {
     }
 
     private void updateRandom() {
-        updateDecks(RandomDeckGenerator.getRandomDecks(lstDecks, lstDecks::getRequiredFormat, isAi), ItemManagerConfig.STRING_ONLY);
+        updateDecks(RandomDeckGenerator.getRandomDecks(lstDecks, isAi), ItemManagerConfig.STRING_ONLY);
     }
 
     private void updateNetDecks() {
@@ -378,7 +379,8 @@ public class FDeckChooser extends JPanel implements IDecksComboBoxListener {
             return result;
         }
 
-        return new RegisteredPlayer(getDeck());
+        final Deck deck = getDeck();
+        return deck == null ? null : new RegisteredPlayer(deck);
     }
 
     public void populate() {
@@ -442,6 +444,16 @@ public class FDeckChooser extends JPanel implements IDecksComboBoxListener {
         if (deckSelectionCommand != null) {
             deckSelectionCommand.run();
         }
+
+        // The lobby repeats the selection whenever it updates, so only a new one gets the message
+        final DeckProxy selected = lstDecks.getSelectedItem();
+        if (selected != lastSelectedDeck && isShowing() && selected instanceof RandomDeckGenerator random) {
+            final String message = random.getNoDeckMessage();
+            if (message != null) {
+                FThreads.invokeInEdtLater(() -> FOptionPane.showMessageDialog(message));
+            }
+        }
+        lastSelectedDeck = selected;
     }
 
     private void loadDeckFromUrl() {

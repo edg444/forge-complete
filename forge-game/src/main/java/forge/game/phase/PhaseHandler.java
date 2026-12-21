@@ -1609,6 +1609,7 @@ public class PhaseHandler implements IHasForgeLog {
                 if (acted && pPlayerPriority.isOnGiantTeam()) {
                     // CR 805.5: teams have priority, so the acting player's whole team gets it back, from its first player
                     setPriority(pPlayerPriority.getGiantTeam().getFirst());
+                    updatePriorityForView();
                 }
                 // Don't copy last state if we're in the middle of rolling back a spell...
                 if (!rollback) {
@@ -1686,6 +1687,10 @@ public class PhaseHandler implements IHasForgeLog {
             return;
         }
 
+        updatePriorityForView();
+    }
+
+    private void updatePriorityForView() {
         for (final Player p : game.getPlayers()) {
             p.setHasPriority(getPriorityPlayer() == p);
         }

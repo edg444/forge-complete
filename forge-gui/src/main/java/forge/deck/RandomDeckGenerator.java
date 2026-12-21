@@ -9,10 +9,11 @@ import forge.localinstance.properties.ForgePreferences;
 import forge.model.FModel;
 import forge.util.Aggregates;
 import forge.util.IterableUtil;
+import forge.util.Localizer;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Supplier;
+import java.util.function.Predicate;
 
 public class RandomDeckGenerator extends DeckProxy implements Comparable<RandomDeckGenerator> {
     private enum RandomDeckType {
@@ -21,34 +22,31 @@ public class RandomDeckGenerator extends DeckProxy implements Comparable<RandomD
         Favorite
     }
 
-    /** @param format0 the format the decks must be legal in when they are picked, or null for none */
-    public static List<DeckProxy> getRandomDecks(final IHasGameType lstDecks0, final Supplier<GameFormat> format0, final boolean isAi0) {
+    public static List<DeckProxy> getRandomDecks(final IHasGameType lstDecks0, final boolean isAi0) {
         final List<DeckProxy> decks = new ArrayList<>();
 
-        decks.add(new RandomDeckGenerator("Random Generated Deck", RandomDeckType.Generated, lstDecks0, format0, isAi0));
-        decks.add(new RandomDeckGenerator("Random User Deck", RandomDeckType.User, lstDecks0, format0, isAi0));
-        decks.add(new RandomDeckGenerator("Random Favorite Deck", RandomDeckType.Favorite, lstDecks0, format0, isAi0));
+        decks.add(new RandomDeckGenerator("Random Generated Deck", RandomDeckType.Generated, lstDecks0, isAi0));
+        decks.add(new RandomDeckGenerator("Random User Deck", RandomDeckType.User, lstDecks0, isAi0));
+        decks.add(new RandomDeckGenerator("Random Favorite Deck", RandomDeckType.Favorite, lstDecks0, isAi0));
 
         return decks;
     }
 
     public static Deck getRandomUserDeck(final IHasGameType lstDecks0, final boolean isAi0) {
-        RandomDeckGenerator generator = new RandomDeckGenerator(null, RandomDeckType.User, lstDecks0, () -> null, isAi0);
+        RandomDeckGenerator generator = new RandomDeckGenerator(null, RandomDeckType.User, lstDecks0, isAi0);
         return generator.getDeck();
     }
 
     private final String name;
     private final RandomDeckType type;
     private final IHasGameType lstDecks;
-    private final Supplier<GameFormat> format;
     private final boolean isAi;
 
-    private RandomDeckGenerator(final String name0, final RandomDeckType type0, final IHasGameType lstDecks0, final Supplier<GameFormat> format0, final boolean isAi0) {
+    private RandomDeckGenerator(final String name0, final RandomDeckType type0, final IHasGameType lstDecks0, final boolean isAi0) {
         super();
         name = name0;
         type = type0;
         lstDecks = lstDecks0;
-        format = format0;
         isAi = isAi0;
     }
 
@@ -67,16 +65,41 @@ public class RandomDeckGenerator extends DeckProxy implements Comparable<RandomD
         return Integer.compare(type.ordinal(), d.type.ordinal());
     }
 
+    /** Null when none of the player's decks can be picked. {@link #getNoDeckMessage} says why. */
     @Override
     public Deck getDeck() {
-        switch (type) {
-            case Generated:
-                return getGeneratedDeck();
-            case User:
-                return getUserDeck();
-            default:
-                return getFavoriteDeck();
+        if (type == RandomDeckType.Generated) {
+            return getGeneratedDeck();
         }
+        final Iterable<DeckProxy> decks = getDecksToPickFrom();
+        if (Iterables.isEmpty(decks)) {
+            return isSchemeOrPlanar() ? getGeneratedDeck() : null;
+        }
+        if (type == RandomDeckType.User && isAi && FModel.getPreferences().getPrefBoolean(ForgePreferences.FPref.UI_AUTO_AIDECK_SELECTION)) {
+            Iterable<DeckProxy> AIDecks = IterableUtil.filter(decks, deckProxy -> deckProxy.getAI().inMainDeck == 0);
+            if (Iterables.size(AIDecks) > 10)
+                return Aggregates.random(AIDecks).getDeck();
+        }
+        return Aggregates.random(decks).getDeck();
+    }
+
+    /** Why there is no deck to pick, or null when there is one. */
+    public String getNoDeckMessage() {
+        if (type == RandomDeckType.Generated || isSchemeOrPlanar() || !Iterables.isEmpty(getDecksToPickFrom())) {
+            return null;
+        }
+        final GameFormat format = lstDecks.getFormat();
+        return Localizer.getInstance().getMessage(type == RandomDeckType.User ? "lblNoLegalDecks" : "lblNoLegalFavoriteDecks",
+                format == null ? lstDecks.getGameType() : format.getName());
+    }
+
+    /** These go with a main deck, so they are still generated when the player has none. */
+    private boolean isSchemeOrPlanar() {
+        return lstDecks.getGameType() == GameType.Archenemy || lstDecks.getGameType() == GameType.Planechase;
+    }
+
+    private Iterable<DeckProxy> getDecksToPickFrom() {
+        return type == RandomDeckType.User ? getUserDecks() : getFavoriteDecks();
     }
 
     private Deck getGeneratedDeck() {
@@ -97,9 +120,9 @@ public class RandomDeckGenerator extends DeckProxy implements Comparable<RandomD
             case Planechase:
                 return DeckgenUtil.generatePlanarDeck();
             default:
-                final GameFormat required = format.get();
-                if (required != null) {
-                    return generateRandomColorDeckOfFormat(required);
+                final GameFormat format = lstDecks.getFormat();
+                if (format != null) {
+                    return generateRandomColorDeckOfFormat(format);
                 }
                 while (true) {
                     switch (Aggregates.random(DeckType.ConstructedOptions)) {
@@ -123,9 +146,9 @@ public class RandomDeckGenerator extends DeckProxy implements Comparable<RandomD
                         case MODERN_CARDGEN_DECK:
                             return DeckgenUtil.buildLDACArchetypeDeck(FModel.getFormats().getModern(), isAi);
                         case LEGACY_CARDGEN_DECK:
-                            return DeckgenUtil.buildLDACArchetypeDeck(FModel.getFormats().get("Legacy"), isAi);
+                            return DeckgenUtil.buildLDACArchetypeDeck(FModel.getFormats().getLegacy(), isAi);
                         case VINTAGE_CARDGEN_DECK:
-                            return DeckgenUtil.buildLDACArchetypeDeck(FModel.getFormats().get("Vintage"), isAi);
+                            return DeckgenUtil.buildLDACArchetypeDeck(FModel.getFormats().getVintage(), isAi);
                         case PAUPER_CARDGEN_DECK:
                             return DeckgenUtil.buildLDACArchetypeDeck(FModel.getFormats().getPauper(), isAi);
                         case THEME_DECK:
@@ -137,7 +160,7 @@ public class RandomDeckGenerator extends DeckProxy implements Comparable<RandomD
         }
     }
 
-    private Deck generateRandomColorDeckOfFormat(GameFormat required) {
+    private Deck generateRandomColorDeckOfFormat(GameFormat format) {
         int count;
         List<String> colors;
         colors = new ArrayList<>();
@@ -145,13 +168,11 @@ public class RandomDeckGenerator extends DeckProxy implements Comparable<RandomD
         for (int i = 1; i <= count; i++) {
             colors.add("Random " + i);
         }
-        return DeckgenUtil.buildFormatColorDeck(colors, required, isAi);
+        return DeckgenUtil.buildFormatColorDeck(colors, format, isAi);
     }
 
-    private Deck getUserDeck() {
-        Iterable<DeckProxy> decks;
-        final GameType gameType = lstDecks.getGameType();
-        decks = switch (gameType) {
+    private Iterable<DeckProxy> getUserDecks() {
+        return withinBracketCap(switch (lstDecks.getGameType()) {
             case CommanderGauntlet, Commander -> DeckProxy.getAllCommanderDecks(DeckFormat.Commander.isLegalDeckPredicate());
             case Oathbreaker -> DeckProxy.getAllOathbreakerDecks(DeckFormat.Oathbreaker.isLegalDeckPredicate());
             case TinyLeaders -> DeckProxy.getAllTinyLeadersDecks(DeckFormat.TinyLeaders.isLegalDeckPredicate());
@@ -159,40 +180,28 @@ public class RandomDeckGenerator extends DeckProxy implements Comparable<RandomD
             case Brawl -> DeckProxy.getAllBrawlDecks(DeckFormat.Brawl.isLegalDeckPredicate());
             case Archenemy -> DeckProxy.getAllSchemeDecks(DeckFormat.Archenemy.isLegalDeckPredicate());
             case Planechase -> DeckProxy.getAllPlanarDecks(DeckFormat.Planechase.isLegalDeckPredicate());
-            default -> DeckProxy.getAllConstructedDecks(gameType.getDeckFormat().isLegalDeckPredicate());
-        };
-        decks = legalInFormat(withinBracketCap(decks));
-        if (Iterables.isEmpty(decks)) {
-            return getGeneratedDeck(); //fall back to generated deck if no decks in filtered list
-        }
-        if (isAi && FModel.getPreferences().getPrefBoolean(ForgePreferences.FPref.UI_AUTO_AIDECK_SELECTION)) {
-            Iterable<DeckProxy> AIDecks = IterableUtil.filter(decks, deckProxy -> deckProxy.getAI().inMainDeck == 0);
-            if (Iterables.size(AIDecks) > 10)
-                return Aggregates.random(AIDecks).getDeck();
-        }
-        return Aggregates.random(decks).getDeck();
+            default -> DeckProxy.getAllConstructedDecks(isLegalConstructedDeck());
+        });
     }
 
-    private Deck getFavoriteDeck() {
+    private Predicate<Deck> isLegalConstructedDeck() {
+        final Predicate<Deck> isLegal = lstDecks.getGameType().getDeckFormat().isLegalDeckPredicate();
+        final GameFormat format = lstDecks.getFormat();
+        return format == null ? isLegal : isLegal.and(format::isDeckLegal);
+    }
+
+    private Iterable<DeckProxy> getFavoriteDecks() {
         Iterable<DeckProxy> decks = switch (lstDecks.getGameType()) {
             case CommanderGauntlet, Commander -> DeckProxy.getAllCommanderDecks();
             case Oathbreaker -> DeckProxy.getAllOathbreakerDecks();
             case TinyLeaders -> DeckProxy.getAllTinyLeadersDecks();
             case DuelCommander -> DeckProxy.getAllDuelCommanderDecks();
+            case Brawl -> DeckProxy.getAllBrawlDecks();
             case Archenemy -> DeckProxy.getAllSchemeDecks();
             case Planechase -> DeckProxy.getAllPlanarDecks();
-            default -> DeckProxy.getAllConstructedDecks();
+            default -> DeckProxy.getAllConstructedDecks(isLegalConstructedDeck());
         };
-        decks = legalInFormat(withinBracketCap(IterableUtil.filter(decks, DeckProxy::isFavoriteDeck)));
-        if (Iterables.isEmpty(decks)) {
-            return getGeneratedDeck(); //fall back to generated deck if no favorite decks
-        }
-        return Aggregates.random(decks).getDeck();
-    }
-
-    private Iterable<DeckProxy> legalInFormat(final Iterable<DeckProxy> decks) {
-        final GameFormat required = format.get();
-        return required == null ? decks : IterableUtil.filter(decks, d -> required.isDeckLegal(d.getDeck()));
+        return withinBracketCap(IterableUtil.filter(decks, DeckProxy::isFavoriteDeck));
     }
 
     /** Under an enforced bracket cap, an AI seat's random Commander deck is one that fits, when any does. */
