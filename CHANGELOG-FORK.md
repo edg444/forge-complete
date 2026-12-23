@@ -502,7 +502,7 @@ off, a human plays through the prompts of phases 1 and 2).
   - AI fix: asked to pay damage or life to stop an opponent's noncreature token, it always paid, even when that killed it. It
     now keeps to its usual life limits.
 
-- **Prismatic Pride** (PUNK): 19 of the 20 cards scripted (Alesha, Who Makes History is waiting on a ruling). Tested in
+- **Prismatic Pride** (PUNK): all 20 cards scripted. Tested in
   `PrismaticPrideTest`.
   - Commander pairs: "If she is, a Nissa card can also be your commander" (Chandra/Nissa, Huatli/Saheeli, Ral/Tomik) and
     "alongside" (King Kynaios/King Tiro) are read from the card text by `CardRules.canBePartnerCommanders`. A Nissa card
@@ -512,6 +512,10 @@ off, a human plays through the prompts of phases 1 and 2).
     `Spell.MayPlaySpendLoyalty` (Ashiok; loyalty may be mixed with ordinary mana), `LifeGainedTimesThisTurn` for players
     (Rocco), GainLife's `RememberGainers$` (Segante), NameCard's `ForPlayerOnly$` with the `NamedByYou` property (Xantcha),
     the added counters on `CounterTypeAddedAll` triggers (Yuma), and the artifact type Note.
+  - Alesha, Who Makes History: her Rulebreaker "trans characters" are a user-approved list (2026-12-23): Alesha, Arcee, Cadira,
+    Felothar, Gray (Gray and Adira), Klement, Rose Noble, Xantcha and Yuma, every legendary creature or planeswalker card with
+    the name; nonbinary characters aren't counted. New: `ExemptCharacters$` for `DeckRule:ColorIdentity`, and ChangeZone's
+    `MayAttack$` ("if she is attacking, you may have that creature enter tapped and attacking").
   - AI: votes for Felothar, a name for Xantcha's pump, lends Zinnia out only in multiplayer, and now pays a cost of its own
     ability that searches the library (it never did, for any card).
 

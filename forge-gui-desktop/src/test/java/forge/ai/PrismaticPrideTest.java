@@ -634,4 +634,121 @@ public class PrismaticPrideTest extends AITest {
         AssertJUnit.assertEquals(0, back.getCounters(CounterEnumType.P1P1));
         AssertJUnit.assertTrue(theirs.isInPlay());
     }
+
+    private static final java.util.Set<String> TRANS_CHARACTERS = java.util.Set.of("Alesha, Who Laughs at Fate",
+            "Alesha, Who Makes History", "Alesha, Who Smiles at Death", "Arcee, Sharpshooter", "Cadira, Caller of the Small",
+            "Felothar, Dawn of the Abzan", "Felothar, Rights and Wrongs", "Felothar the Steadfast",
+            "Gray and Adira, Forever Joined", "Klement, Novice Acolyte", "Rose Noble", "Xantcha, Contains Multitudes",
+            "Xantcha, Sleeper Agent", "Yuma, Plant Parent", "Yuma, Proud Protector");
+
+    /** The rule covers the nine approved characters' cards and nothing else in the card pool, a new card included. */
+    @Test
+    public void aleshaAllowsTransCharacters() {
+        initAndCreateGame();
+        java.util.List<forge.deck.DeckRuleColorIdentity> ciRules = new java.util.ArrayList<>();
+        for (forge.deck.DeckRule r : forge.deck.DeckRule.parseAll(
+                FModel.getMagicDb().getCommonCards().getCard("Alesha, Who Makes History"))) {
+            if (r instanceof forge.deck.DeckRuleColorIdentity) {
+                ciRules.add((forge.deck.DeckRuleColorIdentity) r);
+            }
+        }
+        AssertJUnit.assertEquals(1, ciRules.size());
+        java.util.Set<String> allowed = new java.util.TreeSet<>();
+        for (PaperCard c : FModel.getMagicDb().getCommonCards().getUniqueCards()) {
+            if (!c.getRules().getType().isBasicLand() && DeckFormat.allowsOffColorIdentity(ciRules, c)) {
+                allowed.add(c.getName());
+            }
+        }
+        AssertJUnit.assertEquals(new java.util.TreeSet<>(TRANS_CHARACTERS), allowed);
+    }
+
+    private String aleshaDeckProblem(String... cards) {
+        Deck d = new Deck("alesha");
+        d.getOrCreate(DeckSection.Commander).add(FModel.getMagicDb().getCommonCards().getCard("Alesha, Who Makes History"));
+        for (String c : cards) {
+            d.getMain().add(FModel.getMagicDb().getCommonCards().getCard(c));
+        }
+        d.getMain().add(FModel.getMagicDb().getCommonCards().getCard("Mountain"), 99 - cards.length);
+        return DeckFormat.Commander.getDeckConformanceProblem(d);
+    }
+
+    @Test
+    public void aleshaDecks() {
+        initAndCreateGame();
+        AssertJUnit.assertNull(aleshaDeckProblem("Cadira, Caller of the Small", "Rose Noble", "Yuma, Proud Protector",
+                "Gray and Adira, Forever Joined", "Felothar the Steadfast", "Forest", "Island"));
+        AssertJUnit.assertNotNull("nonbinary characters aren't on the list", aleshaDeckProblem("Hallar, the Firefletcher"));
+        AssertJUnit.assertNotNull(aleshaDeckProblem("Grizzly Bears"));
+        AssertJUnit.assertNotNull(aleshaDeckProblem("Temple Garden"));
+    }
+
+    private Card returnWithAlesha(boolean attacking, boolean dies, String... blockers) {
+        start(2);
+        Card alesha = addCard("Alesha, Who Makes History", ai);
+        alesha.setSickness(false);
+        for (String b : blockers) {
+            addCard(b, opp);
+        }
+        Card bears = addCardToZone("Grizzly Bears", ai, ZoneType.Graveyard);
+        addCardToZone("Hill Giant", ai, ZoneType.Graveyard);
+        addCardToZone("Grizzly Bears", opp, ZoneType.Graveyard);
+        sba();
+        if (attacking) {
+            game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, ai);
+            game.getPhaseHandler().setCombat(new forge.game.combat.Combat(ai));
+            game.getCombat().addAttacker(alesha, opp);
+        }
+        SpellAbility back = svar(alesha, "TrigReturn");
+        AssertJUnit.assertEquals("only your own small creature card", java.util.List.of(bears),
+                new java.util.ArrayList<>(forge.game.card.CardUtil.getValidCardsToTarget(back)));
+        back.getTargets().add(bears);
+        if (dies) {
+            game.getAction().destroy(alesha, null, false, forge.game.ability.AbilityKey.newMap());
+            AssertJUnit.assertTrue(game.getCardState(alesha).isInZone(ZoneType.Graveyard));
+        }
+        AbilityUtils.resolve(back);
+        Card now = game.getCardState(bears);
+        AssertJUnit.assertTrue(now.isInZone(ZoneType.Battlefield));
+        return now;
+    }
+
+    @Test
+    public void aleshaReturnsAnAttacker() {
+        Card c = returnWithAlesha(true, false);
+        AssertJUnit.assertTrue(c.isTapped());
+        AssertJUnit.assertEquals(opp, game.getCombat().getDefenderByAttacker(c));
+        c = returnWithAlesha(true, true);
+        AssertJUnit.assertTrue("she was attacking when she died", c.isTapped() && c.isAttacking());
+    }
+
+    @Test
+    public void aleshaMayKeepItHome() {
+        Card c = returnWithAlesha(false, false);
+        AssertJUnit.assertFalse("she only entered", c.isTapped());
+        c = returnWithAlesha(true, false, "Hill Giant");
+        AssertJUnit.assertFalse("the AI won't throw it at a bigger blocker", c.isTapped() || c.isAttacking());
+    }
+
+    @Test
+    public void aleshaTriggersOnEnteringAndAttacking() {
+        start(2);
+        addCardToZone("Grizzly Bears", ai, ZoneType.Graveyard);
+        addCards("Badlands", 3, ai);
+        addCards("Plateau", 2, ai);
+        Card alesha = addCardToZone("Alesha, Who Makes History", ai, ZoneType.Hand);
+        sba();
+        use(alesha.getFirstSpellAbility());
+        AssertJUnit.assertTrue(only("Grizzly Bears").isInZone(ZoneType.Battlefield));
+        AssertJUnit.assertFalse(only("Grizzly Bears").isTapped());
+
+        start(2);
+        alesha = addCard("Alesha, Who Makes History", ai);
+        alesha.setSickness(false);
+        addCardToZone("Grizzly Bears", ai, ZoneType.Graveyard);
+        sba();
+        playUntilPhase(game, PhaseType.COMBAT_DECLARE_BLOCKERS);
+        AssertJUnit.assertTrue("the AI attacked with her", alesha.isTapped());
+        AssertJUnit.assertTrue(only("Grizzly Bears").isInZone(ZoneType.Battlefield));
+        AssertJUnit.assertTrue(only("Grizzly Bears").isAttacking());
+    }
 }

@@ -29,16 +29,18 @@ import forge.item.PaperCard;
 
 /**
  * {@code DeckRule:ColorIdentity:Exempt$ <branches> | Disable$ True | AllowedAdditionalColor$
- * <n> | AllowedAdditionalColorType$ <branches> | ExemptUniversesBeyond$ True} - exempts matching cards from the deck's
+ * <n> | AllowedAdditionalColorType$ <branches> | ExemptUniversesBeyond$ True | ExemptCharacters$ <a;b>} - exempts matching cards from the deck's
  * color-identity check, disables it entirely, or lets the player choose (Cryptic Spires-style,
  * via the deck editor) up to {@code n} extra colors for cards matching a branch to use. ExemptUniversesBeyond$
- * (Byode, Inverse Sun) exempts Universes Beyond printings, which only the printing knows. Branch
+ * (Byode, Inverse Sun) exempts Universes Beyond printings, which only the printing knows. ExemptCharacters$ (Alesha, Who
+ * Makes History) exempts every card of the characters named, see {@link CardRules#isCharacter}. Branch
  * grammar/matching: {@link CardRulesPredicates#restrictionList}.
  */
 public class DeckRuleColorIdentity extends DeckRule {
     private final Predicate<CardRules> exemptPredicate;
     private final boolean disabled;
     private final boolean exemptUniversesBeyond;
+    private final List<String> exemptCharacters = new java.util.ArrayList<>();
     private final Predicate<CardRules> additionalColorPredicate;
     private final int additionalColorCount;
     private final byte allowedAdditionalColors;
@@ -48,6 +50,12 @@ public class DeckRuleColorIdentity extends DeckRule {
         super(params);
         disabled = "True".equalsIgnoreCase(params.get("Disable"));
         exemptUniversesBeyond = "True".equalsIgnoreCase(params.get("ExemptUniversesBeyond"));
+        final String characters = params.get("ExemptCharacters");
+        if (characters != null) {
+            for (final String character : characters.split(";")) {
+                exemptCharacters.add(character.trim());
+            }
+        }
         final String exempt = params.get("Exempt");
         exemptPredicate = exempt != null ? CardRulesPredicates.restrictionList(exempt) : card -> false;
         final String additionalColor = params.get("AllowedAdditionalColor");
@@ -75,7 +83,7 @@ public class DeckRuleColorIdentity extends DeckRule {
 
     /** True if the candidate matches at least one {@code Exempt$} branch (or the check is fully disabled). */
     public boolean allowsOffColorIdentity(final CardRules candidate) {
-        return disabled || exemptPredicate.test(candidate);
+        return disabled || exemptPredicate.test(candidate) || exemptCharacters.stream().anyMatch(candidate::isCharacter);
     }
 
     /** Like {@link #allowsOffColorIdentity(CardRules)}, plus the exemptions that depend on the printing. */

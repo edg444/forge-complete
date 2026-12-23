@@ -624,6 +624,7 @@ public class ChangeZoneEffect extends SpellAbilityEffect {
             }
 
             Card movedCard;
+            boolean entersAttacking = false;
             Map<AbilityKey, Object> moveParams = AbilityKey.newMap();
             AbilityKey.addCardZoneTableParams(moveParams, triggerList);
 
@@ -637,7 +638,8 @@ public class ChangeZoneEffect extends SpellAbilityEffect {
                     }
                 }
 
-                if (sa.hasParam("Tapped") || sa.isNinjutsu()) {
+                entersAttacking = mayEnterAttacking(sa, gameCard);
+                if (sa.hasParam("Tapped") || sa.isNinjutsu() || entersAttacking) {
                     gameCard.setTapped(true);
                 }
                 if (sa.hasParam("Transformed")) {
@@ -745,7 +747,7 @@ public class ChangeZoneEffect extends SpellAbilityEffect {
                 if (sa.hasParam("LeaveBattlefield")) {
                     addLeaveBattlefieldReplacement(movedCard, sa, sa.getParam("LeaveBattlefield"));
                 }
-                if (addToCombat(movedCard, sa, "Attacking", "Blocking")) {
+                if (addToCombat(movedCard, sa, entersAttacking ? "MayAttack" : "Attacking", "Blocking")) {
                     combatChanged = true;
                 }
                 if (sa.hasParam("Ustujnin") && game.getCombat() != null) {
@@ -1907,4 +1909,23 @@ public class ChangeZoneEffect extends SpellAbilityEffect {
         return Pair.of(dest1, libPos1);
     }
 
+
+    /**
+     * Alesha, Who Makes History - MayAttack$ True: "If she is attacking, you may have that creature enter tapped and
+     * attacking." If the source has left the battlefield, whether it was attacking as it left counts (CR 608.2h).
+     */
+    private static boolean mayEnterAttacking(final SpellAbility sa, final Card entering) {
+        if (!sa.hasParam("MayAttack")) {
+            return false;
+        }
+        final Card host = sa.getHostCard();
+        final Game game = host.getGame();
+        if (!game.getPhaseHandler().inCombat() || !entering.isCreature() || !game.getChangeZoneLKIInfo(host).isAttacking()) {
+            return false;
+        }
+        final Map<String, Object> params = PlayerController.affectedCardsParams(Collections.singletonList(entering));
+        params.put("MayAttack", entering);
+        return sa.getActivatingPlayer().getController().confirmAction(sa, null,
+                Localizer.getInstance().getMessage("lblDoYouWantEnterAttacking", entering.getTranslatedName()), entering, params);
+    }
 }

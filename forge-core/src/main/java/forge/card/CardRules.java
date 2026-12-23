@@ -447,6 +447,12 @@ public final class CardRules implements ICardCharacteristics {
         return m.find() && b.nameHasWord(m.group(1));
     }
 
+    /** Whether this is a card of that character: a legendary creature or planeswalker with those words in its name. */
+    public boolean isCharacter(String name) {
+        final CardType type = mainPart.getType();
+        return type.isLegendary() && (type.isCreature() || type.isPlaneswalker()) && nameHasWord(name);
+    }
+
     private boolean nameHasWord(String word) {
         return Pattern.compile("(^|[^\\p{L}])" + Pattern.quote(word) + "($|[^\\p{L}'])").matcher(getName()).find();
     }

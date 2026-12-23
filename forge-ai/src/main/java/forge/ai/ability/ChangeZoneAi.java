@@ -2663,7 +2663,24 @@ public class ChangeZoneAi extends SpellAbilityAi {
             // Buried Ogre: a creature that starts in the graveyard is only worth it to a deck that can bring it back
             return deckReanimates(player, sa.getHostCard());
         }
+        if (params != null && params.get("MayAttack") instanceof Card) {
+            return entersAttackingSafely(player, (Card) params.get("MayAttack"));
+        }
         // AI was never asked
+        return true;
+    }
+
+    /** Whether a creature put onto the battlefield mid-attack would hurt someone without an untapped blocker to kill it. */
+    private static boolean entersAttackingSafely(final Player ai, final Card creature) {
+        if (creature.getNetCombatDamage() <= 0) {
+            return false;
+        }
+        for (final Card blocker : ai.getOpponents().getCreaturesInPlay()) {
+            if (blocker.isUntapped() && CombatUtil.canBlock(creature, blocker)
+                    && ComputerUtilCombat.canDestroyAttacker(ai, creature, blocker, null, false)) {
+                return false;
+            }
+        }
         return true;
     }
 
