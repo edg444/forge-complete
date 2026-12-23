@@ -27,6 +27,7 @@ public enum OptionalCost {
     StickerKicker2("Sticker kicker", ""),
     StickerKicker3("Sticker kicker", ""),
     StickerKicker4("Sticker kicker", ""),
+    Bite("Bite", ""), // Jace's Bloomburrow
     Generic("Generic", ""); // used by "Dragon Presence" and pseudo-kicker cards
 
     private String name;

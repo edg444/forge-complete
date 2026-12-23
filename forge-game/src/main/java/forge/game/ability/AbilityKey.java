@@ -148,6 +148,8 @@ public enum AbilityKey {
 
     // below shared across different Replacements, don't reuse
     InternalTriggerTable("InternalTriggerTable"),
+    ClashWinner("ClashWinner"),
+    ClashWinnerCard("ClashWinnerCard"),
     SimultaneousETB("SimultaneousETB"); // for CR 614.13c
 
     private String key;

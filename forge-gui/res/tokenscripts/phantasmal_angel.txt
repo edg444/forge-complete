@@ -1,0 +1,9 @@
+Name:Phantasmal Angel
+ManaCost:no cost
+Colors:blue
+Types:Creature Angel Illusion
+PT:4/4
+K:Flying
+T:Mode$ BecomesTarget | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ When this token becomes the target of a spell or ability, sacrifice it.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Self
+Oracle:Flying\nWhen this token becomes the target of a spell or ability, sacrifice it.

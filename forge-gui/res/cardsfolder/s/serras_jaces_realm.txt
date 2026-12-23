@@ -1,0 +1,13 @@
+Name:Serra's Jace's Realm
+ManaCost:no cost
+Types:Plane Serra's Jace's Realm
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When you planeswalk here, each player mills four cards, then they return an instant or sorcery card from their graveyard to their hand.
+SVar:TrigMill:DB$ Mill | NumCards$ 4 | Defined$ Player | SubAbility$ DBReturn
+SVar:DBReturn:DB$ RepeatEach | RepeatPlayers$ Player | StartingWithYou$ True | RepeatSubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZone | Hidden$ True | Mandatory$ True | Origin$ Graveyard | Destination$ Hand | DefinedPlayer$ Remembered | ChangeType$ Instant.RememberedPlayerOwn,Sorcery.RememberedPlayerOwn | ChangeTypeDesc$ instant or sorcery card | ChangeNum$ 1
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ TrigAngel | TriggerDescription$ Whenever you cast an instant or sorcery spell, create a 4/4 blue Angel Illusion creature token named Phantasmal Angel with flying and "When this token becomes the target of a spell or ability, sacrifice it."
+SVar:TrigAngel:DB$ Token | TokenScript$ phantasmal_angel | TokenOwner$ You
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigUntap | TriggerDescription$ Whenever chaos ensues, untap up to X target permanents, where X is 1 plus the number of Illusions you control.
+SVar:TrigUntap:DB$ Untap | ValidTgts$ Permanent | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select up to X target permanents
+SVar:X:Count$Valid Illusion.YouCtrl/Plus.1
+Oracle:When you planeswalk here, each player mills four cards, then they return an instant or sorcery card from their graveyard to their hand.\nWhenever you cast an instant or sorcery spell, create a 4/4 blue Angel Illusion creature token named Phantasmal Angel with flying and "When this token becomes the target of a spell or ability, sacrifice it."\nWhenever chaos ensues, untap up to X target permanents, where X is 1 plus the number of Illusions you control.

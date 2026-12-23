@@ -130,6 +130,11 @@ Pin
 [ArtifactTypes]
 Hat
 [PlanarTypes]
+City in a Bottle
+Sothera System
+Clashablanca
+Schoolyard
+Serra's Jace's Realm
 Amsterdam
 Atlanta
 Blind Eternities

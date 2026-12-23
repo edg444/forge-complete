@@ -504,7 +504,8 @@ public final class GameActionUtil {
                         costs.add(new OptionalCostValue(OptionalCost.ReduceG, cost));
                     }
                 } else {
-                    costs.add(new OptionalCostValue(OptionalCost.Generic, cost));
+                    // CostType$: a cost another card adds, told apart from the spell's own
+                    costs.add(new OptionalCostValue(OptionalCost.valueOf(stAb.getParamOrDefault("CostType", "Generic")), cost));
                 }
             }
         }

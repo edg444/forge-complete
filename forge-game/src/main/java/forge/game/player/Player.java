@@ -258,7 +258,9 @@ public class Player extends GameEntity implements Comparable<Player> {
      */
     public int askPersonalFact(final String key, final String title, final int min, final int max) {
         if (!personalFacts.containsKey(key)) {
-            personalFacts.put(key, getController().chooseNumber(null, title, min, max));
+            // the AI's own answer to LobbyCon is an ordinary night's; the rest it answers with an age
+            personalFacts.put(key, "SleepHours".equals(key) && getController().isAI() ? 7
+                    : getController().chooseNumber(null, title, min, max));
         }
         return personalFacts.get(key);
     }
@@ -2171,6 +2173,9 @@ public class Player extends GameEntity implements Comparable<Player> {
             notes.put(notedFor, new FCollection<>());
         }
         notes.get(notedFor).add(noted);
+    }
+    public boolean sharesNoteOf(final Player other, final String noted) {
+        return notes.entrySet().stream().anyMatch(e -> e.getValue().contains(noted) && other.getNotesForName(e.getKey()).contains(noted));
     }
     public FCollection<String> getNotesForName(String notedFor) {
         if (!notes.containsKey(notedFor)) {

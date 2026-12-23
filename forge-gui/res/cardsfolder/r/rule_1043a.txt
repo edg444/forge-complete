@@ -1,0 +1,14 @@
+Name:Rule 104.3a
+ManaCost:no cost
+Types:Plane City in a Bottle
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigFlip | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, flip a coin. If you win the flip, create a Mana Crypt token. If you lose the flip, each opponent creates a Treasure token.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Secondary$ True | Execute$ TrigFlip | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, flip a coin. If you win the flip, create a Mana Crypt token. If you lose the flip, each opponent creates a Treasure token.
+SVar:TrigFlip:DB$ FlipCoin | WinSubAbility$ DBCrypt | LoseSubAbility$ DBTreasure
+SVar:DBCrypt:DB$ CopyPermanent | DefinedName$ Mana Crypt
+SVar:DBTreasure:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ Opponent
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigSubgame | TriggerDescription$ Whenever chaos ensues, all players may agree to play a subgame. Each player who doesn't win the subgame loses half their life, rounded up. (Planar decks also go to the subgame, but this plane stays here. Rule 104.3a always applies, even after MagicCon is over.)
+SVar:TrigSubgame:DB$ Subgame | AllMustAgree$ True | RememberPlayers$ NotWin | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Remembered | ClearRememberedBeforeLoop$ True | RepeatSubAbility$ DBLoseLife
+SVar:DBLoseLife:DB$ LoseLife | LifeAmount$ X | Defined$ Player.IsRemembered
+SVar:X:PlayerCountRemembered$LifeTotal/HalfUp
+Oracle:When you planeswalk here and at the beginning of your upkeep, flip a coin. If you win the flip, create a Mana Crypt token. If you lose the flip, each opponent creates a Treasure token.\nWhenever chaos ensues, all players may agree to play a subgame. Each player who doesn't win the subgame loses half their life, rounded up. (Planar decks also go to the subgame, but this plane stays here. Rule 104.3a always applies, even after MagicCon is over.)

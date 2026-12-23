@@ -2933,6 +2933,11 @@ public class AbilityUtils implements IHasForgeParams {
         if (sq[0].equals("YourHeightHalves")) {
             return doXMath(player.getPersonalFact("HeightHalves"), expr, c, ctb);
         }
+        if (sq[0].equals("YourSleepHours")) { // LobbyCon
+            // the AI needs it to decide whether to target at all, before the question comes up
+            return doXMath(player.getController().isAI() ? player.askPersonalFact("SleepHours", "", 0, 24)
+                    : player.getPersonalFact("SleepHours"), expr, c, ctb);
+        }
         if (sq[0].equals("YourShoeSizeHalves")) {
             return doXMath(player.getPersonalFact("ShoeSizeHalves"), expr, c, ctb);
         }

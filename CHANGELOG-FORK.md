@@ -492,6 +492,8 @@ off, a human plays through the prompts of phases 1 and 2).
 ### Unreleased
 
 - **Black Lotus Unknown Planechase (OUNK), 22 more cards:** Alesha's Arena, Bagel Valley, Cat Café, Elvish Impersonation Contest (Phenomenon), Flamekin Village Square, Forbidden Peach Orchard, Georgia Technical Institute, Grachtengordel, Gravitational Capture, Ikori-All-You-Can-Eat, Jace's Capenna, Jalira's Showroom, Lorwyn Arena, New Coopenna, Overstuffed Bicycle Rack, Phoenix Nest, Pizza Parlor, Samut's Training Grounds, Terminus, End of the Line, Ureni's Lair, Waffle Hovel and You Encounter a Beholder!
+- **OUNK, 17 more:** Clash Me Outside, Cola Bottling Plant, Crime Scene, Fractured Realities, Goldengrave, Jace's Bloomburrow, Jace's Thuuuuunder Junction, Jace's Zendikar, LobbyCon, Mysterious Planet, Neon Graveyard, Rule 104.3a, Sandbox Black Market, Serra's Jace's Realm, Showdown of the Supers, Strixhaven Rivalry and Ultimate Team-Up.
+  - New: `CostType$` on `Mode$ OptionalCost` (tells a cost another card adds from the spell's own), `WinnerSubAbility$` on Clash, `Mode$ CantCommitCrime`, `Spell.CreatureHelpedCast`, `AllMustAgree$` on Subgame, and station on a plane.
 - **AI:** pays the reduced cost for spells an effect lets it cast (it turned down miracles from Aminatou, Veil Piercer that it could afford), and no longer holds a miracle for its second main phase.
 
 ### 2026-12-23, fifty-ninth deploy (desktop, Android, GitHub) - Unknown Event November 2026, Prismatic Pride; upstream merge

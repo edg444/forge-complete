@@ -1509,6 +1509,11 @@ public abstract class SpellAbility extends CardTraitBase implements ISpellAbilit
             return false;
         }
 
+        // Jace's Thuuuuunder Junction: nothing whose choice would be a crime; the choice is what's a crime, so not on resolution
+        if (!fizzleCheck && usesTargeting() && forge.game.zone.MagicStack.isForbiddenCrime(getActivatingPlayer(), entity)) {
+            return false;
+        }
+
         // R&D's Secret Lair - see StaticAbilityIgnoreErrata for which errata this reverses
         if (entity instanceof Card targetCard
                 && forge.game.staticability.StaticAbilityIgnoreErrata.targetBlockedReason(this, targetCard) != null) {

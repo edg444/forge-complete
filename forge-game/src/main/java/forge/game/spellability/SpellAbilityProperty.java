@@ -27,6 +27,33 @@ import java.util.Objects;
 import java.util.Set;
 
 public class SpellAbilityProperty {
+    /**
+     * Ultimate Team-Up: whether a creature its caster controls helped to cast the spell - tapped or sacrificed to pay a
+     * cost of it, tapped for it (convoke), or tapped or sacrificed for the mana spent on it.
+     */
+    private static boolean creatureHelpedCast(final SpellAbility sa) {
+        final Player caster = sa.getActivatingPlayer();
+        final java.util.function.Predicate<Card> helper = c -> c.isCreature() && c.getController().equals(caster);
+        for (final String key : new String[] {"Tapped", "Sacrificed"}) {
+            for (final Card c : sa.getPaidList(key)) {
+                if (helper.test(c)) {
+                    return true;
+                }
+            }
+            for (final SpellAbility mana : sa.getPayingManaAbilities()) {
+                for (final Card c : mana.getPaidList(key)) {
+                    if (helper.test(c)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        if (sa.getTappedForConvoke() != null && sa.getTappedForConvoke().anyMatch(helper)) {
+            return true;
+        }
+        return sa.getPayingMana().stream().map(Mana::getSourceCard).anyMatch(c -> c != null && helper.test(c));
+    }
+
     public static boolean hasProperty(SpellAbility sa, Player sourceController, Card source, String property, CardTraitBase spellAbility) {
         if (property.equals("MakesToken")) {
             return makesToken(sa);
@@ -109,6 +136,8 @@ public class SpellAbilityProperty {
             return sa.isMorphUp();
         } else if (property.equals("ManifestUp")) {
             return sa.isManifestUp();
+        } else if (property.equals("CreatureHelpedCast")) {
+            return creatureHelpedCast(sa);
         } else if (property.equals("Teamwork")) {
             return sa.isTeamwork();
         } else if (property.equals("Unlock")) {

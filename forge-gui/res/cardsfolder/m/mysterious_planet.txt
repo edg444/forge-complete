@@ -1,0 +1,11 @@
+Name:Mysterious Planet
+ManaCost:no cost
+Types:Plane Sothera System
+K:Station
+S:Mode$ Continuous | EffectZone$ Command | AffectedDefined$ Self | Station$ 6 | AddTrigger$ AttackLander | Description$ 6+: Whenever you attack a player, create a Lander token. (It's an artifact with {2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.")
+SVar:AttackLander:Mode$ AttackersDeclaredOneTarget | AttackingPlayer$ You | AttackedTarget$ Player | TriggerZones$ Command | Execute$ TrigLander | TriggerDescription$ Whenever you attack a player, create a Lander token.
+SVar:TrigLander:DB$ Token | TokenScript$ c_a_lander_sac_search | TokenOwner$ You
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigCounters | TriggerDescription$ Whenever chaos ensues, put a +1/+1 counter on each creature you control. Untap those creatures.
+SVar:TrigCounters:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBUntap
+SVar:DBUntap:DB$ UntapAll | ValidCards$ Creature.YouCtrl
+Oracle:Station (Tap another creature you control: Put charge counters equal to its power on this Planet. Station only as a sorcery.)\n6+: Whenever you attack a player, create a Lander token. (It's an artifact with {2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.")\nWhenever chaos ensues, put a +1/+1 counter on each creature you control. Untap those creatures.

@@ -1,0 +1,13 @@
+Name:Clash Me Outside
+ManaCost:no cost
+Types:Plane Clashablanca
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigClash | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, clash with each opponent. The winner creates an Omenpath enchantment token with "Sacrifice this enchantment: Choose one - Planeswalk; or chaos ensues. Activate only as a sorcery." (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Secondary$ True | Execute$ TrigClash | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, clash with each opponent. The winner creates an Omenpath enchantment token with "Sacrifice this enchantment: Choose one - Planeswalk; or chaos ensues. Activate only as a sorcery." (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+SVar:TrigClash:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBClash
+SVar:DBClash:DB$ Clash | Defined$ Remembered | WinnerSubAbility$ DBOmenpath
+SVar:DBOmenpath:DB$ Token | TokenScript$ c_e_omenpath_sac_planeswalk_chaos | TokenOwner$ TriggeredClashWinner
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigClashCast | TriggerDescription$ Whenever chaos ensues, clash with each opponent. The winner may cast the card they revealed without paying its mana cost.
+SVar:TrigClashCast:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBClashCast
+SVar:DBClashCast:DB$ Clash | Defined$ Remembered | WinnerSubAbility$ DBCast
+SVar:DBCast:DB$ Play | Defined$ TriggeredClashWinnerCard | Controller$ TriggeredClashWinner | ValidSA$ Spell | WithoutManaCost$ True | Optional$ True
+Oracle:When you planeswalk here and at the beginning of your upkeep, clash with each opponent. The winner creates an Omenpath enchantment token with "Sacrifice this enchantment: Choose one - Planeswalk; or chaos ensues. Activate only as a sorcery." (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)\nWhenever chaos ensues, clash with each opponent. The winner may cast the card they revealed without paying its mana cost.

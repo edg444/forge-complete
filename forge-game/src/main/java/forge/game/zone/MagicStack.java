@@ -1333,6 +1333,33 @@ public class MagicStack /* extends MyObservable */ implements Iterable<SpellAbil
         return TextUtil.concatNoSpace(simultaneousStackEntryList.toString(),"==", stack.toString());
     }
 
+    /** Whether targeting this would be a crime for the player: an opponent, or anything they control. */
+    public static boolean isCrimeTarget(final Player p, final forge.game.GameObject target) {
+        if (target instanceof Player opponent) {
+            return opponent.isOpponentOf(p);
+        }
+        if (target instanceof SpellAbility sp) {
+            return sp.getActivatingPlayer().isOpponentOf(p);
+        }
+        return target instanceof Card c && c.isInZones(List.of(ZoneType.Battlefield, ZoneType.Graveyard, ZoneType.Stack))
+                && c.getController().isOpponentOf(p);
+    }
+
+    /** Players can't commit crimes (Jace's Thuuuuunder Junction), and targeting this would be one. */
+    public static boolean isForbiddenCrime(final Player p, final forge.game.GameObject target) {
+        if (p == null || !isCrimeTarget(p, target)) {
+            return false;
+        }
+        for (final Card ca : p.getGame().getCardsIn(ZoneType.Command)) {
+            for (final forge.game.staticability.StaticAbility stAb : ca.getStaticAbilities()) {
+                if (stAb.checkConditions(forge.game.staticability.StaticAbilityMode.CantCommitCrime) && stAb.matchesValidParam("ValidPlayer", p)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     static protected boolean commitCrimeCheck(Player p, Iterable<TargetChoices> chosenTargets) {
         List<ZoneType> zoneList = List.of(ZoneType.Battlefield, ZoneType.Graveyard, ZoneType.Stack);
 

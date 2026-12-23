@@ -57,6 +57,23 @@ public class UntapAllAi extends SpellAbilityAi {
     protected AiAbilityDecision doTriggerNoCost(Player aiPlayer, SpellAbility sa, boolean mandatory) {
         Card source = sa.getHostCard();
 
+        if (sa.usesTargeting()) {
+            sa.resetTargets();
+            // Jace's Zendikar untaps lands to drain their mana, so it's aimed at whoever has the most; otherwise it's a favor
+            final Player best = "DrainMana".equals(sa.getParam("AILogic"))
+                    ? aiPlayer.getOpponents().filter(sa::canTarget).stream()
+                            .max(java.util.Comparator.comparingInt(p -> CardLists.count(p.getCardsIn(ZoneType.Battlefield), CardPredicates.LANDS))).orElse(null)
+                    : null;
+            if (best != null) {
+                sa.getTargets().add(best);
+            } else if (sa.canTarget(aiPlayer)) {
+                sa.getTargets().add(aiPlayer);
+            } else {
+                return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
+            }
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
+
         if (sa.hasParam("ValidCards")) {
             String valid = sa.getParam("ValidCards");
             CardCollectionView list = CardLists.filter(aiPlayer.getGame().getCardsIn(ZoneType.Battlefield), CardPredicates.TAPPED);

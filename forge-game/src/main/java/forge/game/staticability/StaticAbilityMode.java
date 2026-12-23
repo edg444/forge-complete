@@ -169,6 +169,7 @@ public enum StaticAbilityMode {
     CantAttach,
 
     // StaticAbilityCantCrew
+    CantCommitCrime,
     CantCrew,
 
     // StaticAbilityCantDraw

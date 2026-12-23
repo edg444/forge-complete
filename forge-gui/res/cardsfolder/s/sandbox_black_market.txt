@@ -1,0 +1,13 @@
+Name:Sandbox Black Market
+ManaCost:no cost
+Types:Plane Schoolyard
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, exile target nontoken creature an opponent controls. You may cast that card without paying its mana cost.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Secondary$ True | Execute$ TrigExile | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, exile target nontoken creature an opponent controls. You may cast that card without paying its mana cost.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | ValidTgts$ Creature.!token+OppCtrl | TgtPrompt$ Select target nontoken creature an opponent controls | RememberChanged$ True | SubAbility$ DBCast
+SVar:DBCast:DB$ Play | Defined$ Remembered | ValidSA$ Spell | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigExileAll | TriggerDescription$ Whenever chaos ensues, exile all creatures. Starting with you, each player may cast a creature card exiled with this plane without paying its mana cost.
+SVar:TrigExileAll:DB$ ChangeZoneAll | ChangeType$ Creature | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | StartingWithYou$ True | RepeatSubAbility$ DBCastOne
+SVar:DBCastOne:DB$ Play | Controller$ Remembered | Valid$ Creature.ExiledWithSource | ValidSA$ Spell | ValidZone$ Exile | WithoutManaCost$ True | Optional$ True
+Oracle:When you planeswalk here and at the beginning of your upkeep, exile target nontoken creature an opponent controls. You may cast that card without paying its mana cost.\nWhenever chaos ensues, exile all creatures. Starting with you, each player may cast a creature card exiled with this plane without paying its mana cost.

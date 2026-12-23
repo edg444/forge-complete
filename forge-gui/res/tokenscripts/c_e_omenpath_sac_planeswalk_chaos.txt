@@ -1,0 +1,7 @@
+Name:Omenpath Token
+ManaCost:no cost
+Types:Enchantment Omenpath
+A:AB$ Charm | Cost$ Sac<1/CARDNAME/this enchantment> | SorcerySpeed$ True | Choices$ DBWalk,DBChaos
+SVar:DBWalk:DB$ Planeswalk | SpellDescription$ Planeswalk.
+SVar:DBChaos:DB$ ChaosEnsues | SpellDescription$ Chaos ensues.
+Oracle:Sacrifice this enchantment: Choose one —\n• Planeswalk.\n• Chaos ensues.\nActivate only as a sorcery.

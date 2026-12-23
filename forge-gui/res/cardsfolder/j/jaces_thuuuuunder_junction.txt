@@ -1,0 +1,15 @@
+Name:Jace's Thuuuuunder Junction
+ManaCost:no cost
+Types:Plane Thunder Junction
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When you planeswalk here, exile all outlaws until the game leaves this plane. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)
+SVar:TrigExile:DB$ ChangeZoneAll | ChangeType$ Permanent.Outlaw | Origin$ Battlefield | Destination$ Exile
+# "until": they return as the plane is left, without using the stack
+T:Mode$ PlaneswalkedFrom | ValidCard$ Plane.Self | Execute$ TrigReturn | Static$ True
+SVar:TrigReturn:DB$ ChangeZoneAll | ChangeType$ Permanent.ExiledWithSource | Origin$ Exile | Destination$ Battlefield
+# a target that would make it a crime can't be chosen
+S:Mode$ CantCommitCrime | EffectZone$ Command | ValidPlayer$ Player | Description$ Players can't commit crimes. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigCounters | TriggerDescription$ Whenever chaos ensues, put a +1/+1 counter on each creature you control, then put an additional +1/+1 counter on those creatures for each outlaw card exiled with this plane.
+SVar:TrigCounters:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBMore
+SVar:DBMore:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$ValidExile Card.Outlaw+ExiledWithSource
+Oracle:When you planeswalk here, exile all outlaws until the game leaves this plane. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)\nPlayers can't commit crimes. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)\nWhenever chaos ensues, put a +1/+1 counter on each creature you control, then put an additional +1/+1 counter on those creatures for each outlaw card exiled with this plane.

@@ -1,0 +1,11 @@
+Name:Jace's Zendikar
+ManaCost:no cost
+Types:Plane Zendikar
+T:Mode$ TapsForMana | ValidCard$ Permanent | Execute$ TrigMana | TriggerZones$ Command | Static$ True | TriggerDescription$ Whenever a player taps a permanent for mana, they add one mana of any type that permanent produced.
+SVar:TrigMana:DB$ ManaReflected | ColorOrType$ Type | ReflectProperty$ Produced | Defined$ TriggeredActivator
+S:Mode$ ManaBurn | EffectZone$ Command | Description$ A player losing unspent mana causes that player to lose that much life.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigUntap | TriggerDescription$ Whenever chaos ensues, drain target player's mana. (They untap each land they control, then activate a mana ability of each of those lands, then they lose all unspent mana. Burn! You add the mana they lost this way.)
+SVar:TrigUntap:DB$ UntapAll | AILogic$ DrainMana | ValidTgts$ Player | ValidCards$ Land | SubAbility$ DBActivate
+SVar:DBActivate:DB$ ActivateAbility | Defined$ Targeted | Type$ Land | ManaAbility$ True | SubAbility$ DBDrain
+SVar:DBDrain:DB$ DrainMana | Defined$ Targeted | DrainMana$ True
+Oracle:Whenever a player taps a permanent for mana, they add one mana of any type that permanent produced.\nA player losing unspent mana causes that player to lose that much life.\nWhenever chaos ensues, drain target player's mana. (They untap each land they control, then activate a mana ability of each of those lands, then they lose all unspent mana. Burn! You add the mana they lost this way.)

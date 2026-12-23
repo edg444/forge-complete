@@ -1,0 +1,17 @@
+Name:Neon Graveyard
+ManaCost:no cost
+Types:Plane Las Vegas
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Card.White+nonLand+YouOwn | AffectedZone$ Graveyard | Condition$ PlayerTurn | MayPlay$ True | MayPlayLimit$ 1 | MayPlayText$ White | Description$ During your turn, for each color, you may cast a spell of that color from your graveyard. If a spell cast this way would be put into a graveyard, exile it instead. If you cast a permanent spell this way, it enters with a finality counter on it.
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Card.Blue+nonLand+YouOwn | AffectedZone$ Graveyard | Condition$ PlayerTurn | MayPlay$ True | MayPlayLimit$ 1 | MayPlayText$ Blue
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Card.Black+nonLand+YouOwn | AffectedZone$ Graveyard | Condition$ PlayerTurn | MayPlay$ True | MayPlayLimit$ 1 | MayPlayText$ Black
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Card.Red+nonLand+YouOwn | AffectedZone$ Graveyard | Condition$ PlayerTurn | MayPlay$ True | MayPlayLimit$ 1 | MayPlayText$ Red
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Card.Green+nonLand+YouOwn | AffectedZone$ Graveyard | Condition$ PlayerTurn | MayPlay$ True | MayPlayLimit$ 1 | MayPlayText$ Green
+T:Mode$ SpellCast | ValidCard$ Card.CastSa Spell.MayPlaySource | Execute$ TrigEffect | Static$ True | TriggerZones$ Command
+SVar:TrigEffect:DB$ Effect | ReplacementEffects$ ReFinality,ReExile | RememberObjects$ TriggeredCard | ForgetOnMoved$ Stack | Duration$ Permanent
+SVar:ReFinality:Event$ Moved | Origin$ Stack | Destination$ Battlefield | ValidCard$ Card.IsRemembered | ReplacementResult$ Updated | ReplaceWith$ ETBCounter | Description$ It enters with a finality counter on it.
+SVar:ETBCounter:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ FINALITY | CounterNum$ 1
+SVar:ReExile:Event$ Moved | Origin$ Stack | Destination$ Graveyard | ValidCard$ Card.IsRemembered | ReplaceWith$ MoveExile | Description$ If that spell would be put into a graveyard, exile it instead.
+SVar:MoveExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Stack | Destination$ Exile
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigMana | TriggerDescription$ When chaos ensues, add {W}{U}{B}{R}{G}. Spend this mana only to cast spells from your graveyard.
+SVar:TrigMana:DB$ Mana | Produced$ W U B R G | RestrictValid$ Spell.wasCastFromYourGraveyard
+Oracle:During your turn, for each color, you may cast a spell of that color from your graveyard. If a spell cast this way would be put into a graveyard, exile it instead. If you cast a permanent spell this way, it enters with a finality counter on it.\nWhen chaos ensues, add {W}{U}{B}{R}{G}. Spend this mana only to cast spells from your graveyard.

@@ -2,6 +2,7 @@ package forge.game.ability.effects;
 
 import java.util.Map;
 
+import com.google.common.collect.Maps;
 import forge.game.GameAction;
 import forge.game.GameLogEntryType;
 import forge.game.ability.AbilityKey;
@@ -55,9 +56,17 @@ public class ClashEffect extends SpellAbilityEffect {
                 sa.getActivatingPlayer().getController().chooseSingleEntityForEffect(player.getOpponents(), sa,
                         Localizer.getInstance().getMessage("lblChooseOpponent"), null);
         }
-        final Player winner = clashWithOpponent(sa, opponent);
+        final Map<Player, Card> revealed = Maps.newHashMap();
+        final Player winner = clashWithOpponent(sa, opponent, revealed);
         if (winner != null && sa.hasParam("RememberWinner")) {
             source.addRemembered(winner);
+        }
+
+        // Clash Me Outside: whoever won, with the card they won with as it left the clash
+        if (winner != null && sa.hasAdditionalAbility("WinnerSubAbility")) {
+            sa.getRootAbility().setTriggeringObject(AbilityKey.ClashWinner, winner);
+            sa.getRootAbility().setTriggeringObject(AbilityKey.ClashWinnerCard, revealed.get(winner));
+            AbilityUtils.resolve(sa.getAdditionalAbility("WinnerSubAbility"));
         }
 
         if (player.equals(winner)) {
@@ -98,7 +107,7 @@ public class ClashEffect extends SpellAbilityEffect {
         return sa.getHostCard().getController();
     }
 
-    private static Player clashWithOpponent(final SpellAbility sa, Player opponent) {
+    private static Player clashWithOpponent(final SpellAbility sa, Player opponent, final Map<Player, Card> revealed) {
         /*
          * Each clashing player reveals the top card of his or her library, then
          * puts that card on the top or bottom. A player wins if his or her card
@@ -131,6 +140,7 @@ public class ClashEffect extends SpellAbilityEffect {
         if (!pLib.isEmpty()) {
             pCard = pLib.get(0);
             pCMC = pCard.getCMC();
+            revealed.put(player, pCard);
             toReveal.add(pCard);
 
             reveal.append(player).append(" " + Localizer.getInstance().getMessage("lblReveals") + ": ").append(pCard.getDisplayName()).append(". " + Localizer.getInstance().getMessage("lblCMC") + "= ").append(pCMC);
@@ -139,6 +149,7 @@ public class ClashEffect extends SpellAbilityEffect {
         if (!oLib.isEmpty()) {
             oCard = oLib.get(0);
             oCMC = oCard.getCMC();
+            revealed.put(opponent, oCard);
             toReveal.add(oCard);
 
             reveal.append(opponent).append(" " + Localizer.getInstance().getMessage("lblReveals") + ": ").append(oCard.getDisplayName()).append(". " + Localizer.getInstance().getMessage("lblCMC") + "= ").append(oCMC);

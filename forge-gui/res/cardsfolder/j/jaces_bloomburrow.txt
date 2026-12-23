@@ -1,0 +1,11 @@
+Name:Jace's Bloomburrow
+ManaCost:no cost
+Types:Plane Bloomburrow
+S:Mode$ CantBlockBy | EffectZone$ Command | ValidAttacker$ Creature.YouCtrl+powerGE4 | ValidBlockerRelative$ Creature.powerLessThanSource | Description$ Creatures you control with power 4 or greater can't be blocked by creatures with lesser power.
+S:Mode$ OptionalCost | EffectZone$ Command | ValidCard$ Creature | ValidSA$ Spell | Activator$ You | Cost$ 3 | CostType$ Bite | Description$ As an additional cost to cast creature spells, you may pay {3}. If you do, when that creature enters, it bites target creature an opponent controls. (It deals damage equal to its power to that creature.)
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.paidBite+YouCtrl | TriggerZones$ Command | Secondary$ True | Execute$ TrigBite | TriggerDescription$ When that creature enters, it bites target creature an opponent controls. (It deals damage equal to its power to that creature.)
+SVar:TrigBite:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | DamageSource$ TriggeredCardLKICopy | NumDmg$ X
+SVar:X:TriggeredCard$CardPower
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigShrink | TriggerDescription$ Whenever chaos ensues, each creature your opponents control has base power and toughness 1/1 until end of turn.
+SVar:TrigShrink:DB$ AnimateAll | ValidCards$ Creature.OppCtrl | Power$ 1 | Toughness$ 1 | IsCurse$ True
+Oracle:Creatures you control with power 4 or greater can't be blocked by creatures with lesser power.\nAs an additional cost to cast creature spells, you may pay {3}. If you do, when that creature enters, it bites target creature an opponent controls. (It deals damage equal to its power to that creature.)\nWhenever chaos ensues, each creature your opponents control has base power and toughness 1/1 until end of turn.

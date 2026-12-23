@@ -1,0 +1,7 @@
+Name:Ultimate Team-Up
+ManaCost:no cost
+Types:Plane Earth
+S:Mode$ OptionalCost | EffectZone$ Command | ValidCard$ Card.nonCreature | ValidSA$ Spell | Activator$ You | Cost$ Teamwork<4> | CostType$ Teamwork | Description$ Noncreature spells you cast have teamwork 4. (As an additional cost to cast a noncreature spell, you may tap any number of creatures you control with total power 4 or more.)
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | ValidSA$ Spell.CreatureHelpedCast | TriggerZones$ Command | OptionalDecider$ You | ResolvedLimit$ 1 | Execute$ TrigCopy | TriggerDescription$ Whenever you cast a spell that one or more creatures you control helped to cast, you may copy that spell and choose new targets for the copy. Do this only once each turn. (Tapping a creature to pay a cost or for mana counts as helping. So does sacrificing it, if you're a monster.)
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+Oracle:Noncreature spells you cast have teamwork 4. (As an additional cost to cast a noncreature spell, you may tap any number of creatures you control with total power 4 or more.)\nWhenever you cast a spell that one or more creatures you control helped to cast, you may copy that spell and choose new targets for the copy. Do this only once each turn. (Tapping a creature to pay a cost or for mana counts as helping. So does sacrificing it, if you're a monster.)

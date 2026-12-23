@@ -180,6 +180,15 @@ public class SubgameEffect extends SpellAbilityEffect {
         final Card hostCard = sa.getHostCard();
         final Game maingame = hostCard.getGame();
 
+        // Rule 104.3a: "all players may agree to play a subgame"
+        if (sa.hasParam("AllMustAgree")) {
+            for (final Player p : maingame.getPlayersInTurnOrder(sa.getActivatingPlayer())) {
+                if (!p.getController().confirmAction(sa, null, "Do you agree to play a subgame?", null)) {
+                    return;
+                }
+            }
+        }
+
         int startingLife = -1;
         if (sa.hasParam("StartingLife")) {
             startingLife = Integer.parseInt(sa.getParam("StartingLife"));

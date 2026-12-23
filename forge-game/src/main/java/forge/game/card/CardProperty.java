@@ -470,6 +470,15 @@ public class CardProperty {
             if (!starts) {
                 return false;
             }
+        } else if (property.equals("paidBite")) {
+            if (!card.isOptionalCostPaid(OptionalCost.Bite)) {
+                return false;
+            }
+        } else if (property.equals("powerLessThanSource")) {
+            // Jace's Bloomburrow, as a blocker of the source
+            if (card.getNetPower() >= source.getNetPower()) {
+                return false;
+            }
         } else if (property.startsWith("nameHasLetter_")) {
             // Georgia Technical Institute
             if (!card.getDisplayName().toUpperCase().contains(property.substring("nameHasLetter_".length()))) {

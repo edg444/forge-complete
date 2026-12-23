@@ -1,0 +1,13 @@
+Name:Fractured Realities
+ManaCost:no cost
+Types:Phenomenon
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigDig | TriggerDescription$ When you encounter this phenomenon, reveal cards from the top of your planar deck until you reveal two plane cards. Simultaneously planeswalk to both of them. Put all other cards revealed this way on the bottom of your planar deck in a random order. For each of those planes, if a triggered ability of that plane triggers, that ability triggers an additional time. (This includes abilities that trigger when you planeswalk there.)
+SVar:TrigDig:DB$ DigUntil | Amount$ 2 | Valid$ Plane | DigZone$ PlanarDeck | RememberFound$ True | FoundDestination$ PlanarDeck | RevealedDestination$ PlanarDeck | RevealedLibraryPosition$ -1 | RevealRandomOrder$ True | SubAbility$ DBDouble
+# made before planeswalking, so that it doubles what triggers on arrival
+SVar:DBDouble:DB$ Effect | StaticAbilities$ STDouble | Triggers$ LeavePlanes | RememberObjects$ Remembered | Duration$ Permanent | SubAbility$ DBPWTo
+SVar:STDouble:Mode$ Panharmonicon | ValidZone$ Command | ValidCard$ Plane.IsRemembered | Description$ If a triggered ability of one of those planes triggers, that ability triggers an additional time.
+SVar:LeavePlanes:Mode$ PlaneswalkedTo | ValidCard$ Card.!IsRemembered | Execute$ ExileSelf | Static$ True
+SVar:ExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBPWTo:DB$ Planeswalk | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you encounter this phenomenon, reveal cards from the top of your planar deck until you reveal two plane cards. Simultaneously planeswalk to both of them. Put all other cards revealed this way on the bottom of your planar deck in a random order. For each of those planes, if a triggered ability of that plane triggers, that ability triggers an additional time. (This includes abilities that trigger when you planeswalk there.)

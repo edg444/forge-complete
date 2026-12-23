@@ -1,0 +1,15 @@
+Name:Showdown of the Supers
+ManaCost:no cost
+Types:Plane Earth
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When you planeswalk here, each player secretly chooses to be a Super Hero or a Super Villain for as long as this plane is face up, then the choices are revealed.
+SVar:TrigChoose:DB$ GenericChoice | Defined$ Player | TempRemember$ Chooser | Secretly$ True | ChoicePrompt$ Super Hero or Super Villain? | Choices$ SuperHero,SuperVillain | AILogic$ Random
+SVar:SuperHero:DB$ Bookkeeping | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ SuperHero | SpellDescription$ Super Hero
+SVar:SuperVillain:DB$ Bookkeeping | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ SuperVillain | SpellDescription$ Super Villain
+# for as long as the plane stays face up
+T:Mode$ PlaneswalkedFrom | ValidCard$ Plane.Self | Execute$ TrigForget | Static$ True
+SVar:TrigForget:DB$ Bookkeeping | Defined$ Player | ClearNotedCardsFor$ SuperHero,SuperVillain
+T:Mode$ Attacks | ValidCard$ Creature.ControlledBy Player.NotedForSuperHero | Attacked$ Player.NotedForSuperVillain | TriggerZones$ Command | Execute$ TrigPump | TriggerDescription$ Whenever a creature a Super Hero controls attacks a Super Villain, it gets +2/+0 and gains first strike until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredAttackerLKICopy | NumAtt$ +2 | KW$ First Strike
+T:Mode$ CommitCrime | ValidPlayer$ Player.NotedForSuperVillain | TriggerZones$ Command | Execute$ TrigLose | TriggerDescription$ Whenever a Super Villain commits a crime, each Super Hero loses 2 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ Player.NotedForSuperHero | LifeAmount$ 2
+Oracle:When you planeswalk here, each player secretly chooses to be a Super Hero or a Super Villain for as long as this plane is face up, then the choices are revealed.\nWhenever a creature a Super Hero controls attacks a Super Villain, it gets +2/+0 and gains first strike until end of turn.\nWhenever a Super Villain commits a crime, each Super Hero loses 2 life.

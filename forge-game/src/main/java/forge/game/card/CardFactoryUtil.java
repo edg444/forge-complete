@@ -3648,6 +3648,7 @@ public class CardFactoryUtil {
         } else if (keyword.equals("Station")) {
             String effect = "AB$ PutCounter | Cost$ tapXType<1/Creature.Other> | Defined$ Self " +
                     "| CounterType$ CHARGE | CounterNum$ StationX | SorcerySpeed$ True " +
+                    (card.getType().isPlane() ? "| ActivationZone$ Command " : "") + // Mysterious Planet
                     "| CostDesc$ | SpellDescription$ Station (" + inst.getReminderText() + ")";
 
             final SpellAbility sa = AbilityFactory.getAbility(effect, card);

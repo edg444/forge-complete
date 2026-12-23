@@ -1,0 +1,11 @@
+Name:LobbyCon
+ManaCost:no cost
+Types:Plane MagicCon
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, create a Sleep Deprived token. (It's an artifact token with "{2}, {T}, Sacrifice this token: Tap target creature and put a stun counter on it.")
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Secondary$ True | Execute$ TrigToken | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, create a Sleep Deprived token. (It's an artifact token with "{2}, {T}, Sacrifice this token: Tap target creature and put a stun counter on it.")
+SVar:TrigToken:DB$ Token | TokenScript$ sleep_deprived | TokenOwner$ You
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigSleep | TriggerDescription$ Whenever chaos ensues, put X +1/+1 counters on up to one target creature, where X is the number of hours of sleep you got last night. (Be honest. We can see your eyes.)
+SVar:TrigSleep:DB$ AskFact | Defined$ You | Fact$ SleepHours | Min$ 0 | Max$ 24 | Title$ How many hours of sleep did you get last night? | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$YourSleepHours
+Oracle:When you planeswalk here and at the beginning of your upkeep, create a Sleep Deprived token. (It's an artifact token with "{2}, {T}, Sacrifice this token: Tap target creature and put a stun counter on it.")\nWhenever chaos ensues, put X +1/+1 counters on up to one target creature, where X is the number of hours of sleep you got last night. (Be honest. We can see your eyes.)

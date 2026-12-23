@@ -53,7 +53,7 @@ public final class AbilityFactory implements IHasForgeParams {
             ApiType.Charm, ApiType.GenericChoice, ApiType.AssignGroup, ApiType.VillainousChoice, ApiType.Vote);
 
     public static final List<String> additionalAbilityKeys = Lists.newArrayList(
-            "WinSubAbility", "OtherwiseSubAbility", // Clash
+            "WinSubAbility", "WinnerSubAbility", "OtherwiseSubAbility", // Clash
             "IntroducedSubAbility", // Introduce
             "BidSubAbility", // BidLifeEffect
             "ChooseNumberSubAbility", "Lowest", "Highest", "NotLowest", "GuessCorrect", "GuessWrong", "MatchedAbility", "UnmatchedAbility", // ChooseNumber

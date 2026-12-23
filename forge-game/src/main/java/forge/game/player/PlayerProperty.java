@@ -589,6 +589,11 @@ public class PlayerProperty {
             if (AbilityUtils.playerXCount(Lists.newArrayList(player), property, source, spellAbility) == 0) {
                 return false;
             }
+        } else if (property.equals("SameSideAsYou")) {
+            // Goldengrave: chose the same clan as the source's controller
+            if (!player.sharesNoteOf(sourceController, "Id:" + source.getId())) {
+                return false;
+            }
         } else if (property.startsWith("NotedFor")) {
             final String key = property.substring("NotedFor".length());
             for (String note : player.getNotesForName(key)) {

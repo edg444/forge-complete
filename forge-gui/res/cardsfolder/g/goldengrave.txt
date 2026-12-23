@@ -1,0 +1,19 @@
+Name:Goldengrave
+ManaCost:no cost
+Types:Plane Tarkir
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When you planeswalk here, each player secretly chooses a Tarkir clan. Reveal the choices, then each player joins the clan they chose for as long you are on this plane.
+SVar:TrigChoose:DB$ GenericChoice | Defined$ Player | TempRemember$ Chooser | Secretly$ True | ChoicePrompt$ Choose a clan | Choices$ Abzan,Jeskai,Sultai,Mardu,Temur | AILogic$ Random
+SVar:Abzan:DB$ Bookkeeping | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ Abzan | SpellDescription$ Abzan
+SVar:Jeskai:DB$ Bookkeeping | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ Jeskai | SpellDescription$ Jeskai
+SVar:Sultai:DB$ Bookkeeping | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ Sultai | SpellDescription$ Sultai
+SVar:Mardu:DB$ Bookkeeping | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ Mardu | SpellDescription$ Mardu
+SVar:Temur:DB$ Bookkeeping | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ Temur | SpellDescription$ Temur
+# for as long as the plane stays face up
+T:Mode$ PlaneswalkedFrom | ValidCard$ Plane.Self | Execute$ TrigForget | Static$ True
+SVar:TrigForget:DB$ Bookkeeping | Defined$ Player | ClearNotedCardsFor$ Abzan,Jeskai,Sultai,Mardu,Temur
+T:Mode$ AttackersDeclaredOneTarget | AttackingPlayer$ You | AttackedTarget$ Player.!SameSideAsYou | TriggerZones$ Command | Execute$ TrigPump | TriggerDescription$ Whenever you attack a player not in your clan, creatures attacking that player get +2/+0 until end of turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.attacking TriggeredAttackedTarget | NumAtt$ +2
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigDraw | TriggerDescription$ Whenever chaos ensues, each player in your clan draws two cards and creates a Treasure token.
+SVar:TrigDraw:DB$ Draw | Defined$ Player.SameSideAsYou | NumCards$ 2 | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ Player.SameSideAsYou
+Oracle:When you planeswalk here, each player secretly chooses a Tarkir clan. Reveal the choices, then each player joins the clan they chose for as long you are on this plane.\nWhenever you attack a player not in your clan, creatures attacking that player get +2/+0 until end of turn.\nWhenever chaos ensues, each player in your clan draws two cards and creates a Treasure token.

@@ -1,0 +1,23 @@
+Name:Strixhaven Rivalry
+ManaCost:no cost
+Types:Plane Arcavios
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When you planeswalk here, each player enrolls in a Strixhaven college for as long this plane remains face up.
+SVar:TrigChoose:DB$ GenericChoice | Defined$ Player | TempRemember$ Chooser | ShowChoice$ ExceptSelf | ChoicePrompt$ Enroll in a college | Choices$ Lorehold,Prismari,Quandrix,Silverquill,Witherbloom | AILogic$ Random
+SVar:Lorehold:DB$ Bookkeeping | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ Lorehold | SpellDescription$ Lorehold
+SVar:Prismari:DB$ Bookkeeping | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ Prismari | SpellDescription$ Prismari
+SVar:Quandrix:DB$ Bookkeeping | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ Quandrix | SpellDescription$ Quandrix
+SVar:Silverquill:DB$ Bookkeeping | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ Silverquill | SpellDescription$ Silverquill
+SVar:Witherbloom:DB$ Bookkeeping | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ Witherbloom | SpellDescription$ Witherbloom
+# for as long as the plane stays face up
+T:Mode$ PlaneswalkedFrom | ValidCard$ Plane.Self | Execute$ TrigForget | Static$ True
+SVar:TrigForget:DB$ Bookkeeping | Defined$ Player | ClearNotedCardsFor$ Lorehold,Prismari,Quandrix,Silverquill,Witherbloom
+T:Mode$ SpellCast | ValidCard$ Card.Red,Card.White | ValidActivatingPlayer$ You | CheckDefinedPlayer$ You.NotedForLorehold | TriggerZones$ Command | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a spell that shares a color with your college, put a +1/+1 counter on up to one target creature.
+T:Mode$ SpellCast | ValidCard$ Card.Blue,Card.Red | ValidActivatingPlayer$ You | CheckDefinedPlayer$ You.NotedForPrismari | TriggerZones$ Command | Secondary$ True | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a spell that shares a color with your college, put a +1/+1 counter on up to one target creature.
+T:Mode$ SpellCast | ValidCard$ Card.Green,Card.Blue | ValidActivatingPlayer$ You | CheckDefinedPlayer$ You.NotedForQuandrix | TriggerZones$ Command | Secondary$ True | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a spell that shares a color with your college, put a +1/+1 counter on up to one target creature.
+T:Mode$ SpellCast | ValidCard$ Card.White,Card.Black | ValidActivatingPlayer$ You | CheckDefinedPlayer$ You.NotedForSilverquill | TriggerZones$ Command | Secondary$ True | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a spell that shares a color with your college, put a +1/+1 counter on up to one target creature.
+T:Mode$ SpellCast | ValidCard$ Card.Black,Card.Green | ValidActivatingPlayer$ You | CheckDefinedPlayer$ You.NotedForWitherbloom | TriggerZones$ Command | Secondary$ True | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a spell that shares a color with your college, put a +1/+1 counter on up to one target creature.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigDouble | TriggerDescription$ Whenever chaos ensues, double the number of each kind of counter on any number of target permanents you control.
+SVar:TrigDouble:DB$ MultiplyCounter | ValidTgts$ Permanent.YouCtrl | TargetMin$ 0 | TargetMax$ MaxTgts | TgtPrompt$ Select any number of target permanents you control | Multiplier$ 2
+SVar:MaxTgts:Count$Valid Permanent.YouCtrl
+Oracle:When you planeswalk here, each player enrolls in a Strixhaven college for as long this plane remains face up.\nWhenever you cast a spell that shares a color with your college, put a +1/+1 counter on up to one target creature.\nWhenever chaos ensues, double the number of each kind of counter on any number of target permanents you control.
