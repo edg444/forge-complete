@@ -597,7 +597,8 @@ public class PlayerView extends GameEntityView {
         return halves == null ? 0 : halves.getOrDefault(color, 0);
     }
 
-    private List<String> getDetailsList() {
+    /** The player's details, without the commander lines that getDetails adds. */
+    public List<String> getDetailsList() {
         final List<String> details = Lists.newArrayListWithCapacity(8);
         details.add(Localizer.getInstance().getMessage("lblLifeHas", getLifeString()));
 
@@ -641,14 +642,13 @@ public class PlayerView extends GameEntityView {
         if (!ante.isEmpty()) {
             details.add(Localizer.getInstance().getMessage("lblAntedHas", Lang.joinHomogenous(ante)));
         }
-        details.addAll(getPlayerCommanderInfo());
         return details;
     }
     public String getDetails() {
         final StringBuilder builder = new StringBuilder();
         builder.append(getName());
         builder.append('\n');
-        for (final String detailsPart : getDetailsList()) {
+        for (final String detailsPart : Iterables.concat(getDetailsList(), getPlayerCommanderInfo())) {
             builder.append(detailsPart);
             builder.append('\n');
         }
@@ -659,7 +659,7 @@ public class PlayerView extends GameEntityView {
         builder.append("<html>");
         builder.append(getName());
         builder.append("<hr/>");
-        for (final String line : getDetailsList()) {
+        for (final String line : Iterables.concat(getDetailsList(), getPlayerCommanderInfo())) {
             builder.append(line);
             builder.append("<br/>");
         }

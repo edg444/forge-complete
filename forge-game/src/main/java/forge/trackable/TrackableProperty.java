@@ -153,6 +153,8 @@ public enum TrackableProperty {
     StationLevels(TrackableTypes.StringType),
     Power(TrackableTypes.IntegerType),
     Toughness(TrackableTypes.IntegerType),
+    BasePower(TrackableTypes.IntegerType),
+    BaseToughness(TrackableTypes.IntegerType),
     Loyalty(TrackableTypes.StringType),
     Defense(TrackableTypes.StringType),
     FunctionalVariant(TrackableTypes.StringType),

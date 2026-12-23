@@ -32,7 +32,7 @@ public enum GameType {
     Adventure           (DeckFormat.Adventure, true, false, false, "lblAdventure", ""),
     AdventureEvent      (DeckFormat.Limited, true, true, true, "lblAdventure", ""),
     Puzzle              (DeckFormat.Puzzle, false, false, false, "lblPuzzle", "lblPuzzleDesc"),
-    Constructed         (DeckFormat.Constructed, false, true, true, "lblConstructed", ""),
+    Constructed         (DeckFormat.Constructed, false, true, true, "lblConstructed", "lblConstructedDesc"),
     DeckManager         (DeckFormat.Constructed, false, true, true, "lblDeckManager", ""),
     // Forgetful Fish: one shared deck, which the lobby supplies (forge.gamemodes.match.DandanDecks)
     Dandan              (DeckFormat.Constructed, false, false, false, "lblDandan", "lblDandanDesc", player -> new Deck()),
