@@ -1,0 +1,16 @@
+Name:The Mystery Booster
+ManaCost:4
+Types:Legendary Artifact Creature Booster
+PT:4/4
+# the Mystery Booster sets: Mystery Booster (retail, and its foils), both runs of its playtest cards, Mystery Booster 2 and
+# Mystery Booster Commander Edition; which printing is in the deck decides
+DeckRule:ColorIdentity:ExemptSets$ MB1,FMB1,CMB1,CMB2,MB2,MBC | ExemptPlaytest$ True | Exempt$ Basic.Land | Only$ True | Companion$ True | ActiveSection$ Commander | Description$ Rulebreaker companion — A deck with this commander or companion can have ONLY cards from any Mystery Booster set and playtest cards of any color identity, as well as any basic land cards.
+K:Companion:Card.printingFrom_MB1_FMB1_CMB1_CMB2_MB2_MBC,Card.Playtest,Land.Basic:A deck with this commander or companion can have ONLY cards from any Mystery Booster set and playtest cards of any color identity, as well as any basic land cards.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigLook | TriggerDescription$ Whenever CARDNAME attacks, look at the top fifteen cards of your library. You may cast a Mystery Booster or playtest spell from among them without paying its mana cost. Put the rest on the bottom in a random order.
+SVar:TrigLook:DB$ PeekAndReveal | Defined$ You | PeekAmount$ 15 | NoReveal$ True | RememberPeeked$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | ValidZone$ Library | Valid$ Card.IsRemembered+printingFrom_MB1_FMB1_CMB1_CMB2_MB2_MBC,Card.IsRemembered+Playtest | ValidSA$ Spell | Controller$ You | WithoutManaCost$ True | Optional$ True | Amount$ 1 | ForgetPlayed$ True | SubAbility$ DBRestRandomOrder
+SVar:DBRestRandomOrder:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Library | Destination$ Library | LibraryPosition$ -1 | RandomOrder$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:HasAttackEffect:TRUE
+SVar:PlayMain1:TRUE
+Oracle:Rulebreaker companion — A deck with this commander or companion can have ONLY cards from any Mystery Booster set and playtest cards of any color identity, as well as any basic land cards.\nWhenever The Mystery Booster attacks, look at the top fifteen cards of your library. You may cast a Mystery Booster or playtest spell from among them without paying its mana cost. Put the rest on the bottom in a random order.

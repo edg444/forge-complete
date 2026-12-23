@@ -363,8 +363,9 @@ public class UnknownEvent202611Test extends AITest {
         AssertJUnit.assertFalse(rules("The Queen of Wolves").canBePartnerCommanders(rules("Atreus, Impulsive Son")));
         Card queen = addCard("The Queen of Wolves", ai);
         attack(queen, opp);
-        run(svar(queen, "TrigCopy"));
+        // before the copy: the random Wolf can be one that pumps other Wolves
         AssertJUnit.assertEquals(5, queen.getNetPower());
+        run(svar(queen, "TrigCopy"));
         CardCollection made = new CardCollection(ai.getCreaturesInPlay());
         made.remove(queen);
         AssertJUnit.assertEquals(1, made.size());

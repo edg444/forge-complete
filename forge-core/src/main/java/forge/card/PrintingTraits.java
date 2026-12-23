@@ -446,6 +446,12 @@ public final class PrintingTraits {
         return t != null && t.universe != null;
     }
 
+    /** A playtest printing (The Mystery Booster's deck-building exemption), per Scryfall's playtest promo type. */
+    public static boolean isPlaytest(final String edition, final String collectorNumber) {
+        final Traits t = get(edition, collectorNumber, false);
+        return t != null && t.playtest;
+    }
+
     /**
      * Every watermark any printing has, by name (Stamp of Approval). Scryfall calls every set-symbol watermark "set",
      * whichever set it shows, so "Set symbol" is one choice covering them all (user, 2026-10-09).

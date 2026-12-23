@@ -1,0 +1,13 @@
+Name:The Gaming Explainer
+ManaCost:3 U R
+Types:Legendary Planeswalker Explainer
+Loyalty:5
+A:AB$ Draw | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | SubAbility$ DBMana | SpellDescription$ Draw a card. Add two mana of any one color. Spend this mana only to cast spells or activate abilities that have reminder text. (This is reminder text.)
+SVar:DBMana:DB$ Mana | Produced$ Any | Amount$ 2 | RestrictValid$ Spell.HasReminderText,Activated.HasReminderText
+A:AB$ ChangeZone | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | ValidTgts$ Permanent.nonLand+!hasReminderText | TgtPrompt$ For each player, choose up to one target nonland permanent without reminder text that player controls | TargetMin$ 0 | TargetMax$ OneEach | TargetsForEachPlayer$ True | Origin$ Battlefield | Destination$ Hand | SpellDescription$ For each player, return up to one target nonland permanent that player controls without reminder text to its owners hand.
+SVar:OneEach:PlayerCountPlayers$Amount
+A:AB$ Dig | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | Defined$ You | DigNum$ 7 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBPlay | SpellDescription$ Exile the top seven cards of your library. Cast any number of spells from among them with reminder text without paying their mana costs.
+SVar:DBPlay:DB$ Play | Valid$ Card.IsRemembered+YouOwn | ValidZone$ Exile | ValidSA$ Spell.HasReminderText | Controller$ You | WithoutManaCost$ True | Optional$ True | Amount$ All | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Text:CARDNAME can be your commander.
+Oracle:+1: Draw a card. Add two mana of any one color. Spend this mana only to cast spells or activate abilities that have reminder text. (This is reminder text.)\n−3: For each player, return up to one target nonland permanent that player controls without reminder text to its owners hand.\n−7: Exile the top seven cards of your library. Cast any number of spells from among them with reminder text without paying their mana costs.\nThe Gaming Explainer can be your commander.

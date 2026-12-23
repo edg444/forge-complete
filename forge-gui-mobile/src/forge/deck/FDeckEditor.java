@@ -907,6 +907,8 @@ public class FDeckEditor extends TabPageScreen<FDeckEditor> {
             return 0;
         if (!shouldEnforceConformity())
             return Integer.MAX_VALUE;
+        if (format != null && format.hasCommander() && DeckFormat.commanderAllowsAnyNumberOf(getDeck(), card))
+            return Integer.MAX_VALUE;
         if(format != null)
             return format.getMaxCardCopies(card);
         return FModel.getPreferences().getPrefInt(FPref.DECK_DEFAULT_CARD_LIMIT);

@@ -127,6 +127,11 @@ public abstract class TokenEffectBase extends SpellAbilityEffect {
                 tok.setGameTimestamp(timestamp);
                 tok.setGamePieceType(GamePieceType.TOKEN);
 
+                // The Tale of Jimothy: "If it is [your commander], Jimothy is also your commander"
+                if (sa.hasParam("AlsoCommander") && host.isCommander()) {
+                    tok.setCommander(true);
+                }
+
                 // do effect stuff with the token
                 if (sa.hasParam("TokenTapped")) {
                     tok.setTapped(true);

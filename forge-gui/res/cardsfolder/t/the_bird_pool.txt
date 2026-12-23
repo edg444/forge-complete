@@ -1,0 +1,14 @@
+Name:The Bird Pool
+ManaCost:1 U
+Types:Legendary Land Creature Island Bird
+PT:0/1
+# paid as it's played as the land drop (LandAbility), like Glade of the Pump Spells
+SVar:PayManaCostToPlay:True
+Text:(This land isn't a spell, but still costs {1}{U} to play. It has summoning sickness and has "{T}: Add {U}.")
+K:Flying
+T:Mode$ TapsForMana | ValidCard$ Card.Self | Activator$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE7 | Execute$ TrigDraw | TriggerDescription$ Whenever you tap CARDNAME for mana, if you have seven or more cards in hand, draw a card.
+SVar:TrigDraw:DB$ Draw
+SVar:X:Count$ValidHand Card.YouOwn
+A:AB$ Counter | Cost$ U U U T | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell | AILogic$ MinCMC.4 | SubAbility$ DBDraw | SpellDescription$ Counter target spell. Its controller draws three cards.
+SVar:DBDraw:DB$ Draw | Defined$ TargetedController | NumCards$ 3
+Oracle:(This land isn't a spell, but still costs {1}{U} to play. It has summoning sickness and has "{T}: Add {U}.")\nFlying\nWhenever you tap The Bird Pool for mana, if you have seven or more cards in hand, draw a card.\n{U}{U}{U}, {T}: Counter target spell. Its controller draws three cards.

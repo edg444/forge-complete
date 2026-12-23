@@ -36,7 +36,7 @@ import forge.game.spellability.SpellAbility;
 
 public class TokenEffect extends TokenEffectBase {
     public static final String[] OPTIONAL_PARAMS = {
-        "AddTriggersFrom", "AtEOT", "AtEOTCondition", "AtEOTDesc", "AtEOTTrig", "AttachAfter",
+        "AddTriggersFrom", "AlsoCommander", "AtEOT", "AtEOTCondition", "AtEOTDesc", "AtEOTTrig", "AttachAfter",
         "AttachedTo", "ChangeZoneTable", "CleanupForEach", "DieFace", "DieSides", "ForEach",
         "ImprintTokens", "OwnAttackTriggers", "PumpDuration", "PumpKeywords",
         "RememberOriginalTokens", "RememberSource", "RememberTokens", "RepresentedByHand",

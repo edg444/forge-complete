@@ -1,0 +1,10 @@
+Name:The Tale of Jimothy
+ManaCost:B G
+Types:Enchantment Saga
+Text:CARDNAME can be your commander. If it is, Jimothy is also your commander.
+K:Chapter:3:DBToken,DBSurveil,DBSurveil
+SVar:DBToken:DB$ Token | TokenScript$ g_2_1_jimothy_milled | AlsoCommander$ True | SpellDescription$ Create Jimothy, a legendary 2/1 green Raccoon with "Whenever a card is put into your graveyard from your library, put a +1/+1 counter on Jimothy."
+SVar:DBSurveil:DB$ Surveil | Amount$ 1 | SpellDescription$ Surveil 1.
+DeckHas:Ability$Token|Counters|Surveil|Graveyard & Type$Raccoon
+DeckHints:Ability$Mill|Surveil
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nThe Tale of Jimothy can be your commander. If it is, Jimothy is also your commander.\nI — Create Jimothy, a legendary 2/1 green Raccoon with "Whenever a card is put into your graveyard from your library, put a +1/+1 counter on Jimothy."\nII, III — Surveil 1.

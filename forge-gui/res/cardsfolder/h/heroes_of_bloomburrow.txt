@@ -1,0 +1,15 @@
+Name:Heroes of Bloomburrow
+ManaCost:W U B R G
+Types:Legendary Creature Mouse Otter Squirrel
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+!token | Execute$ TrigCopies | TriggerDescription$ When CARDNAME enter, if they're not a token, create two tokens that are copies of them, except the tokens are 1/1 and aren't legendary.
+SVar:TrigCopies:DB$ CopyPermanent | Defined$ Self | NumCopies$ 2 | SetPower$ 1 | SetToughness$ 1 | NonLegendary$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigKeyword | TriggerDescription$ When CARDNAME enter, choose a keyword on an animal creature on the battlefield.
+SVar:TrigKeyword:DB$ ChooseKeyword | ValidCards$ Creature.CreatureTypeListedIn_AnimalTypes
+# the chosen keyword is kept as the chosen type (ChooseKeywordEffect)
+S:Mode$ Continuous | Affected$ Card.Self,Permanent.Other+YouCtrl+CreatureTypeListedIn_AnimalTypes | AddKeyword$ ChosenType | Description$ CARDNAME and other animals you control have the chosen ability.
+# the same list as Welcome to Valley
+SVar:AnimalTypes:Antelope,Ape,Armadillo,Aurochs,Badger,Bat,Bear,Beaver,Bird,Bison,Boar,Camel,Capybara,Caribou,Cat,Chameleon,Chicken,Coyote,Crab,Crocodile,Deer,Dinosaur,Dog,Donkey,Echidna,Elephant,Elk,Ferret,Fish,Fox,Frog,Giraffe,Goat,Hamster,Hedgehog,Hippo,Horse,Hyena,Insect,Jackal,Jellyfish,Kangaroo,Koala,Leech,Lemur,Lizard,Llama,Lobster,Mite,Mole,Mongoose,Monkey,Mouse,Octopus,Otter,Ox,Oyster,Pangolin,Penguin,Platypus,Pony,Porcupine,Possum,Rabbit,Raccoon,Rat,Rhino,Sable,Salamander,Scorpion,Seal,Shark,Sheep,Skunk,Sloth,Slug,Snail,Snake,Spider,Sponge,Squid,Squirrel,Starfish,Trilobite,Turtle,Walrus,Weasel,Whale,Wolf,Wolverine,Wombat,Worm
+DeckHas:Ability$Token
+DeckHints:Type$Mouse|Otter|Squirrel|Rabbit|Raccoon|Bird|Frog|Bat|Lizard|Rat
+Oracle:When Heroes of Bloomburrow enter, if they're not a token, create two tokens that are copies of them, except the tokens are 1/1 and aren't legendary.\nWhen Heroes of Bloomburrow enter, choose a keyword on an animal creature on the battlefield.\nHeroes of Bloomburrow and other animals you control have the chosen ability.

@@ -4521,7 +4521,7 @@ public class Player extends GameEntity implements Comparable<Player> {
 
         DetachedCardEffect eff = new DetachedCardEffect(this, "Commander Effect");
 
-        String validCommander = "Card.IsCommander+YouOwn";
+        String validCommander = "Card.IsCommander+YouOwn+!token";
         if (game.getRules().hasAppliedVariant(GameType.Oathbreaker)) {
             //signature spells can only reside on the stack or in the command zone
             String effStr = "DB$ ChangeZone | Origin$ Stack | Destination$ Command | Defined$ ReplacedCard";

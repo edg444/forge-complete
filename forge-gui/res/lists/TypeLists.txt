@@ -68,6 +68,7 @@ Bison:Bisons
 Blinkmoth:Blinkmoths
 Boar:Boars
 Bolian:Bolians
+Booster:Boosters
 Borg:Borg
 Boxer:Boxers
 Brainiac:Brainiacs
@@ -528,6 +529,7 @@ Ellywick
 Elminster
 Elspeth
 Estrid
+Explainer
 Feroz
 Freyalise
 Garruk

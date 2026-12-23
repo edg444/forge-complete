@@ -1,0 +1,19 @@
+Name:The Wondrous Architect
+ManaCost:7
+Types:Legendary Artifact Creature Construct
+PT:2/2
+DeckRule:ColorIdentity:BasicsBecome$ Urza's Mine;Urza's Power Plant;Urza's Tower | ActiveSection$ Commander | Description$ If CARDNAME is your commander, your deck may have any number of cards named Urza's Mine, Urza's Power Plant, and Urza's Tower. For each one that isn't in your deck, you may choose a basic land card to become that card before the game begins.
+# asked before the opening hands are drawn (GameAction.basicsBecomeLands)
+SVar:BasicsBecome:Urza's Mine;Urza's Power Plant;Urza's Tower
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCopy | TriggerDescription$ Whenever CARDNAME enters or attacks, create a token that's a copy of one of the following, chosen at random: Dark Sphere, Aladdin's Lamp, Jayemdae Tome, Chaos Orb, Time Vault, or Sol Ring.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigCopy | Secondary$ True | TriggerDescription$ Whenever CARDNAME enters or attacks, create a token that's a copy of one of the following, chosen at random: Dark Sphere, Aladdin's Lamp, Jayemdae Tome, Chaos Orb, Time Vault, or Sol Ring.
+SVar:TrigCopy:DB$ GenericChoice | Choices$ DBDarkSphere,DBAladdinsLamp,DBJayemdaeTome,DBChaosOrb,DBTimeVault,DBSolRing | AtRandom$ True | Defined$ You
+SVar:DBDarkSphere:DB$ CopyPermanent | DefinedName$ Dark Sphere | SpellDescription$ Create a token that's a copy of Dark Sphere.
+SVar:DBAladdinsLamp:DB$ CopyPermanent | DefinedName$ Aladdin's Lamp | SpellDescription$ Create a token that's a copy of Aladdin's Lamp.
+SVar:DBJayemdaeTome:DB$ CopyPermanent | DefinedName$ Jayemdae Tome | SpellDescription$ Create a token that's a copy of Jayemdae Tome.
+SVar:DBChaosOrb:DB$ CopyPermanent | DefinedName$ Chaos Orb | SpellDescription$ Create a token that's a copy of Chaos Orb.
+SVar:DBTimeVault:DB$ CopyPermanent | DefinedName$ Time Vault | SpellDescription$ Create a token that's a copy of Time Vault.
+SVar:DBSolRing:DB$ CopyPermanent | DefinedName$ Sol Ring | SpellDescription$ Create a token that's a copy of Sol Ring.
+SVar:HasAttackEffect:TRUE
+DeckHas:Ability$Token
+Oracle:If The Wondrous Architect is your commander, your deck may have any number of cards named Urza's Mine, Urza's Power Plant, and Urza's Tower. For each one that isn't in your deck, you may choose a basic land card to become that card before the game begins. (For example, each Mountain in your deck is an Urza's Mine and each Forest is an Urza's Tower.)\nWhenever The Wondrous Architect enters or attacks, create a token that's a copy of one of the following, chosen at random: Dark Sphere, Aladdin's Lamp, Jayemdae Tome, Chaos Orb, Time Vault, or Sol Ring.

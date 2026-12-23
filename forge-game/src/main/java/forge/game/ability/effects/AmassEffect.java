@@ -28,7 +28,7 @@ import forge.util.Localizer;
 
 public class AmassEffect extends TokenEffectBase {
     public static final String[] OPTIONAL_PARAMS = {
-        "AddTriggersFrom", "AtEOT", "AtEOTCondition", "AtEOTDesc", "AtEOTTrig", "AttachAfter",
+        "AddTriggersFrom", "AlsoCommander", "AtEOT", "AtEOTCondition", "AtEOTDesc", "AtEOTTrig", "AttachAfter",
         "AttachedTo", "CleanupForEach", "Defined", "DieFace", "DieSides", "ForEach",
         "ImprintTokens", "Num", "OwnAttackTriggers", "PumpDuration", "PumpKeywords",
         "RememberAmass", "RememberOriginalTokens", "RememberSource", "RememberTokens",

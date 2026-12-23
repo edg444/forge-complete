@@ -10,6 +10,7 @@ import forge.game.card.Card;
 import forge.game.card.CounterEnumType;
 import forge.game.cost.Cost;
 import forge.game.keyword.Keyword;
+import forge.game.keyword.KeywordInterface;
 import forge.game.mana.Mana;
 import forge.game.mana.ManaCostBeingPaid;
 import forge.game.player.Player;
@@ -219,6 +220,8 @@ public class SpellAbilityProperty {
             String comparator = k[1].substring(0, 2);
             int y = AbilityUtils.calculateAmount(source, k[1].substring(2), spellAbility);
             return Expressions.compare(sa.getTotalManaSpent(), comparator, y);
+        } else if (property.equals("HasReminderText")) {
+            return hasReminderText(sa);
         } else if (property.equals("RainbowManaSpent")) {
             // {Z}, "one mana from any source that could add two or more colors of mana"
             return sa.getPayingMana().stream().anyMatch(Mana::isFromMultiColorSource);
@@ -386,6 +389,37 @@ public class SpellAbilityProperty {
      */
     private static boolean makesToken(SpellAbility sa) {
         return makesToken(sa, new HashSet<>());
+    }
+
+    /**
+     * The Gaming Explainer: a spell with reminder text on its card, or an activated ability whose own line on the card has
+     * some (Equip only if this card spells it out). An ability that something else granted isn't on the card, so it has none.
+     */
+    private static boolean hasReminderText(final SpellAbility sa) {
+        final Card host = sa.getHostCard();
+        if (sa.isSpell()) {
+            return host.hasProperty("hasReminderText", host.getController(), host, sa);
+        }
+        final KeywordInterface keyword = sa.getKeyword();
+        final String text = letters(sa.getParamOrDefault("SpellDescription", ""), host);
+        for (final String line : host.getOracleText().split("\\\\n|\\n")) {
+            if (!line.contains("(")) {
+                continue;
+            }
+            if (keyword != null) {
+                if (line.toLowerCase(java.util.Locale.ROOT).startsWith(keyword.getKeyword().toString().toLowerCase(java.util.Locale.ROOT))) {
+                    return true;
+                }
+            } else if (!text.isEmpty() && line.contains(":") && letters(line, host).contains(text)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static String letters(final String text, final Card host) {
+        return text.replace("CARDNAME", host.getName()).replaceAll("\\([^)]*\\)", "").replaceAll("[^\\p{L}\\p{N}]", "")
+                .toLowerCase(java.util.Locale.ROOT);
     }
 
     /**

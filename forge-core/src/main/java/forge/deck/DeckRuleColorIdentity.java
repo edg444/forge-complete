@@ -33,7 +33,10 @@ import forge.item.PaperCard;
  * color-identity check, disables it entirely, or lets the player choose (Cryptic Spires-style,
  * via the deck editor) up to {@code n} extra colors for cards matching a branch to use. ExemptUniversesBeyond$
  * (Byode, Inverse Sun) exempts Universes Beyond printings, which only the printing knows. ExemptCharacters$ (Alesha, Who
- * Makes History) exempts every card of the characters named, see {@link CardRules#isCharacter}. Branch
+ * Makes History) exempts every card of the characters named, see {@link CardRules#isCharacter}. ExemptSets$ and
+ * ExemptPlaytest$ (The Mystery Booster) exempt printings from those sets and playtest printings, and Only$ makes the deck
+ * nothing but exempt cards. Companion$ applies the rule from the sideboard too, to a deck that fits it. BasicsBecome$ (The
+ * Wondrous Architect) allows any number of the lands named, and one kind of basic land for each of them the deck lacks. Branch
  * grammar/matching: {@link CardRulesPredicates#restrictionList}.
  */
 public class DeckRuleColorIdentity extends DeckRule {
@@ -41,6 +44,11 @@ public class DeckRuleColorIdentity extends DeckRule {
     private final boolean disabled;
     private final boolean exemptUniversesBeyond;
     private final List<String> exemptCharacters = new java.util.ArrayList<>();
+    private final List<String> exemptSets = new java.util.ArrayList<>();
+    private final List<String> basicsBecome = new java.util.ArrayList<>();
+    private final boolean exemptPlaytest;
+    private final boolean only;
+    private final boolean companion;
     private final Predicate<CardRules> additionalColorPredicate;
     private final int additionalColorCount;
     private final byte allowedAdditionalColors;
@@ -56,6 +64,19 @@ public class DeckRuleColorIdentity extends DeckRule {
                 exemptCharacters.add(character.trim());
             }
         }
+        if (params.containsKey("ExemptSets")) {
+            for (final String set : params.get("ExemptSets").split(",")) {
+                exemptSets.add(set.trim());
+            }
+        }
+        if (params.containsKey("BasicsBecome")) {
+            for (final String land : params.get("BasicsBecome").split(";")) {
+                basicsBecome.add(land.trim());
+            }
+        }
+        exemptPlaytest = "True".equalsIgnoreCase(params.get("ExemptPlaytest"));
+        only = "True".equalsIgnoreCase(params.get("Only"));
+        companion = "True".equalsIgnoreCase(params.get("Companion"));
         final String exempt = params.get("Exempt");
         exemptPredicate = exempt != null ? CardRulesPredicates.restrictionList(exempt) : card -> false;
         final String additionalColor = params.get("AllowedAdditionalColor");
@@ -89,7 +110,24 @@ public class DeckRuleColorIdentity extends DeckRule {
     /** Like {@link #allowsOffColorIdentity(CardRules)}, plus the exemptions that depend on the printing. */
     public boolean allowsOffColorIdentity(final PaperCard candidate) {
         return allowsOffColorIdentity(candidate.getRules()) || exemptUniversesBeyond
-                && PrintingTraits.isUniversesBeyond(candidate.getEdition(), candidate.getCollectorNumber());
+                && PrintingTraits.isUniversesBeyond(candidate.getEdition(), candidate.getCollectorNumber())
+                || exemptSets.contains(candidate.getEdition())
+                || exemptPlaytest && PrintingTraits.isPlaytest(candidate.getEdition(), candidate.getCollectorNumber());
+    }
+
+    /** True if the deck can have only cards this rule exempts (The Mystery Booster). */
+    public boolean isOnly() {
+        return only;
+    }
+
+    /** True if this rule also works from the sideboard, for a deck with this card as its companion. */
+    public boolean worksAsCompanion() {
+        return companion;
+    }
+
+    /** The lands of The Wondrous Architect: any number of each, and a kind of basic land becomes each one missing. */
+    public List<String> getBasicsBecome() {
+        return basicsBecome;
     }
 
     /** The ColorIdentityOneOf$ choices, as color masks (empty if this rule has none). */

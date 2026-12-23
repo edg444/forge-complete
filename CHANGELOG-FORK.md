@@ -491,6 +491,20 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+- **Unknown Event, November 2026, last batch** (UNK), all 30 now scripted: The Bird Pool, The Tale of Jimothy, The Charitable
+  Kids, The Gaming Explainer, The Mystery Booster and The Wondrous Architect. Also Heroes of Bloomburrow (HHO). Tested in
+  `UnknownEvent202611Batch3Test`.
+  - Deck rules (`DeckRule:ColorIdentity`): `ExemptSets$`, `ExemptPlaytest$`, `Only$` (the deck is nothing but exempt cards) and
+    `Companion$` (the rule also works from the sideboard, for a deck that fits it) for The Mystery Booster, going by the
+    printing in the deck; `BasicsBecome$` for The Wondrous Architect, who takes any number of Urza's lands, plus one kind of
+    basic land for each of them the deck lacks. Those basics become the lands before opening hands are drawn, in each game.
+  - The desktop and mobile deck editors no longer cap cards a commander allows any number of (Mister Cheddar's Slivers too).
+  - New effects: `ChooseKeyword` (a keyword on a permanent on the battlefield, kept as the chosen type) and `GiftCard` (a card
+    from outside the game changes owners, for the game). `AlsoCommander$` on Token: Jimothy deals commander damage when the
+    Saga is your commander, but as a token he's never offered the command zone.
+  - `HasReminderText` for spells and activated abilities: an ability needs reminder text on its own line of that card.
+  - AI: gives away only cards with mana value 2 or less with The Charitable Kids.
+
 - **Unknown Event, November 2026, second batch** (UNK), 12 more cards: The Lorwyn Lizard, The King of Grixis, The Countess of
   Counterspells, The Kinnan Hirer, The Roaming Guild Pack, The Rhystic Friends, Ham Sandwich, Ms. Bumbleflower, and the four
   {Z} performers (The Sayer of Don't, The Stylish Spellslayer, Gigi Wellplayed, The Alien Spellslayer). Also Southport Keep

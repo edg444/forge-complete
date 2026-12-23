@@ -433,9 +433,6 @@ public enum DeckFormat {
 
         final CardPool allCards = deck.getAllCardsInASinglePool(hasCommander(), false);
 
-        // Mister Cheddar, Cheese Sliver: as your commander, Sliver cards in your deck may be in it any number of times
-        final boolean anySlivers = hasCommander() && deck.getCommanders().stream().anyMatch(cmd -> cmd.getRules().getOracleText()
-                .contains("Sliver cards in your deck have \"Your deck may contain any number of this card.\""));
         // Should group all cards by name, so that different editions of same card are really counted as the same card
         for (final Entry<String, Integer> cp : Aggregates.groupSumBy(allCards, pc -> StaticData.instance().getCommonCards().getNormalizedName(pc.getName()))) {
             IPaperCard simpleCard = StaticData.instance().getCommonCards().getCard(cp.getKey());
@@ -449,7 +446,7 @@ public enum DeckFormat {
                 }
             }
 
-            if (canHaveAnyNumberOf(simpleCard) || anySlivers && simpleCard.getRules().getType().hasCreatureType("Sliver")) {
+            if (canHaveAnyNumberOf(simpleCard) || hasCommander() && commanderAllowsAnyNumberOf(deck, simpleCard)) {
                 continue;
             }
 
@@ -567,21 +564,54 @@ public enum DeckFormat {
             }
         }
 
+        final List<DeckRuleColorIdentity> ciRules = new ArrayList<>(commanderCIRules);
+        // The Mystery Booster: its deck, as commander or companion, is only the cards it allows
+        for (final Entry<PaperCard, Integer> cp : deck.has(DeckSection.Sideboard) ? deck.get(DeckSection.Sideboard) : new CardPool()) {
+            for (final DeckRule rule : DeckRule.parseAll(cp.getKey())) {
+                if (rule instanceof DeckRuleColorIdentity ci && ci.worksAsCompanion() && fitsOnlyRule(deck, ci)) {
+                    ciRules.add(ci);
+                }
+            }
+        }
+        for (final DeckRuleColorIdentity rule : commanderCIRules) {
+            if (rule.isOnly() && !fitsOnlyRule(deck, rule)) {
+                final StringBuilder sb = new StringBuilder("contains cards that its commander doesn't allow:");
+                for (final Entry<PaperCard, Integer> cp : deck.get(DeckSection.Main)) {
+                    if (!rule.allowsOffColorIdentity(cp.getKey())) {
+                        sb.append("\n").append(cp.getKey().getName());
+                    }
+                }
+                return sb.toString();
+            }
+        }
+
         final List<PaperCard> erroneousCI = new ArrayList<>();
+
+        // The Wondrous Architect: a kind of basic land for each of its lands that isn't in the deck
+        int basicKinds = 1;
+        boolean basicsBecome = false;
+        for (final DeckRuleColorIdentity rule : commanderCIRules) {
+            if (!rule.getBasicsBecome().isEmpty()) {
+                basicsBecome = true;
+                basicKinds = Math.max(basicKinds, (int) rule.getBasicsBecome().stream()
+                        .filter(land -> deck.getMain().countByName(land) == 0).count());
+            }
+        }
 
         Set<String> basicLandNames = new HashSet<>();
         for (final Entry<PaperCard, Integer> cp : deck.get(DeckSection.Main)) {
             // If colourless commander allow one type of basic land
-            if (cmdCI == 0 && cp.getKey().getRules().getType().isBasicLand()){
+            if (cmdCI == 0 && cp.getKey().getRules().getType().isBasicLand()
+                    && !(basicsBecome && cp.getKey().getRules().getColorIdentity().isColorless())) {
                 basicLandNames.add(cp.getKey().getName());
-                if(basicLandNames.size() < 2){
+                if (basicLandNames.size() <= basicKinds) {
                     continue;
                 }
             }
-            if (allowsOffColorIdentity(commanderCIRules, cp.getKey())) {
+            if (allowsOffColorIdentity(ciRules, cp.getKey())) {
                 continue;
             }
-            if (approvesAdditionalColor(commanderCIRules, cp.getKey().getRules(), cmdCI)) {
+            if (approvesAdditionalColor(ciRules, cp.getKey().getRules(), cmdCI)) {
                 continue;
             }
             ColorSet missingColors = cp.getKey().getRules().getColorIdentity().getMissingColors(cmdCI);
@@ -597,7 +627,7 @@ public enum DeckFormat {
         // A commander draft sideboard holds the rest of the drafted pool
         if (deck.has(DeckSection.Sideboard) && this != CommanderDraft) {
             for (final Entry<PaperCard, Integer> cp : deck.get(DeckSection.Sideboard)) {
-                if (allowsOffColorIdentity(commanderCIRules, cp.getKey())) {
+                if (allowsOffColorIdentity(ciRules, cp.getKey())) {
                     continue;
                 }
                 if (approvesAdditionalColor(commanderCIRules, cp.getKey().getRules(), cmdCI)) {
@@ -619,6 +649,15 @@ public enum DeckFormat {
             return sb.toString();
         }
         return null;
+    }
+
+    private static boolean fitsOnlyRule(final Deck deck, final DeckRuleColorIdentity rule) {
+        for (final Entry<PaperCard, Integer> cp : deck.get(DeckSection.Main)) {
+            if (!rule.allowsOffColorIdentity(cp.getKey())) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** True if any active commander DeckRule:ColorIdentity exempts this candidate card. */
@@ -693,6 +732,25 @@ public enum DeckFormat {
         return iCard.getRules().getType().isBasic()
             || Iterables.contains(iCard.getRules().getMainPart().getKeywords(),
                 "A deck can have any number of cards named CARDNAME.");
+    }
+
+    /** Whether one of the deck's commanders lets it have any number of this card. */
+    public static boolean commanderAllowsAnyNumberOf(final Deck deck, final IPaperCard card) {
+        for (final PaperCard cmd : deck.getCommanders()) {
+            // Mister Cheddar, Cheese Sliver: as your commander, Sliver cards in your deck may be in it any number of times
+            if (card.getRules().getType().hasCreatureType("Sliver") && cmd.getRules().getOracleText()
+                    .contains("Sliver cards in your deck have \"Your deck may contain any number of this card.\"")) {
+                return true;
+            }
+            // The Wondrous Architect
+            for (final DeckRule rule : DeckRule.parseAll(cmd)) {
+                if (rule instanceof DeckRuleColorIdentity ci && ci.isActiveFor(DeckSection.Commander)
+                        && ci.getBasicsBecome().contains(card.getName())) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public static Integer canHaveSpecificNumberInDeck(final IPaperCard card) {
@@ -966,6 +1024,14 @@ public enum DeckFormat {
             // 702.124g If a legendary card has more than one partner ability, you may choose which one to use when designating your commander, but you can’t use both.
             // Notably, no partner ability or combination of partner abilities can ever let a player have more than two commanders.
             predicate = predicate.or(CardRulesPredicates.canBePartnerCommanderWith(commanders.get(0).getRules()));
+        }
+        for (final DeckRuleColorIdentity rule : ciRules) {
+            if (rule.isOnly()) {
+                return rule::allowsOffColorIdentity;
+            }
+            if (!rule.getBasicsBecome().isEmpty()) {
+                predicate = predicate.or(candidate -> candidate.getType().isBasicLand());
+            }
         }
         return PaperCardPredicates.fromRules(predicate).or(pc -> allowsOffColorIdentity(ciRules, pc));
     }

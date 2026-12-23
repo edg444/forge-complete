@@ -2728,7 +2728,8 @@ public class GameAction {
 
     private boolean stateBasedAction_Commander(Card c, Map<AbilityKey, Object> mapParams) {
         // CR 903.9a
-        if (c.isRealCommander() && c.canMoveToCommandZone()) {
+        // Jimothy, a token that's your commander, would just cease to exist there
+        if (c.isRealCommander() && !c.isToken() && c.canMoveToCommandZone()) {
             // FIXME: need to flush the tracker to make sure the Commander is properly updated
             game.getTracker().flush();
 
@@ -3480,6 +3481,7 @@ public class GameAction {
                 }
             }
 
+            basicsBecomeLands(takesAction);
             List<Card> ploys = CardLists.filter(takesAction.getCardsIn(ZoneType.Command), input -> input.getName().equals("Emissary's Ploy"));
             CardCollectionView all = CardLists.filterControlledBy(game.getCardsInGame(), takesAction);
             // Cryptic Spires, Your Mana Rock: colors marked while building the deck (SETCOLORID)
@@ -3899,6 +3901,53 @@ public class GameAction {
      * fits and the Lorwyn type most of its creatures have.
      */
     /** The card named for an Awoken Nephilim: one whose color identity holds the rest of the deck's, if any does. */
+    /**
+     * The Wondrous Architect (SVar BasicsBecome:<lands>), as the commander: for each of those lands that isn't in the deck,
+     * the player may choose a basic land card, and every card of that name in the deck becomes the land. The AI chooses the
+     * basics it has the most of.
+     */
+    private static void basicsBecomeLands(final Player p) {
+        for (final Card commander : new CardCollection(p.getCommanders())) {
+            if (!commander.hasSVar("BasicsBecome")) {
+                continue;
+            }
+            for (final String land : commander.getSVar("BasicsBecome").split(";")) {
+                final Zone library = p.getZone(ZoneType.Library);
+                final forge.item.PaperCard paper = StaticData.instance().getCommonCards().getCard(land);
+                if (paper == null || library.getCards().anyMatch(c -> c.getName().equals(land))) {
+                    continue;
+                }
+                final Map<String, Integer> basics = new java.util.TreeMap<>();
+                for (final Card c : library.getCards()) {
+                    if (c.isBasicLand()) {
+                        basics.merge(c.getName(), 1, Integer::sum);
+                    }
+                }
+                if (basics.isEmpty()) {
+                    return;
+                }
+                final String basic = p.isAI() ? java.util.Collections.max(basics.entrySet(), Map.Entry.comparingByValue()).getKey()
+                        : p.getController().chooseSomeType("basic land card to become " + land,
+                                new SpellAbility.EmptySa(ApiType.NameCard, commander, p), basics.keySet(), true);
+                if (basic == null || !basics.containsKey(basic)) {
+                    continue;
+                }
+                final List<Card> cards = Lists.newArrayList();
+                for (final Card c : library.getCards()) {
+                    if (!c.getName().equals(basic)) {
+                        cards.add(c);
+                        continue;
+                    }
+                    final Card become = Card.fromPaperCard(paper, p);
+                    become.setStartingDeckCard(true);
+                    cards.add(become);
+                }
+                library.setCards(cards);
+                p.getGame().getGameLog().add(GameLogEntryType.INFORMATION, "Each " + basic + " in " + p + "'s deck becomes " + land + ".");
+            }
+        }
+    }
+
     private static String chooseNamedCopy(final Player p, final Card c, final CardCollectionView all) {
         byte deck = 0;
         for (final Card each : all) {
