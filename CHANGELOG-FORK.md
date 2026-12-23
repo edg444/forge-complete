@@ -491,6 +491,23 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+### 2026-12-22, fifty-eighth deploy (desktop, Android, GitHub) - upstream merge
+
+- **Upstream merge** (15 commits, 24 conflicting files): Shark Pup (NAC, #13429), Darigaaz's hatched dragons trigger
+  enter abilities (#13437), an uncast discovered card goes to hand (#13456), AI fixes (land drops and cycling #13441,
+  opponent choice #13421, ExiledWithSourceLKI crash #13427), Adventure optional map objects (#13444), and the new Forge
+  Web module (#13386, built only with `-Pweb`; not part of this fork's builds). Resolutions:
+  - 18 "turned face up" scripts keep the fork's Scryfall wording and gain upstream's `inZoneBattlefield` check or
+    `TriggerZones$ Battlefield`; Flavor Disaster gets the same `TriggerZones$`.
+  - `GameLobby.startGame` is upstream's split into `startProblems` / `legalityProblems` / `adopt`. The fork's Hero's
+    Path, Two-Headed Giant team and Judge Tower deck checks moved into `startProblems`; Commander bracket refits happen
+    before the legality check, so it still judges the deck that is played.
+  - Full card pool drafts and sealed go through upstream's `setupFull`, which opens the fork's
+    `LimitedPoolType.fullCardpoolBooster()` (Exclude The List).
+  - `CardView` keeps the half power/toughness flags next to upstream's new base power/toughness.
+  - Color decks keep the fork's format support over upstream's equivalent (#13436).
+  - Suite 6002 desktop tests plus 37 in the other modules, 0 failed.
+
 ### 2026-12-20, fifty-seventh deploy (desktop, Android, GitHub) - upstream merge
 
 - **Upstream merge** (94 commits, 14 conflicting files): random decks follow the lobby's format (#13415, #13418,
