@@ -470,6 +470,11 @@ public class CardProperty {
             if (!starts) {
                 return false;
             }
+        } else if (property.startsWith("nameHasLetter_")) {
+            // Georgia Technical Institute
+            if (!card.getDisplayName().toUpperCase().contains(property.substring("nameHasLetter_".length()))) {
+                return false;
+            }
         } else if (property.equals("nameHasChosenLetter")) {
             // Gray Merchant of Alphabet: the chosen letter anywhere in the name, however many times (rulings)
             final String letter = source.hasChosenType() ? source.getChosenType() : "";

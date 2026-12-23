@@ -1,0 +1,10 @@
+Name:Phoenix Nest
+ManaCost:no cost
+Types:Plane Atlanta
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ When you planeswalk here, this plane deals 4 damage to each creature without flying.
+SVar:TrigDamage:DB$ DamageAll | ValidCards$ Creature.withoutFlying | NumDmg$ 4 | ValidDescription$ each creature without flying.
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Creature.withFlying+YouCtrl | AddKeyword$ Lifelink | Description$ Creatures you control with flying have lifelink.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigReturn | TriggerDescription$ Whenever chaos ensues, return up to three target creature cards in your graveyard to the battlefield with a flying counter on each of them. Creatures you control gain haste until end of turn.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Creature.YouOwn | TargetMin$ 0 | TargetMax$ 3 | TgtPrompt$ Select up to three target creature cards in your graveyard | WithCountersType$ Flying | SubAbility$ DBHaste
+SVar:DBHaste:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Haste
+Oracle:When you planeswalk here, this plane deals 4 damage to each creature without flying.\nCreatures you control with flying have lifelink.\nWhenever chaos ensues, return up to three target creature cards in your graveyard to the battlefield with a flying counter on each of them. Creatures you control gain haste until end of turn.

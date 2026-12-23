@@ -232,7 +232,15 @@ public class PlayAi extends SpellAbilityAi {
                     }
 
                     spell = (Spell) spell.copyWithManaCostReplaced(spell.getActivatingPlayer(), abCost);
+                    // a miracle cost reduced by {4} (Aminatou, Veil Piercer): the AI saw the full cost and declined
+                    if (sa.hasParam("PlayReduceCost")) {
+                        spell.putParam("ReduceCost", sa.getParam("PlayReduceCost"));
+                        if (!sa.getParam("PlayReduceCost").matches("\\d+")) {
+                            spell.setSVar(sa.getParam("PlayReduceCost"), sa.getSVar(sa.getParam("PlayReduceCost")));
+                        }
+                    }
                 }
+                spell.setCastFromPlayEffect(true); // the copies above lose it
                 if (sa.isKeyword(Keyword.MADNESS) && !spell.usesTargeting()) {
                     // The card is already in exile and goes to the graveyard if it is not cast: the usual "is this a
                     // good moment" heuristics have nothing left to decide, only whether the madness cost can be paid
@@ -252,7 +260,7 @@ public class PlayAi extends SpellAbilityAi {
                     // Before accepting, see if the spell has a valid number of targets (it should at this point).
                     // Proceeding past this point if the spell is not correctly targeted will result
                     // in "Failed to add to stack" error and the card disappearing from the game completely.
-                    if (!spell.isTargetNumberValid() || !ComputerUtilCost.canPayCost(spell, ai, true)) {
+                    if (!spell.isTargetNumberValid() || !ComputerUtilCost.canPayCost(spell, ai, false)) {
                         // if we won't be able to pay the cost, don't choose the card
                         return false;
                     }

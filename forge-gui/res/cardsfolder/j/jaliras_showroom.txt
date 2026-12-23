@@ -1,0 +1,10 @@
+Name:Jalira's Showroom
+ManaCost:no cost
+Types:Plane Las Vegas
+T:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ TrigDraw | TriggerDescription$ Whenever you cast a creature spell, draw a card, then discard a card.
+SVar:TrigDraw:DB$ Draw | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigDestroy | TriggerDescription$ Whenever chaos ensues, destroy up to one target creature. Its controller reveals cards from the top of their library until they reveal a creature card. That player puts that card onto the battlefield, then puts the rest on the bottom of their library in a random order.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | SubAbility$ DBDig
+SVar:DBDig:DB$ DigUntil | Defined$ TargetedController | Valid$ Creature | ValidDescription$ creature | FoundDestination$ Battlefield | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RevealRandomOrder$ True
+Oracle:Whenever you cast a creature spell, draw a card, then discard a card.\nWhenever chaos ensues, destroy up to one target creature. Its controller reveals cards from the top of their library until they reveal a creature card. That player puts that card onto the battlefield, then puts the rest on the bottom of their library in a random order.

@@ -1,0 +1,13 @@
+Name:Pizza Parlor
+ManaCost:no cost
+Types:Plane New York
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.!token+YouCtrl | TriggerZones$ Command | Execute$ TrigFood | TriggerDescription$ Whenever a nontoken creature you control enters, create a Food token.
+SVar:TrigFood:DB$ Token | TokenScript$ c_a_food_sac | TokenOwner$ You
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigSac | TriggerDescription$ Whenever chaos ensues, you may sacrifice any number of artifacts. Creatures you control get +X/+X and gain haste until end of turn, where X is the number of artifacts sacrificed this way.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | Amount$ SacX | SacValid$ Artifact | RememberSacrificed$ True | Optional$ True | SubAbility$ DBPump
+SVar:SacX:Count$Valid Artifact.YouCtrl
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ +X | NumDef$ +X | KW$ Haste | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+DeckHas:Ability$Token|Sacrifice & Type$Food
+Oracle:Whenever a nontoken creature you control enters, create a Food token.\nWhenever chaos ensues, you may sacrifice any number of artifacts. Creatures you control get +X/+X and gain haste until end of turn, where X is the number of artifacts sacrificed this way.

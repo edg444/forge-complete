@@ -1,0 +1,14 @@
+Name:Cat Café
+ManaCost:no cost
+Types:Plane Amsterdam
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigFood | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, create a Food token.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Secondary$ True | Execute$ TrigFood | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, create a Food token.
+SVar:TrigFood:DB$ Token | TokenScript$ c_a_food_sac | TokenOwner$ You
+T:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigCounter | TriggerDescription$ Whenever you gain life, put that many +1/+1 counters on target creature you control. It gains trample until end of turn.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ Gained | SubAbility$ DBPump
+SVar:Gained:TriggerCount$LifeAmount
+SVar:DBPump:DB$ Pump | Defined$ Targeted | KW$ Trample
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigCat | TriggerDescription$ Whenever chaos ensues, create an X/X red Cat creature token with haste, where X is the greatest number of counters on a permanent you control.
+SVar:TrigCat:DB$ Token | TokenScript$ r_x_x_cat_haste | TokenOwner$ You | TokenPower$ X | TokenToughness$ X
+SVar:X:Count$Valid Permanent.YouCtrl$GreatestCardCounters.ALL
+Oracle:When you planeswalk here and at the beginning of your upkeep, create a Food token.\nWhenever you gain life, put that many +1/+1 counters on target creature you control. It gains trample until end of turn.\nWhenever chaos ensues, create an X/X red Cat creature token with haste, where X is the greatest number of counters on a permanent you control.

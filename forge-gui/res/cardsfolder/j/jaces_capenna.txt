@@ -1,0 +1,12 @@
+Name:Jace's Capenna
+ManaCost:no cost
+Types:Plane New Capenna
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigAngel | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, create a 3/3 white Angel creature token with flying.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Secondary$ True | Execute$ TrigAngel | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, create a 3/3 white Angel creature token with flying.
+SVar:TrigAngel:DB$ Token | TokenScript$ w_3_3_angel_flying | TokenOwner$ You
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Angel | TriggerZones$ Command | Execute$ TrigDestroy | TriggerDescription$ Whenever an Angel dies, its controller chooses up to one target noncreature permanent. Destroy it.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Permanent.nonCreature | TargetingPlayer$ TriggeredCardController | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target noncreature permanent
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigAngels | TriggerDescription$ Whenever chaos ensues, create a 3/3 white Angel creature token with flying for each time the planar die was rolled this turn.
+SVar:TrigAngels:DB$ Token | TokenScript$ w_3_3_angel_flying | TokenOwner$ You | TokenAmount$ X
+SVar:X:Count$PlanarDieRollsThisTurn
+Oracle:When you planeswalk here and at the beginning of your upkeep, create a 3/3 white Angel creature token with flying.\nWhenever an Angel dies, its controller chooses up to one target noncreature permanent. Destroy it.\nWhenever chaos ensues, create a 3/3 white Angel creature token with flying for each time the planar die was rolled this turn.

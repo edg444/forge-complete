@@ -65,6 +65,8 @@ public class RevealAi extends RevealAiBase {
                 }
 
                 Spell spell = (Spell) s.copyWithDefinedCost(((KeywordWithCost) sa.getKeyword()).getCost());
+                // now or never, so not held for the second main phase
+                spell.setCastFromPlayEffect(true);
                 if (playSub.hasParam("PlayReduceCost")) {
                     spell.putParam("ReduceCost", playSub.getParam("PlayReduceCost"));
                 }

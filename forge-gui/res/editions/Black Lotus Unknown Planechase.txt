@@ -131,6 +131,7 @@ Pin
 Hat
 [PlanarTypes]
 Amsterdam
+Atlanta
 Blind Eternities
 Bloomburrow
 Chicago
@@ -141,6 +142,9 @@ Foundations
 Hell
 Las Vegas
 MagicCon
+New Capenna
+New Coopenna
+New York
 Thunder Junction
 Universia Beyondia
 [CreatureTypes]

@@ -1,0 +1,16 @@
+Name:You Encounter a Beholder!
+ManaCost:no cost
+Types:Phenomenon
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ When you encounter this phenomenon, starting with you, each player rolls a d20. Players who control their commander roll with advantage. (They roll 2d20 and ignore the lower roll.)
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | StartingWithYou$ True | RepeatSubAbility$ DBRoll | SubAbility$ PWAway
+SVar:DBRoll:DB$ RollDice | Defined$ Remembered | Sides$ 20 | Amount$ Dice | IgnoreLower$ Ignored | ResultSubAbilities$ 1-9:DBTreasure,10-19:DBDraw,20+:DBBoth
+SVar:Commander:Count$Valid Card.IsCommander+RememberedPlayerCtrl+RememberedPlayerOwn
+SVar:Ignored:Count$Compare Commander GE1.1.0
+SVar:Dice:SVar$Ignored/Plus.1
+SVar:DBTreasure:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ Remembered | SpellDescription$ 1-9 VERT Create a Treasure token.
+SVar:DBDraw:DB$ Draw | Defined$ Remembered | SpellDescription$ 10-19 VERT Draw a card.
+SVar:DBBoth:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ Remembered | SubAbility$ DBDrawToo | SpellDescription$ 20 VERT Create a Treasure token, draw a card, then you may cast a spell from your hand without paying its mana cost.
+SVar:DBDrawToo:DB$ Draw | Defined$ Remembered | SubAbility$ DBCast
+SVar:DBCast:DB$ Play | Controller$ Remembered | Valid$ Card.nonLand+RememberedPlayerOwn | ValidSA$ Spell | ValidZone$ Hand | WithoutManaCost$ True | Optional$ True
+SVar:PWAway:DB$ Planeswalk
+Oracle:When you encounter this phenomenon, starting with you, each player rolls a d20. Players who control their commander roll with advantage. (They roll 2d20 and ignore the lower roll.)\n1-9 | Create a Treasure token.\n10-19 | Draw a card.\n20 | Create a Treasure token, draw a card, then you may cast a spell from your hand without paying its mana cost.\n(Then planeswalk away from this phenomenon.)

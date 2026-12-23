@@ -1,0 +1,7 @@
+Name:Cat Token
+ManaCost:no cost
+Colors:red
+Types:Creature Cat
+PT:*/*
+K:Haste
+Oracle:Haste

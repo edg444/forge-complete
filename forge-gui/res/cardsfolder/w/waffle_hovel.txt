@@ -1,0 +1,16 @@
+Name:Waffle Hovel
+ManaCost:no cost
+Types:Plane Atlanta
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Command | Execute$ TrigFood | TriggerDescription$ Whenever you attack and whenever a creature you control fights, create a Food token.
+T:Mode$ Fight | ValidCard$ Creature.YouCtrl | TriggerZones$ Command | Secondary$ True | Execute$ TrigFood | TriggerDescription$ Whenever you attack and whenever a creature you control fights, create a Food token.
+SVar:TrigFood:DB$ Token | TokenScript$ c_a_food_sac | TokenOwner$ You
+A:AB$ Pump | Cost$ 5 | ActivationZone$ Command | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | AILogic$ Fight | SubAbility$ DBFight | StackDescription$ None | SpellDescription$ Target creature you control fights target creature an opponent controls.
+SVar:DBFight:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls
+T:Mode$ PlaneswalkedFrom | ValidCard$ Plane.Self | Execute$ TrigRepeat | TriggerDescription$ When you planeswalk away from here, each player who controls the most Food tokens draws two cards.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDraw
+# with no Food anywhere, nobody controls the most
+SVar:DBDraw:DB$ Draw | Defined$ Remembered | NumCards$ 2 | ConditionCheckSVar$ TheirFood | ConditionSVarCompare$ GEMostFood
+SVar:TheirFood:Count$Valid Food.token+RememberedPlayerCtrl
+SVar:HighestFood:PlayerCountPlayers$HighestValid Food.token+YouCtrl
+SVar:MostFood:SVar$HighestFood/LimitMin.1
+Oracle:Whenever you attack and whenever a creature you control fights, create a Food token.\n{5}: Target creature you control fights target creature an opponent controls.\nWhen you planeswalk away from here, each player who controls the most Food tokens draws two cards.

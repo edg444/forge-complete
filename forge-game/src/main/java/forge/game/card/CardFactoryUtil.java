@@ -22,6 +22,7 @@ import forge.GameCommand;
 import forge.card.*;
 import forge.card.mana.ManaCost;
 import forge.card.mana.ManaCostParser;
+import forge.game.mana.ManaCostBeingPaid;
 import forge.game.CardTraitBase;
 import forge.game.Game;
 import forge.game.GameEntityCounterTable;
@@ -3054,8 +3055,21 @@ public class CardFactoryUtil {
             inst.addSpellAbility(sa);
         } else if (keyword.startsWith("Evoke")) {
             final String[] k = keyword.split(":");
-            final Cost evokedCost = new Cost(k[1], false);
             final SpellAbility sa = card.getFirstSpellAbility();
+            final Cost evokedCost;
+            if (k[1].equals("ManaCost")) {
+                // Flamekin Village Square: the card's own mana cost, reduced by the generic mana in the next field
+                if (sa == null || card.getManaCost().isNoCost()) {
+                    return;
+                }
+                final ManaCostBeingPaid reduced = new ManaCostBeingPaid(card.getManaCost());
+                if (k.length > 2) {
+                    reduced.decreaseGenericMana(Integer.parseInt(k[2]));
+                }
+                evokedCost = new Cost(reduced.toManaCost(), false);
+            } else {
+                evokedCost = new Cost(k[1], false);
+            }
 
             final SpellAbility newSA = sa.copyWithManaCostReplaced(host.getController(), evokedCost);
 

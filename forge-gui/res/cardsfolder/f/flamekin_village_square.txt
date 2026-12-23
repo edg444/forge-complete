@@ -1,0 +1,9 @@
+Name:Flamekin Village Square
+ManaCost:no cost
+Types:Plane Lorwyn
+# each creature card you could cast has it, wherever it is; the top card of your library is the only one there that can be
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Creature.YouOwn | AffectedZone$ Hand,Graveyard,Exile,Command | AddKeyword$ Evoke:ManaCost:3 | Description$ Each creature spell you cast has evoke. Its evoke cost is equal to its mana cost reduced by {3}. (You may cast a spell for its evoke cost. If you do, it's sacrificed when it enters.)
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Creature.TopLibrary+YouOwn | AffectedZone$ Library | AddKeyword$ Evoke:ManaCost:3
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigReturn | TriggerDescription$ Whenever chaos ensues, return target creature card from your graveyard to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Creature.YouOwn | TgtPrompt$ Select target creature card in your graveyard
+Oracle:Each creature spell you cast has evoke. Its evoke cost is equal to its mana cost reduced by {3}. (You may cast a spell for its evoke cost. If you do, it's sacrificed when it enters.)\nWhenever chaos ensues, return target creature card from your graveyard to the battlefield.

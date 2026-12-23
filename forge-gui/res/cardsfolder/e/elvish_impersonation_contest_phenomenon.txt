@@ -1,0 +1,9 @@
+Name:Elvish Impersonation Contest (Phenomenon)
+ManaCost:no cost
+Types:Phenomenon
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ When you encounter this phenomenon, each player creates an Elvish Impersonators token. You become the monarch. (It's a green Elf creature with "As this creature enters, roll a six-sided die twice. Its base power becomes the first result and its base toughness becomes the second result." and flavor text "Uh-hunh.")
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBToken | SubAbility$ DBMonarch
+SVar:DBToken:DB$ CopyPermanent | DefinedName$ Elvish Impersonators | Controller$ Remembered
+SVar:DBMonarch:DB$ BecomeMonarch | Defined$ You | SubAbility$ PWAway
+SVar:PWAway:DB$ Planeswalk
+Oracle:When you encounter this phenomenon, each player creates an Elvish Impersonators token. You become the monarch. (It's a green Elf creature with "As this creature enters, roll a six-sided die twice. Its base power becomes the first result and its base toughness becomes the second result." and flavor text "Uh-hunh.")\n(Then planeswalk away from this phenomenon.)

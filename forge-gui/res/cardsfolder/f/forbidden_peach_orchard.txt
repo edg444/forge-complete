@@ -1,0 +1,12 @@
+Name:Forbidden Peach Orchard
+ManaCost:no cost
+Types:Plane Atlanta
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When you planeswalk here, each player draws a card. Then each player may put a land card from their hand onto the battlefield.
+SVar:TrigDraw:DB$ Draw | Defined$ Player | SubAbility$ DBLand
+SVar:DBLand:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land | DefinedPlayer$ Player | ChangeNum$ 1
+T:Mode$ TapsForMana | ValidCard$ Land.nonBasic | Activator$ You | TriggerZones$ Command | Execute$ TrigFood | TriggerDescription$ Whenever you tap a nonbasic land for mana, each opponent creates a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+SVar:TrigFood:DB$ Token | TokenScript$ c_a_food_sac | TokenOwner$ Opponent
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigWorm | TriggerDescription$ Whenever chaos ensues, create an 0/0 green Worm creature token with trample. Put X +1/+1 counters on it, where X is the number of Foods on the battlefield.
+SVar:TrigWorm:DB$ Token | TokenScript$ g_0_0_worm_trample | TokenOwner$ You | WithCountersType$ P1P1 | WithCountersAmount$ X
+SVar:X:Count$Valid Food
+Oracle:When you planeswalk here, each player draws a card. Then each player may put a land card from their hand onto the battlefield.\nWhenever you tap a nonbasic land for mana, each opponent creates a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")\nWhenever chaos ensues, create an 0/0 green Worm creature token with trample. Put X +1/+1 counters on it, where X is the number of Foods on the battlefield.

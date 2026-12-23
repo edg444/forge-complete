@@ -1,0 +1,14 @@
+Name:Bagel Valley
+ManaCost:no cost
+Types:Plane Lorwyn
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, put an everything counter on target creature or land you control. (It has all creature types or all land types.)
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Secondary$ True | Execute$ TrigCounter | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, put an everything counter on target creature or land you control. (It has all creature types or all land types.)
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl,Land.YouCtrl | TgtPrompt$ Select target creature or land you control | CounterType$ EVERYTHING | CounterNum$ 1
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Land.counters_GE1_EVERYTHING | AddType$ AllBasicLandType & AllNonBasicLandType | Secondary$ True | Description$ Each land with an everything counter on it is every land type in addition to its other types.
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Creature.nonLand+counters_GE1_EVERYTHING | AddAllCreatureTypes$ True | Secondary$ True | Description$ Each nonland creature with an everything counter on it is every creature type.
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Command | Execute$ TrigDiscover | TriggerDescription$ Whenever you attack, discover X, where X is number of everything counters among permanents.
+SVar:TrigDiscover:DB$ Discover | Num$ X
+SVar:X:Count$Valid Permanent$CardCounters.EVERYTHING
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigCopy | TriggerDescription$ Whenever chaos ensues, for each permanent you control with an everything counter on it, create a token that's a copy of it.
+SVar:TrigCopy:DB$ CopyPermanent | Defined$ Valid Permanent.YouCtrl+counters_GE1_EVERYTHING
+Oracle:When you planeswalk here and at the beginning of your upkeep, put an everything counter on target creature or land you control. (It has all creature types or all land types.)\nWhenever you attack, discover X, where X is number of everything counters among permanents.\nWhenever chaos ensues, for each permanent you control with an everything counter on it, create a token that's a copy of it.

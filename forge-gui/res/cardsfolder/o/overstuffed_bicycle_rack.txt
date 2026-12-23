@@ -1,0 +1,12 @@
+Name:Overstuffed Bicycle Rack
+ManaCost:no cost
+Types:Plane Amsterdam
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ When you planeswalk here and at the beginning of each upkeep, you may draw a card. If you do, discard a card.
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Command | Secondary$ True | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ When you planeswalk here and at the beginning of each upkeep, you may draw a card. If you do, discard a card.
+SVar:TrigDraw:DB$ Draw | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Card | AffectedZone$ Hand | AddKeyword$ Cycling:2 | Description$ Cards in each player's hand have cycling 2.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigPump | TriggerDescription$ Whenever chaos ensues, creatures you control get +X/+X until end of turn, where X is the number of cards you've drawn this turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ +X | NumDef$ +X
+SVar:X:Count$YouDrewThisTurn
+Oracle:When you planeswalk here and at the beginning of each upkeep, you may draw a card. If you do, discard a card.\nCards in each player's hand have cycling 2.\nWhenever chaos ensues, creatures you control get +X/+X until end of turn, where X is the number of cards you've drawn this turn.

@@ -1,0 +1,7 @@
+Name:Gravitational Capture
+ManaCost:no cost
+Types:Phenomenon
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigDig | TriggerDescription$ When you encounter this phenomenon, each player reveals cards from the top of their library until they reveal a nonland permanent card with mana value 5 or less. Each player puts that card onto the battlefield under the control of the player on their left and the other cards they revealed on the bottom of their library in a random order.
+SVar:TrigDig:DB$ DigUntil | Defined$ Player | Valid$ Permanent.nonLand+cmcLE5 | ValidDescription$ nonland permanent card with mana value 5 or less | FoundDestination$ Battlefield | GainControl$ PlayerToTheirLeft | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RevealRandomOrder$ True | SubAbility$ PWAway
+SVar:PWAway:DB$ Planeswalk
+Oracle:When you encounter this phenomenon, each player reveals cards from the top of their library until they reveal a nonland permanent card with mana value 5 or less. Each player puts that card onto the battlefield under the control of the player on their left and the other cards they revealed on the bottom of their library in a random order.\n(Then planeswalk away from this phenomenon).

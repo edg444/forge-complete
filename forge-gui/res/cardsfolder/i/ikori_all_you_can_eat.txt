@@ -1,0 +1,11 @@
+Name:Ikori-All-You-Can-Eat
+ManaCost:no cost
+Types:Plane Ikoria
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigDig | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, reveal cards from the top of your library until you reveal a non-Human creature card. Put that card into your hand. It perpetually gains mutate {4}. Put the rest on the bottom of your library in a random order.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Secondary$ True | Execute$ TrigDig | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, reveal cards from the top of your library until you reveal a non-Human creature card. Put that card into your hand. It perpetually gains mutate {4}. Put the rest on the bottom of your library in a random order.
+SVar:TrigDig:DB$ DigUntil | Valid$ Creature.nonHuman | ValidDescription$ non-Human creature | FoundDestination$ Hand | RememberFound$ True | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RevealRandomOrder$ True | SubAbility$ DBMutate
+SVar:DBMutate:DB$ Pump | Defined$ Remembered | PumpZone$ Hand | KW$ Mutate:4 | Duration$ Perpetual | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigDestroy | TriggerDescription$ Whenever chaos ensues, destroy all Humans. They can't be regenerated.
+SVar:TrigDestroy:DB$ DestroyAll | ValidCards$ Human | NoRegen$ True
+Oracle:When you planeswalk here and at the beginning of your upkeep, reveal cards from the top of your library until you reveal a non-Human creature card. Put that card into your hand. It perpetually gains mutate {4}. Put the rest on the bottom of your library in a random order.\nWhenever chaos ensues, destroy all Humans. They can't be regenerated.

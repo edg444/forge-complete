@@ -310,7 +310,8 @@ public abstract class SpellAbilityAi extends SpellAbilityEffect {
     }
 
     public final boolean doTrigger(final Player aiPlayer, final SpellAbility sa, final boolean mandatory) {
-        if (!mandatory && !(sa instanceof AbilitySub) && !ComputerUtilCost.canPayCost(sa, aiPlayer, true)) {
+        // a spell cast by an effect is paid for like any other, cost reductions and taxes included
+        if (!mandatory && !(sa instanceof AbilitySub) && !ComputerUtilCost.canPayCost(sa, aiPlayer, !(sa.isSpell() && sa.isCastFromPlayEffect()))) {
             return false;
         }
 

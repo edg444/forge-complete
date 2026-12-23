@@ -1,0 +1,13 @@
+Name:Alesha's Arena
+ManaCost:no cost
+Types:Plane Tarkir
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, You may mill three cards.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Secondary$ True | Execute$ TrigMill | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, You may mill three cards.
+SVar:TrigMill:DB$ Mill | NumCards$ 3 | Optional$ True
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Command | Execute$ TrigReturn | TriggerDescription$ Whenever you attack, return target creature card with power 2 or less from your graveyard to the battlefield tapped and attacking.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Creature.YouOwn+powerLE2 | TgtPrompt$ Select target creature card with power 2 or less in your graveyard | Tapped$ True | Attacking$ True
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigCounter | TriggerDescription$ Whenever chaos ensues, put three +1/+1 counters on target creature you control. It gains first strike until end of turn.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 3 | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Targeted | KW$ First Strike
+DeckHas:Ability$Mill|Counters
+Oracle:When you planeswalk here and at the beginning of your upkeep, You may mill three cards.\nWhenever you attack, return target creature card with power 2 or less from your graveyard to the battlefield tapped and attacking.\nWhenever chaos ensues, put three +1/+1 counters on target creature you control. It gains first strike until end of turn.

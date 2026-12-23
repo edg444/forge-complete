@@ -306,6 +306,7 @@ Pest:Pests
 Phelddagrif:Phelddagrifs
 Phoenix:Phoenixes
 Phyrexian:Phyrexians
+Pigeon:Pigeons
 Pilot:Pilots
 Pincher:Pinchers
 Pirate:Pirates

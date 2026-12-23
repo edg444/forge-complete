@@ -1,0 +1,9 @@
+Name:Samut's Training Grounds
+ManaCost:no cost
+Types:Plane Amonkhet
+S:Mode$ ReduceCost | EffectZone$ Command | ValidCard$ Creature | Type$ Spell | Amount$ 1 | Description$ Creature spells cost {1} less to cast.
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Creature.YouCtrl | AddKeyword$ Haste | Description$ Creatures you control have haste.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigEffect | TriggerDescription$ Whenever chaos ensues, until end of turn, creatures you control can't be blocked except by creatures with haste.
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ HasteBlock
+SVar:HasteBlock:Mode$ CantBlockBy | ValidAttacker$ Creature.YouCtrl | ValidBlocker$ Creature.withoutHaste | Description$ Creatures you control can't be blocked this turn except by creatures with haste.
+Oracle:Creature spells cost {1} less to cast.\nCreatures you control have haste.\nWhenever chaos ensues, until end of turn, creatures you control can't be blocked except by creatures with haste.

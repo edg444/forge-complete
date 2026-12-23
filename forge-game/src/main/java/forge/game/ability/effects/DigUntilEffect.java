@@ -1,5 +1,6 @@
 package forge.game.ability.effects;
 
+import forge.game.Direction;
 import forge.game.player.PlayerController;
 import java.util.Collections;
 import java.util.Iterator;
@@ -250,7 +251,9 @@ public class DigUntilEffect extends SpellAbilityEffect {
                     if (foundDest.equals(ZoneType.Battlefield)) {
                         moveParams.put(AbilityKey.SimultaneousETB, found);
                         if (sa.hasParam("GainControl")) {
-                            c.setController(sa.getActivatingPlayer(), game.getNextTimestamp());
+                            // Gravitational Capture: each player's card goes to the player on their left
+                            c.setController(sa.getParam("GainControl").equals("PlayerToTheirLeft")
+                                    ? game.getNextPlayerAfter(p, Direction.Left) : sa.getActivatingPlayer(), game.getNextTimestamp());
                         }
                         if (sa.hasParam("AttachedTo")) {
                             CardCollection list = AbilityUtils.getDefinedCards(c, sa.getParam("AttachedTo"), sa);

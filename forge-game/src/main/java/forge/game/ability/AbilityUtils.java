@@ -2299,6 +2299,11 @@ public class AbilityUtils implements IHasForgeParams {
             return doXMath(count, expr, c, ctb);
         }
 
+        // Georgia Technical Institute: NameLetterCount.T
+        if (sq[0].equals("NameLetterCount")) {
+            return doXMath(StringUtils.countMatches(c.getDisplayName().toUpperCase(), sq[1]), expr, c, ctb);
+        }
+
         if (sq[0].equals("CardPower")) {
             return doXMath(c.getNetPower(), expr, c, ctb);
         }
@@ -2959,6 +2964,10 @@ public class AbilityUtils implements IHasForgeParams {
 
         if (sq[0].equals("YouRollThisTurn")) {
             return doXMath(player.getNumRollsThisTurn(), expr, c, ctb);
+        }
+        if (sq[0].equals("PlanarDieRollsThisTurn")) {
+            // Jace's Capenna: by any player
+            return doXMath(game.getPlayers().stream().mapToInt(Player::getNumPlanarDieRollsThisTurn).sum(), expr, c, ctb);
         }
         if (sq[0].equals("YouRollPlanarDieThisTurn")) {
             return doXMath(player.getNumPlanarDieRollsThisTurn(), expr, c, ctb);

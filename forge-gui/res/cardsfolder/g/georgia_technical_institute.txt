@@ -1,0 +1,10 @@
+Name:Georgia Technical Institute
+ManaCost:no cost
+Types:Plane Atlanta
+S:Mode$ ReduceCost | EffectZone$ Command | ValidCard$ Card.nameHasLetter_T | Type$ Spell | Amount$ 1 | Description$ Spells with the letter T in their names cost {1} less to cast.
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Creature.nameHasLetter_T | AddKeyword$ Trample | Description$ Creatures with the letter T in their names have trample.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigDamage | TriggerDescription$ Whenever chaos ensues, this plane deals X damage to up to one target creature and you gain X life, where X is the number of Ts among names of permanents you control.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | NumDmg$ X | SubAbility$ DBGainLife
+SVar:DBGainLife:DB$ GainLife | LifeAmount$ X
+SVar:X:Count$Valid Permanent.YouCtrl$NameLetterCount.T
+Oracle:Spells with the letter T in their names cost {1} less to cast.\nCreatures with the letter T in their names have trample.\nWhenever chaos ensues, this plane deals X damage to up to one target creature and you gain X life, where X is the number of Ts among names of permanents you control.

@@ -1,0 +1,11 @@
+Name:Ureni's Lair
+ManaCost:no cost
+Types:Plane Tarkir
+T:Mode$ ChangesZoneAll | ValidCards$ Creature.YouCtrl | Destination$ Battlefield | PlayerTurn$ True | TriggerZones$ Command | ActivationLimit$ 1 | Execute$ TrigChoose | TriggerDescription$ Whenever one or more creatures you control enter during your turn, put a flying counter on one of them. It becomes a Spirit Dragon with base power and toughness 5/5 in addition to its other types. This ability triggers only once each turn.
+SVar:TrigChoose:DB$ ChooseCard | DefinedCards$ TriggeredCards | Mandatory$ True | AILogic$ WorstCard | ChoiceTitle$ Choose a creature to become a Spirit Dragon | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ ChosenCard | CounterType$ Flying | CounterNum$ 1 | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ ChosenCard | Power$ 5 | Toughness$ 5 | Types$ Spirit,Dragon | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigPump | TriggerDescription$ Whenever chaos ensues, Dragons you control gain menace and haste until end of turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.Dragon+YouCtrl | KW$ Menace & Haste
+Oracle:Whenever one or more creatures you control enter during your turn, put a flying counter on one of them. It becomes a Spirit Dragon with base power and toughness 5/5 in addition to its other types. This ability triggers only once each turn.\nWhenever chaos ensues, Dragons you control gain menace and haste until end of turn.
