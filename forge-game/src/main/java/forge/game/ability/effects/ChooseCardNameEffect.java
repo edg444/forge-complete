@@ -170,7 +170,10 @@ public class ChooseCardNameEffect extends SpellAbilityEffect {
             }
 
             if (!chosen.isEmpty()) {
-                host.addNamedCard(chosen);
+                // Xantcha, Contains Multitudes: her activated ability's name isn't the name she entered with
+                if (!sa.hasParam("ForPlayerOnly")) {
+                    host.addNamedCard(chosen);
+                }
                 if (sa.hasParam("AddToFavorites")) {
                     p.addFavoriteCardName(chosen);
                 }

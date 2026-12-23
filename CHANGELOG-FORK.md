@@ -491,6 +491,19 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+- **Prismatic Pride** (PUNK): 19 of the 20 cards scripted (Alesha, Who Makes History is waiting on a ruling). Tested in
+  `PrismaticPrideTest`.
+  - Commander pairs: "If she is, a Nissa card can also be your commander" (Chandra/Nissa, Huatli/Saheeli, Ral/Tomik) and
+    "alongside" (King Kynaios/King Tiro) are read from the card text by `CardRules.canBePartnerCommanders`. A Nissa card
+    is a legendary creature or planeswalker with that planeswalker type or that word in its name, and it needn't be able to
+    command alone. `DeckFormat` counts such a card (and a Precious or created character) as legal beside its partner.
+  - New: `Duration$ UntilSubTargetLeavesPlay` (Niko), `MayPlaySpendLoyalty$` with the mana restriction
+    `Spell.MayPlaySpendLoyalty` (Ashiok; loyalty may be mixed with ordinary mana), `LifeGainedTimesThisTurn` for players
+    (Rocco), GainLife's `RememberGainers$` (Segante), NameCard's `ForPlayerOnly$` with the `NamedByYou` property (Xantcha),
+    the added counters on `CounterTypeAddedAll` triggers (Yuma), and the artifact type Note.
+  - AI: votes for Felothar, a name for Xantcha's pump, lends Zinnia out only in multiplayer, and now pays a cost of its own
+    ability that searches the library (it never did, for any card).
+
 - **Previewed cards** scripted ahead of release (Scryfall 2026-12-22): Nauctis: The Sunken Realm Commander's The Noble
   Serpent and Xeketh, Revenist Faithful. New `emerged` card property (cast for its emerge cost, whichever card gave it
   emerge). The AI keeps Xeketh over a plain creature of the same size when it pays for emerge. Tested in

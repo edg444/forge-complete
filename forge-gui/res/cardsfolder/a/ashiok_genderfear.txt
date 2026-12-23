@@ -1,0 +1,11 @@
+Name:Ashiok, Genderfear
+ManaCost:2 U B
+Types:Legendary Planeswalker Ashiok
+Loyalty:4
+S:Mode$ Continuous | Affected$ Card.nonLand+OppOwn+counters_GE1_DECEIT | AffectedZone$ Exile | MayPlay$ True | MayPlaySpendLoyalty$ True | Condition$ PlayerTurn | Description$ During your turn, you may cast cards your opponents own in exile with deceit counters on them by spending loyalty from planeswalkers you control as though it were mana of any color.
+S:Mode$ Continuous | Affected$ Planeswalker.YouCtrl | AddAbility$ SpendLoyalty | Condition$ PlayerTurn
+SVar:SpendLoyalty:AB$ Mana | Cost$ SubCounter<1/LOYALTY> | Produced$ Any | RestrictValid$ Spell.MayPlaySpendLoyalty | SpellDescription$ Spend one loyalty as though it were one mana of any color to cast a card with a deceit counter on it.
+A:AB$ Dig | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Defined$ Player.Opponent | DigNum$ 2 | ChangeNum$ All | DestinationZone$ Exile | ExileWithCounters$ DECEIT | SpellDescription$ Exile the top two cards of each opponent's library. Put a deceit counter on each card exiled this way.
+A:AB$ ChangeZone | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TgtPrompt$ Select target creature | Origin$ Battlefield | Destination$ Exile | WithCountersType$ DECEIT | SpellDescription$ Exile target creature and put a deceit counter on it.
+Text:CARDNAME can be your commander.
+Oracle:During your turn, you may cast cards your opponents own in exile with deceit counters on them by spending loyalty from planeswalkers you control as though it were mana of any color.\n[+1]: Exile the top two cards of each opponents' library. Put a deceit counter on each card exiled this way.\n[-3]: Exile target creature and put a deceit counter on it.\nAshiok can be your commander.

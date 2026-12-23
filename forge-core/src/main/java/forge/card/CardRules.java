@@ -26,6 +26,8 @@ import forge.util.TextUtil;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static forge.card.MagicColor.Constant.BASIC_LANDS;
@@ -416,7 +418,44 @@ public final class CardRules implements ICardCharacteristics {
         return mainPart.getOracleText().contains("You may select any legendary Knight to be this creature's partner.");
     }
 
+    private static final Pattern CHARACTER_PARTNER = Pattern.compile("(?i)\\ban? (\\p{L}+) card can also be your commander");
+    private static final Pattern COMMANDER_ALONGSIDE = Pattern.compile("as your commander alongside (\\p{L}+)\\.");
+
+    /**
+     * Prismatic Pride's couples ("If she is, a Nissa card can also be your commander"): whether this card's text lets the
+     * other one be a commander beside it, even a planeswalker that couldn't be a commander on its own. A Nissa card is a
+     * legendary creature or planeswalker with the planeswalker type Nissa or the word Nissa in its name.
+     */
+    public boolean invitesAsCommander(CardRules b) {
+        final String text = mainPart.getOracleText();
+        if (!text.contains("card can also be your commander")) {
+            return false;
+        }
+        final Matcher m = CHARACTER_PARTNER.matcher(text);
+        final CardType type = b.mainPart.getType();
+        return m.find() && type.isLegendary() && (type.isCreature() || type.isPlaneswalker())
+                && (type.hasSubtype(m.group(1)) || b.nameHasWord(m.group(1)));
+    }
+
+    /** King Kynaios and King Tiro: each may be a commander alongside the other. */
+    private boolean standsAlongside(CardRules b) {
+        final String text = mainPart.getOracleText();
+        if (!text.contains("as your commander alongside")) {
+            return false;
+        }
+        final Matcher m = COMMANDER_ALONGSIDE.matcher(text);
+        return m.find() && b.nameHasWord(m.group(1));
+    }
+
+    private boolean nameHasWord(String word) {
+        return Pattern.compile("(^|[^\\p{L}])" + Pattern.quote(word) + "($|[^\\p{L}'])").matcher(getName()).find();
+    }
+
     public boolean canBePartnerCommanders(CardRules b, boolean impliedPartnership) {
+        if (canBeCommander() && invitesAsCommander(b) || b.canBeCommander() && b.invitesAsCommander(this)
+                || standsAlongside(b) && b.standsAlongside(this)) {
+            return true;
+        }
         if (partnersWithKnights() && b.canBeCommander() && b.getType().hasCreatureType("Knight")
                 || b.partnersWithKnights() && canBeCommander() && getType().hasCreatureType("Knight")) {
             return true;
@@ -490,6 +529,8 @@ public final class CardRules implements ICardCharacteristics {
             return false;
         }
         return hasKeyword("Partner") || !this.partnerWith.isEmpty() || !this.partnerType.isEmpty() || hasLegendaryPartner() ||
+                mainPart.getOracleText().contains("card can also be your commander") ||
+                mainPart.getOracleText().contains("as your commander alongside") ||
                 findsFriends() || hasPrecious() || hasKeyword("Partner with itself") || partnersWithKnights() ||
                 hasKeyword("Choose a Background") || hasKeyword("Doctor's companion") || isDoctor();
     }

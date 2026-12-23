@@ -1,0 +1,11 @@
+Name:Alena, Frontline Rush
+ManaCost:1 R
+Types:Legendary Creature Human Scout
+PT:1/1
+K:Partner with:Halana, Covering Fire
+K:First Strike
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ At the beginning of combat on your turn, another target creature you control gets +1/+0 and gains haste until end of turn.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature.Other+YouCtrl | TgtPrompt$ Select another target creature you control | NumAtt$ +1 | KW$ Haste
+SVar:PlayMain1:TRUE
+DeckHints:Name$Halana, Covering Fire
+Oracle:Partner with Halana, Covering Fire\nFirst strike\nAt the beginning of combat on your turn, another target creature you control gets +1/+0 and gains haste until end of turn.

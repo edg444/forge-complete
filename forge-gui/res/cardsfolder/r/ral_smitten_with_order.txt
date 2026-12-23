@@ -1,0 +1,14 @@
+Name:Ral, Smitten with Order
+ManaCost:2 U R
+Types:Legendary Planeswalker Ral
+Loyalty:4
+Text:Law and Ardor — CARDNAME can be your commander. If he is, a Tomik card can also be your commander.
+A:AB$ Pump | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +1 | NumDef$ +1 | SubAbility$ DBDoubleStrike | SpellDescription$ Target creature you control gets +1/+1 until end of turn. If that creature is Tomik, he gains double strike until end of turn.
+SVar:DBDoubleStrike:DB$ Pump | Defined$ Targeted | KW$ Double Strike | ConditionDefined$ Targeted | ConditionPresent$ Creature.nameHasWord_Tomik
+A:AB$ DealDamage | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Any | NumDmg$ 2 | SpellDescription$ NICKNAME deals 2 damage to any target.
+A:AB$ Effect | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | Ultimate$ True | StaticAbilities$ GiveFlashback,GiveStorm | RememberObjects$ ValidGraveyard Instant.YouOwn,Sorcery.YouOwn | AILogic$ Always | SpellDescription$ Until end of turn, instant and sorcery cards in your graveyard gain flashback {1} and storm.
+SVar:GiveFlashback:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Graveyard | AddKeyword$ Flashback:1 & Storm | Description$ Until end of turn, those cards have flashback {1} and storm.
+SVar:GiveStorm:Mode$ Continuous | Affected$ Card.IsRemembered+wasCastFromGraveyard | AffectedZone$ Stack | AddKeyword$ Storm
+DeckHas:Ability$Graveyard
+DeckHints:Name$Tomik, Devoted to Chaos
+Oracle:Law and Ardor — Ral, Smitten with Order can be your commander. If he is, a Tomik card can also be your commander.\n[+1]: Target creature you control gets +1/+1 until end of turn. If that creature is Tomik, he gains double strike until end of turn.\n[-1]: Ral deals 2 damage to any target\n[-8]: Until end of turn, instant and sorcery cards in your graveyard gain flashback 1 and storm.

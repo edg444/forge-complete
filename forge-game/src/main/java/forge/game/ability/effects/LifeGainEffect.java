@@ -70,7 +70,11 @@ public class LifeGainEffect extends SpellAbilityEffect {
             if (halves) {
                 p.changeLifeByHalves(amount, sa.getHostCard(), sa);
             } else {
-                p.gainLife(amount, sa.getHostCard(), sa);
+                // Segante, Doing Crimes: "If a player other than you gains life this way"
+                if (p.gainLife(amount, sa.getHostCard(), sa) && sa.hasParam("RememberGainers")
+                        && p.isValid(sa.getParam("RememberGainers"), sa.getActivatingPlayer(), sa.getHostCard(), sa)) {
+                    sa.getHostCard().addRemembered(p);
+                }
             }
         }
     }

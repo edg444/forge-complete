@@ -1,0 +1,14 @@
+Name:Zinnia, Born for the Stage
+ManaCost:2 U W R
+Types:Legendary Creature Bird Bard
+PT:2/4
+K:Flying
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever NICKNAME attacks, exile up to one other target creature, then return it to the battlefield under its owner's control.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature | Origin$ Battlefield | Destination$ Exile | RememberTargets$ True | ForgetOtherTargets$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigGainControl | TriggerDescription$ At the beginning of each opponent's combat, you may have them gain control of NICKNAME until end of turn. If you do, untap NICKNAME and goad them.
+SVar:TrigGainControl:DB$ GainControl | Defined$ Self | Optional$ True | AILogic$ LendGoaded | NewController$ TriggeredPlayer | LoseControl$ EOT | Untap$ True | RememberControlled$ True | SubAbility$ DBGoad
+SVar:DBGoad:DB$ Goad | Defined$ Remembered | SubAbility$ DBCleanup
+Oracle:Flying, haste\nWhenever Zinnia attacks, exile up to one other target creature, then return it to the battlefield under its owner's control.\nAt the beginning of each opponent's combat, you may have them gain control of Zinnia until end of turn. If you do, untap Zinnia and goad them.

@@ -4452,6 +4452,10 @@ public class AbilityUtils implements IHasForgeParams {
             return doXMath(player.getLifeLostLastTurn(), m, source, ctb);
         }
 
+        if (value.contains("LifeGainedTimesThisTurn")) {
+            return doXMath(player.getLifeGainedTimesThisTurn(), m, source, ctb);
+        }
+
         if (value.contains("LifeGainedThisTurn")) {
             return doXMath(player.getLifeGainedThisTurn(), m, source, ctb);
         }

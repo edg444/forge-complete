@@ -177,6 +177,11 @@ public class CardProperty {
             if (sourceController == null || sourceController.getFavoriteCardNames().stream().noneMatch(card::sharesNameWith)) {
                 return false;
             }
+        } else if (property.equals("NamedByYou")) {
+            // the name the source's controller chose last
+            if (sourceController == null || sourceController.getNamedCard().isEmpty() || !card.sharesNameWith(sourceController.getNamedCard())) {
+                return false;
+            }
         } else if (property.equals("NamedByRememberedPlayer")) {
             for (final Object o : source.getRemembered()) {
                 if (o instanceof Player p) {

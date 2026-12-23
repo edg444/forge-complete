@@ -1,0 +1,13 @@
+Name:Nissa, Pride of Zendikar
+ManaCost:1 G G
+Types:Legendary Planeswalker Nissa
+Loyalty:3
+Text:Gruulfriends — CARDNAME can be your commander. If she is, a Chandra card can also be your commander.
+A:AB$ Mana | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Produced$ Any | SpellDescription$ Add one mana of any color.
+A:AB$ Token | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | TokenScript$ g_2_2_elemental | SpellDescription$ Create a 2/2 green Elemental creature token.
+A:AB$ PutCounterAll | Cost$ SubCounter<X/LOYALTY> | Planeswalker$ True | ValidCards$ Elemental.YouCtrl | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBLoyalty | SpellDescription$ Put X +1/+1 counters on each Elemental you control and X loyalty counters on each Chandra planeswalker you control.
+SVar:DBLoyalty:DB$ PutCounterAll | ValidCards$ Planeswalker.Chandra+YouCtrl | CounterType$ LOYALTY | CounterNum$ X
+SVar:X:Count$xPaid
+DeckHas:Ability$Token|Counters & Type$Elemental
+DeckHints:Type$Chandra|Elemental
+Oracle:Gruulfriends — Nissa, Pride of Zendikar can be your commander. If she is, a Chandra card can also be your commander.\n[+1]: Add one mana of any color.\n[-1]: Create a 2/2 green Elemental creature token.\n[-X]: Put X +1/+1 counters on each Elemental you control and X loyalty counters on each Chandra planeswalker you control.

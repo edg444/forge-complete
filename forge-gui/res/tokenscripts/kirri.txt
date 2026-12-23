@@ -1,0 +1,6 @@
+Name:Kirri
+ManaCost:no cost
+Colors:green
+Types:Legendary Creature Plant Warrior
+PT:4/2
+Oracle:

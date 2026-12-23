@@ -30,7 +30,7 @@ public class TriggerCounterTypeAddedAll extends Trigger {
 
     @Override
     public void setTriggeringObjects(Map<AbilityKey, Object> objects, Map<AbilityKey, Object> runParams) {
-        AbilityKey.copyKeys(runParams, objects, AbilityKey.Object);
+        AbilityKey.copyKeys(runParams, objects, AbilityKey.Object, AbilityKey.CounterMap);
     }
 
     @Override

@@ -1,0 +1,17 @@
+Name:Felothar, Rights and Wrongs
+ManaCost:3 W B G
+Types:Legendary Creature Human Warrior
+PT:5/5
+K:Menace
+K:Trample
+K:Lifelink
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigVote | TriggerDescription$ Will of the council — At the beginning of combat on your turn, starting with you, each player votes for war or peace. For each war vote, put a +1/+1 counter on NICKNAME. For each peace vote, you draw a card and lose 1 life. NICKNAME attacks a player who voted for war this turn each combat if able.
+SVar:TrigVote:DB$ Vote | Defined$ Player | Choices$ DBWar,DBPeace | EachVote$ True | AILogic$ WarOrPeace
+SVar:DBWar:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBMustAttack | SpellDescription$ War
+SVar:DBMustAttack:DB$ Effect | StaticAbilities$ AttackVoter | RememberObjects$ Remembered
+SVar:AttackVoter:Mode$ MustAttack | ValidCreature$ Card.EffectSource | MustAttack$ Remembered | Description$ EFFECTSOURCE attacks a player who voted for war this turn each combat if able.
+SVar:DBPeace:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLoseLife | SpellDescription$ Peace
+SVar:DBLoseLife:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+SVar:PlayMain1:TRUE
+DeckHas:Ability$Counters
+Oracle:Menace, trample, lifelink\nWill of the council — At the beginning of combat on your turn, starting with you, each player votes for war or peace. For each war vote, put a +1/+1 counter on Felothar. For each peace vote, you draw a card and lose 1 life. Felothar attacks a player who voted for war this turn each combat if able.

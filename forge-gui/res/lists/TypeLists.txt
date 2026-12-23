@@ -490,6 +490,7 @@ Junk
 Lander:Landers
 Map
 Mutagen
+Note:Notes
 Powerstone:Powerstones
 Scythe:Scythes
 Spacecraft:Spacecraft

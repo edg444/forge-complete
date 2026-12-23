@@ -76,6 +76,10 @@ public final class MayDecisions {
 
     /** Giving a permanent to an opponent is not something to say yes to without logic for it. */
     public static boolean gainControl(final Player ai, final SpellAbility sa) {
+        if ("LendGoaded".equals(sa.getParam("AILogic"))) {
+            // Zinnia, Born for the Stage: goaded, she attacks somebody else - as long as there is somebody else
+            return ai.getOpponents().size() > 1;
+        }
         if (sa.hasParam("AILogic") || !sa.hasParam("NewController")) {
             return true;
         }

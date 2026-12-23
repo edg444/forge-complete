@@ -1321,6 +1321,9 @@ public abstract class SpellAbilityEffect implements IHasForgeParams {
             Card tgt = sa.getSATargetingCard().getTargetCard();
             tgt.addLeavesPlayCommand(until);
             tgt.addUntapCommand(until);
+        } else if ("UntilSubTargetLeavesPlay".equals(duration)) {
+            // Niko, Spark of Victory: "until target Shard leaves the battlefield", the sub-ability's target
+            game.getCardState(sa.getSubAbility().getTargetCard()).addLeavesPlayCommand(until);
         } else if ("UntilUnattached".equals(duration)) {
             host.addLeavesPlayCommand(until); //if it leaves play, it's unattached
             host.addUnattachCommand(until);
@@ -1356,6 +1359,12 @@ public abstract class SpellAbilityEffect implements IHasForgeParams {
         }
         if ("UntilUntaps".equals(duration) && !hostCard.isTapped()) {
             return false;
+        }
+        if ("UntilSubTargetLeavesPlay".equals(duration)) {
+            // CR 610.3: if it has already left, the effect does nothing
+            final Card tgt = sa.getSubAbility().getTargetCard();
+            return tgt != null && hostCard.getGame().getCardState(tgt).equalsWithGameTimestamp(tgt)
+                    && hostCard.getGame().getCardState(tgt).isInPlay();
         }
         if ("UntilTargetedUntaps".equals(sa.getParam("Duration"))) {
             Card tgt = sa.getSATargetingCard().getTargetCard();

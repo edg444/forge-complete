@@ -3175,12 +3175,16 @@ public class ChangeZoneAi extends SpellAbilityAi {
             lifeLoss = lifeCost.getAbilityAmount(sa);
         }
 
-        for (Card c : AbilityUtils.getDefinedCards(host, sa.getParam("Defined"), sa)) {
-            if (c.isToken()) {
-                return false;
-            }
-            if (!c.isCreature() || c.getBasePower() < lifeLoss || payer.getLife() < lifeLoss * 2) { // costs use either pay 3 life or deal 3 damage
-                return false;
+        // a search (Huatli, Inventor's Inspiration: "Sacrifice a Note. If you do, search your library") moves no card
+        // known yet, and an unset Defined$ would read as the source itself
+        if (!sa.isHidden() || sa.hasParam("Defined")) {
+            for (Card c : AbilityUtils.getDefinedCards(host, sa.getParam("Defined"), sa)) {
+                if (c.isToken()) {
+                    return false;
+                }
+                if (!c.isCreature() || c.getBasePower() < lifeLoss || payer.getLife() < lifeLoss * 2) { // costs use either pay 3 life or deal 3 damage
+                    return false;
+                }
             }
         }
 

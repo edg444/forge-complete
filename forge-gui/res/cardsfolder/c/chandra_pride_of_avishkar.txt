@@ -1,0 +1,13 @@
+Name:Chandra, Pride of Avishkar
+ManaCost:3 R R
+Types:Legendary Planeswalker Chandra
+Loyalty:4
+Text:Gruulfriends — CARDNAME can be your commander. If she is, a Nissa card can also be your commander.
+A:AB$ Token | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | TokenScript$ r_3_1_elemental | SubAbility$ DBHaste | SpellDescription$ Create a 3/1 red Elemental creature token, then Elementals you control gain haste until end of turn.
+SVar:DBHaste:DB$ PumpAll | ValidCards$ Elemental.YouCtrl | KW$ Haste
+A:AB$ DealDamage | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature,Planeswalker | TgtPrompt$ Select target creature or planeswalker | NumDmg$ 3 | SpellDescription$ NICKNAME deals 3 damage to target creature or planeswalker.
+A:AB$ Effect | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Chandra, Pride of Avishkar | Image$ emblem_chandra_pride_of_avishkar | StaticAbilities$ FreeSpell | Duration$ Permanent | AILogic$ Always | SpellDescription$ You get an emblem with "Once during each of your turns, you may cast a spell without paying its mana cost."
+SVar:FreeSpell:Mode$ Continuous | Affected$ Card.nonLand | AffectedZone$ Hand,Graveyard,Library,Exile,Command | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayLimit$ 1 | MayPlayDontGrantZonePermissions$ True | Condition$ PlayerTurn | Description$ Once during each of your turns, you may cast a spell without paying its mana cost.
+DeckHas:Ability$Token & Type$Elemental
+DeckHints:Type$Nissa
+Oracle:Gruulfriends — Chandra, Pride of Avishkar can be your commander. If she is, a Nissa card can also be your commander.\n[+1]: Create a 3/1 red Elemental creature token, then Elementals you control gain haste until end of turn.\n[-2]: Chandra deals 3 damage to target creature or planeswalker.\n[-7]: You get an emblem with "Once during each of your turns, you may cast a spell without paying its mana cost."

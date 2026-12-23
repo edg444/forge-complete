@@ -1,0 +1,13 @@
+Name:Halana, Covering Fire
+ManaCost:2 G
+Types:Legendary Creature Human Archer
+PT:1/2
+K:Partner with:Alena, Frontline Rush
+K:Reach
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPutCounter | TriggerDescription$ At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is NICKNAME's power.
+SVar:TrigPutCounter:DB$ PutCounter | ValidTgts$ Creature.Other+YouCtrl | TgtPrompt$ Select another target creature you control | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$CardPower
+SVar:PlayMain1:TRUE
+DeckHas:Ability$Counters
+DeckHints:Name$Alena, Frontline Rush
+Oracle:Partner with Alena, Frontline Rush\nReach\nAt the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is Halana's power.

@@ -1,0 +1,10 @@
+Name:King Tiro of Meletis
+ManaCost:G U
+Types:Legendary Creature Human Soldier
+PT:1/3
+Text:Slayers of Agnomakhos — You may have Tiro as your commander alongside Kynaios.
+K:Vigilance
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSearch | TriggerDescription$ At the beginning of your end step, you and target opponent each search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | ValidTgts$ Opponent | DefinedPlayer$ TargetedAndYou | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land.Basic | ChangeNum$ 1
+DeckHints:Name$King Kynaios of Meletis
+Oracle:Slayers of Agnomakhos — You may have Tiro as your commander alongside Kynaios.\nVigilance\nAt the beginning of your end step, you and target opponent each search your library for a basic land card, put it onto the battlefield tapped, then shuffle.

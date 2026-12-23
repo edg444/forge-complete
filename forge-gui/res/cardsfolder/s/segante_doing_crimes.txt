@@ -1,0 +1,14 @@
+Name:Segante, Doing Crimes
+ManaCost:2 B G
+Types:Legendary Creature Human Wizard
+PT:3/3
+A:AB$ Pump | Cost$ X B G | SorcerySpeed$ True | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | IsCurse$ True | NumAtt$ -X | NumDef$ -X | SubAbility$ DBPump | SpellDescription$ Target creature an opponent controls gets -X/-X until end of turn. Another target creature you control gets +X/+X until end of turn. Activate only as a sorcery.
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select another target creature you control | NumAtt$ +X | NumDef$ +X
+SVar:X:Count$xPaid
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGainLife | TriggerDescription$ At the beginning of your end step, target player gains life equal to the total amount of life lost by your opponents this turn. If a player other than you gains life this way, draw a card.
+SVar:TrigGainLife:DB$ GainLife | ValidTgts$ Player | TgtPrompt$ Select target player | LifeAmount$ Y | RememberGainers$ Player.Other | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ Count$RememberedSize | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:Count$LifeOppsLostThisTurn
+DeckHas:Ability$LifeGain
+Oracle:{X}{B}{G}: Target creature an opponent controls gets -X/-X until end of turn. Another target creature you control gets +X/+X until end of turn. Activate only as a sorcery.\nAt the beginning of your end step, target player gains life equal to the total amount of life lost by your opponents this turn. If a player other than you gains life this way, draw a card.

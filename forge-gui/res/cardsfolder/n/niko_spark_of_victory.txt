@@ -1,0 +1,13 @@
+Name:Niko, Spark of Victory
+ManaCost:1 W U
+Types:Legendary Creature Human Wizard
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When NICKNAME enters, create X Shard tokens, where X is the number of other creatures you control. (They're enchantments with "{2}, Sacrifice this token: Scry 1, then draw a card.")
+SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ c_e_shard_draw
+SVar:X:Count$Valid Creature.Other+YouCtrl
+A:AB$ ChangeZone | Cost$ 4 T | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | Origin$ Battlefield | Destination$ Exile | Duration$ UntilSubTargetLeavesPlay | SubAbility$ DBShard | SpellDescription$ Exile another target creature until target Shard leaves the battlefield. This ability costs {3} less to activate if it targets a creature you control.
+SVar:DBShard:DB$ Pump | ValidTgts$ Shard | TgtPrompt$ Select target Shard | AILogic$ Pump | StackDescription$ None
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Ability | ValidTarget$ Creature.YouCtrl+Other | Amount$ 3 | Secondary$ True | Description$ This ability costs {3} less to activate if it targets a creature you control.
+DeckHas:Ability$Token|Sacrifice & Type$Shard
+DeckHints:Type$Shard
+Oracle:When Niko enters, create X Shard tokens, where X is the number of other creatures you control. (They're enchantments with "{2}, Sacrifice this token: Scry 1, then draw a card")\n{4}, {T}: Exile another target creature until target Shard leaves the battlefield. This ability costs 3 less to activate if it targets a creature you control.

@@ -1,0 +1,11 @@
+Name:Saheeli, Poet's Muse
+ManaCost:1 U R
+Types:Legendary Planeswalker Saheeli
+Loyalty:3
+Text:Dinobots — CARDNAME can be your commander. If she is, a Huatli card can also be your commander.
+A:AB$ Token | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | TokenScript$ u_a_note_huatli | SpellDescription$ Create a blue Note artifact token with "When this token leaves the battlefield, put two loyalty counters on a Huatli planeswalker you control."
+A:AB$ Draw | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | UnlessCost$ Sac<1/Note> | UnlessPayer$ You | UnlessSwitched$ True | NumCards$ 2 | SpellDescription$ Sacrifice a Note. If you do, draw two cards.
+A:AB$ Token | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | Ultimate$ True | TokenScript$ c_3_3_a_dinosaur | TokenAmount$ 5 | SpellDescription$ Create five 3/3 Dinosaur artifact creature tokens.
+DeckHas:Ability$Token|Sacrifice & Type$Artifact|Dinosaur
+DeckHints:Type$Huatli
+Oracle:Dinobots — Saheeli, Poet's Muse can be your commander. If she is, a Huatli card can also be your commander.\n[+1]: Create a blue Note artifact token with "When this token leaves the battlefield, put two loyalty counters on a Huatli planeswalker you control."\n[-1]: Sacrifice a Note. If you do, draw two cards.\n[-8]: Create five 3/3 Dinosaur artifact creature tokens.

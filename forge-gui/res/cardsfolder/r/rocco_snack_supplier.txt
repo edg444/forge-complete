@@ -1,0 +1,13 @@
+Name:Rocco, Snack Supplier
+ManaCost:3 R G W
+Types:Legendary Creature Elf Druid
+PT:5/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When NICKNAME enters, create two Food tokens. (They're artifacts with "{2}, {T}, Sacrifice this artifact: You gain 3 life.")
+SVar:TrigToken:DB$ Token | TokenScript$ c_a_food_sac | TokenAmount$ 2
+T:Mode$ Sacrificed | ValidPlayer$ You | ValidCard$ Food | TriggerZones$ Battlefield | Execute$ TrigGainLife | TriggerDescription$ Whenever you sacrifice a Food, each opponent gains 3 life.
+SVar:TrigGainLife:DB$ GainLife | Defined$ Player.Opponent | LifeAmount$ 3
+A:AB$ ChangeZone | Cost$ 4 T | SorcerySpeed$ True | Origin$ Library | Destination$ Battlefield | ChangeType$ Creature.cmcLEX | ChangeNum$ 1 | SpellDescription$ Search your library for a creature card with mana value less than or equal to the number of times players have gained life this turn, put it onto the battlefield, then shuffle. Activate only as a sorcery.
+SVar:X:PlayerCountPlayers$LifeGainedTimesThisTurn
+DeckHas:Ability$Token|Sacrifice|LifeGain & Type$Food
+DeckHints:Type$Food & Ability$LifeGain
+Oracle:When Rocco enters, create two Food tokens. (They're artifacts with "{2}, {T}, Sacrifice this artifact: You gain 3 life.")\nWhenever you sacrifice a Food, each opponent gains 3 life.\n{4}, {T}: Search your library for a creature card with mana value less than or equal to the number of times players have gained life this turn, put it onto the battlefield, then shuffle. Activate only as a sorcery.

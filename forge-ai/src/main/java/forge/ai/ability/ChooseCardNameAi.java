@@ -6,6 +6,7 @@ import forge.StaticData;
 import forge.ai.*;
 import forge.card.*;
 import forge.game.card.*;
+import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.TargetRestrictions;
@@ -34,6 +35,12 @@ public class ChooseCardNameAi extends SpellAbilityAi {
                 return SpecialCardAi.StandardProcedure.consider(ai, sa)
                         ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
                         : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
+            if (logic.equals("MostControlledCreature")) {
+                // Xantcha, Contains Multitudes: a pump for this turn's attack
+                final boolean attacking = ai.getGame().getPhaseHandler().is(PhaseType.MAIN1, ai) && ai.getGame().getStack().isEmpty()
+                        && ai.getCreaturesInPlay().anyMatch(c -> ComputerUtilCard.doesCreatureAttackAI(ai, c));
+                return new AiAbilityDecision(attacking ? 100 : 0, attacking ? AiPlayDecision.WillPlay : AiPlayDecision.CantPlayAi);
             }
             if (logic.equals("CursedScroll")) {
                 if (SpecialCardAi.CursedScroll.consider(ai, sa)) {

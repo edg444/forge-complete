@@ -1,0 +1,11 @@
+Name:Xantcha, Contains Multitudes
+ManaCost:2 B R
+Types:Legendary Creature Phyrexian
+PT:4/4
+K:ETBReplacement:Other:ChooseCT
+SVar:ChooseCT:DB$ ChooseType | Defined$ You | Type$ Creature | AILogic$ MostProminentInComputerDeck | SubAbility$ DBName | SpellDescription$ As NICKNAME enters, choose a creature type and a name. She is the chosen type and has the chosen name.
+SVar:DBName:DB$ NameCard | Defined$ You | AILogic$ MostProminentCreatureInComputerDeck
+S:Mode$ Continuous | Affected$ Card.Self | RemoveCreatureTypes$ True | AddType$ ChosenType | SetName$ ChosenName
+A:AB$ NameCard | Cost$ BR BR | Defined$ You | ForPlayerOnly$ True | AILogic$ MostControlledCreature | SubAbility$ DBPump | SpellDescription$ Choose a name. Creatures you control with the chosen name get +1/+1 and gain your choice of deathtouch, menace, or haste until end of turn.
+SVar:DBPump:DB$ Pump | Defined$ Valid Creature.YouCtrl+NamedByYou | NumAtt$ +1 | NumDef$ +1 | KWChoice$ Deathtouch,Menace,Haste
+Oracle:As Xantcha enters, choose a creature type and a name. She is the chosen type and has the chosen name.\n{B/R}{B/R}: Choose a name. Creatures you control with the chosen name get +1/+1 and gain your choice of deathtouch, menace, or haste until end of turn.

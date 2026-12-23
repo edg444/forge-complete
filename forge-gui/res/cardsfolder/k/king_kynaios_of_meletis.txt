@@ -1,0 +1,10 @@
+Name:King Kynaios of Meletis
+ManaCost:2 R W
+Types:Legendary Creature Human Soldier
+PT:3/3
+Text:Slayers of Agnomakhos — You may have Kynaios as your commander alongside Tiro.
+K:First Strike
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ At the beginning of your end step, you and target opponent each draw a card.
+SVar:TrigDraw:DB$ Draw | ValidTgts$ Opponent | Defined$ TargetedAndYou | NumCards$ 1
+DeckHints:Name$King Tiro of Meletis
+Oracle:Slayers of Agnomakhos — You may have Kynaios as your commander alongside Tiro.\nFirst strike\nAt the beginning of your end step, you and target opponent each draw a card.

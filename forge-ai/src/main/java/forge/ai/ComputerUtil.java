@@ -3787,6 +3787,10 @@ public class ComputerUtil {
         switch (logic) {
         case "Torture":
             return options.get(1);
+        case "WarOrPeace":
+            // Felothar, Rights and Wrongs: its controller wants the card unless life is short; an opponent would rather
+            // not be the one a lifelinking trampler has to attack
+            return options.get(!opponent && controller.getLife() <= 5 ? 0 : 1);
         case "GraceOrCondemnation":
             List<ZoneType> graceZones = new ArrayList<ZoneType>();
             graceZones.add(ZoneType.Battlefield);

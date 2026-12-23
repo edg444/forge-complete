@@ -2318,6 +2318,8 @@ public class PlayerControllerAi extends PlayerController {
             } else if (logic.equals("MostProminentCreatureInComputerDeck")) {
                 CardCollectionView cards = CardLists.getValidCards(aiLibrary, "Creature", player, sa.getHostCard(), sa);
                 name = ComputerUtilCard.getMostProminentCardName(cards);
+            } else if (logic.equals("MostControlledCreature")) {
+                name = ComputerUtilCard.getMostProminentCardName(player.getCreaturesInPlay());
             } else if (logic.equals("BestCreatureInComputerDeck")) {
                 Card bestCreature = ComputerUtilCard.getBestCreatureAI(aiLibrary);
                 name = bestCreature != null ? bestCreature.getName() : "";

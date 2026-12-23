@@ -1,0 +1,13 @@
+Name:Yuma, Plant Parent
+ManaCost:3 G G
+Types:Legendary Creature Human Ranger
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When NICKNAME enters, create Kirri, a legendary 4/2 green Plant Warrior creature token.
+SVar:TrigToken:DB$ Token | TokenScript$ kirri
+T:Mode$ CounterTypeAddedAll | ValidObject$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCopyCounters | TriggerDescription$ Whenever one or more counters are put on NICKNAME, put that many of those counters on Kirri.
+SVar:TrigCopyCounters:DB$ PutCounter | Defined$ Valid Permanent.namedKirri+YouCtrl | TriggeredCounterMap$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPutCounter | TriggerDescription$ Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature.
+SVar:TrigPutCounter:DB$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ 1
+SVar:BuffedBy:Land
+DeckHas:Ability$Token|Counters & Type$Plant|Warrior
+Oracle:When Yuma enters, create Kirri, a legendary 4/2 green Plant Warrior creature token.\nWhenever one or more counters are put on Yuma, put that many of those counters on Kirri.\nLandfall — Whenever a land you control enters, put a +1/+1 counter on target creature.

@@ -171,6 +171,10 @@ public class GameEntityCounterTable extends ForwardingTable<Optional<Player>, Ga
                 runParams = AbilityKey.newMap();
                 runParams.put(AbilityKey.Object, gm.getKey());
                 runParams.put(AbilityKey.FirstTime, firstTime);
+                // Yuma, Plant Parent: which counters and how many, whoever put them
+                final Multiset<CounterType> added = com.google.common.collect.LinkedHashMultiset.create();
+                result.column(gm.getKey()).values().forEach(added::addAll);
+                runParams.put(AbilityKey.CounterMap, added);
                 game.getTriggerHandler().runTrigger(TriggerType.CounterTypeAddedAll, runParams, false);
             }
         }

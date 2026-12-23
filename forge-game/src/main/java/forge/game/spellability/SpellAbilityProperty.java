@@ -246,6 +246,9 @@ public class SpellAbilityProperty {
                 return false;
             }
             return source.equals(m.getHostCard());
+        } else if (property.equals("MayPlaySpendLoyalty")) {
+            // Ashiok, Genderfear: cast with the permission that lets loyalty be spent as mana
+            return sa.getMayPlay() != null && sa.getMayPlay().hasParam("MayPlaySpendLoyalty");
         } else if (property.equals("KeywordSource")) {
             if (sa.getKeyword() == null || sa.getKeyword().getStatic() == null) {
                 return false;

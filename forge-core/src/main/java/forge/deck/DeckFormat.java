@@ -802,20 +802,22 @@ public enum DeckFormat {
             return false;
         }
         for (PaperCard other : commanders) {
-            if (other.getRules() == rules || !isLegalCommander(other.getRules())) {
-                continue;
-            }
-            if (other.getRules().hasPrecious() && rules.canBePrecious()) {
-                return true;
-            }
-            if (other.getRules().createsACharacter() && rules.canBeCreature() && !rules.getType().isLegendary()) {
-                return true;
-            }
-            if (other.getRules().hasLegendaryPartner() && rules.canBeCommanderIfLegendary()) {
+            if (other.getRules() != rules && isLegalBeside(rules, other.getRules())) {
                 return true;
             }
         }
         return false;
+    }
+
+    /** Whether the other card, a legal commander itself, lets a card that isn't one command beside it. */
+    private boolean isLegalBeside(CardRules rules, CardRules other) {
+        if (this == DeckFormat.Oathbreaker || cardPoolFilter != null && !cardPoolFilter.test(rules) || !isLegalCommander(other)) {
+            return false;
+        }
+        return other.hasPrecious() && rules.canBePrecious()
+                || other.createsACharacter() && rules.canBeCreature() && !rules.getType().isLegendary()
+                || other.hasLegendaryPartner() && rules.canBeCommanderIfLegendary()
+                || other.invitesAsCommander(rules);
     }
 
     /** Without legality checks any card may command, except in signature spell formats. */
@@ -829,7 +831,7 @@ public enum DeckFormat {
     /** Without legality checks any two allowed commanders may command together. */
     public boolean isAllowedPartnership(Deck deck, CardRules a, CardRules b, boolean enforceLegality) {
         if (canPartner(deck, a, b)) {
-            return !enforceLegality || isLegalCommander(a) && isLegalCommander(b);
+            return !enforceLegality || (isLegalCommander(a) || isLegalBeside(a, b)) && (isLegalCommander(b) || isLegalBeside(b, a));
         }
         return !enforceLegality && isAllowedCommander(a, false) && isAllowedCommander(b, false);
     }

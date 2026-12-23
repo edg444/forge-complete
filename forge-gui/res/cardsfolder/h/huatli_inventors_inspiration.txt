@@ -1,0 +1,11 @@
+Name:Huatli, Inventor's Inspiration
+ManaCost:2 R G
+Types:Legendary Planeswalker Huatli
+Loyalty:3
+Text:Dinobots — CARDNAME can be your commander. If she is, a Saheeli card can also be your commander.
+A:AB$ Token | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | TokenScript$ g_a_note_saheeli | SpellDescription$ Create a green Note artifact token with "When this token leaves the battlefield, put two loyalty counters on a Saheeli planeswalker you control."
+A:AB$ ChangeZone | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | UnlessCost$ Sac<1/Note> | UnlessPayer$ You | UnlessSwitched$ True | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land.Basic | ChangeNum$ 1 | SpellDescription$ Sacrifice a Note. If you do, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+A:AB$ CopyPermanent | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | Defined$ Valid Permanent.token+YouCtrl | SpellDescription$ For each token you control, create a token that's a copy of that permanent.
+DeckHas:Ability$Token|Sacrifice & Type$Artifact
+DeckHints:Type$Saheeli
+Oracle:Dinobots — Huatli, Inventor's Inspiration can be your commander. If she is, a Saheeli card can also be your commander.\n[+1]: Create a green Note artifact token with "When this token leaves the battlefield, put two loyalty counters on a Saheeli planeswalker you control."\n[-1]: Sacrifice a Note. If you do, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\n[-7]: For each token you control, create a token that's a copy of that permanent.
