@@ -513,7 +513,7 @@ off, a human plays through the prompts of phases 1 and 2).
     (Rocco), GainLife's `RememberGainers$` (Segante), NameCard's `ForPlayerOnly$` with the `NamedByYou` property (Xantcha),
     the added counters on `CounterTypeAddedAll` triggers (Yuma), and the artifact type Note.
   - Alesha, Who Makes History: her Rulebreaker "trans characters" are a user-approved list (2026-12-23): Alesha, Arcee, Cadira,
-    Felothar, Gray (Gray and Adira), Klement, Rose Noble, Xantcha and Yuma, every legendary creature or planeswalker card with
+    Felothar, Gray (Gray and Adira), Klement, Rose Noble, Segante, Xantcha and Yuma, every legendary creature or planeswalker card with
     the name; nonbinary characters aren't counted. New: `ExemptCharacters$` for `DeckRule:ColorIdentity`, and ChangeZone's
     `MayAttack$` ("if she is attacking, you may have that creature enter tapped and attacking").
   - AI: votes for Felothar, a name for Xantcha's pump, lends Zinnia out only in multiplayer, and now pays a cost of its own

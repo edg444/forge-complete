@@ -638,10 +638,10 @@ public class PrismaticPrideTest extends AITest {
     private static final java.util.Set<String> TRANS_CHARACTERS = java.util.Set.of("Alesha, Who Laughs at Fate",
             "Alesha, Who Makes History", "Alesha, Who Smiles at Death", "Arcee, Sharpshooter", "Cadira, Caller of the Small",
             "Felothar, Dawn of the Abzan", "Felothar, Rights and Wrongs", "Felothar the Steadfast",
-            "Gray and Adira, Forever Joined", "Klement, Novice Acolyte", "Rose Noble", "Xantcha, Contains Multitudes",
+            "Gray and Adira, Forever Joined", "Klement, Novice Acolyte", "Rose Noble", "Segante, Doing Crimes", "Xantcha, Contains Multitudes",
             "Xantcha, Sleeper Agent", "Yuma, Plant Parent", "Yuma, Proud Protector");
 
-    /** The rule covers the nine approved characters' cards and nothing else in the card pool, a new card included. */
+    /** The rule covers the ten approved characters' cards and nothing else in the card pool, a new card included. */
     @Test
     public void aleshaAllowsTransCharacters() {
         initAndCreateGame();
@@ -676,7 +676,7 @@ public class PrismaticPrideTest extends AITest {
     public void aleshaDecks() {
         initAndCreateGame();
         AssertJUnit.assertNull(aleshaDeckProblem("Cadira, Caller of the Small", "Rose Noble", "Yuma, Proud Protector",
-                "Gray and Adira, Forever Joined", "Felothar the Steadfast", "Forest", "Island"));
+                "Gray and Adira, Forever Joined", "Felothar the Steadfast", "Segante, Doing Crimes", "Forest", "Island"));
         AssertJUnit.assertNotNull("nonbinary characters aren't on the list", aleshaDeckProblem("Hallar, the Firefletcher"));
         AssertJUnit.assertNotNull(aleshaDeckProblem("Grizzly Bears"));
         AssertJUnit.assertNotNull(aleshaDeckProblem("Temple Garden"));

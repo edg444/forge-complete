@@ -2,7 +2,7 @@ Name:Alesha, Who Makes History
 ManaCost:2 R W B
 Types:Legendary Creature Human Warrior
 PT:4/3
-DeckRule:ColorIdentity:Exempt$ Basic.Land | ExemptCharacters$ Alesha;Arcee;Cadira;Felothar;Gray and Adira;Klement;Rose Noble;Xantcha;Yuma | ActiveSection$ Commander | Description$ Rulebreaker — A deck with Alesha as commander can have trans characters of any color identity and any basic land cards.
+DeckRule:ColorIdentity:Exempt$ Basic.Land | ExemptCharacters$ Alesha;Arcee;Cadira;Felothar;Gray and Adira;Klement;Rose Noble;Segante;Xantcha;Yuma | ActiveSection$ Commander | Description$ Rulebreaker — A deck with Alesha as commander can have trans characters of any color identity and any basic land cards.
 K:First Strike
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ Whenever NICKNAME enters or attacks, return target creature card with power 2 or less from your graveyard to the battlefield. If she is attacking, you may have that creature enter tapped and attacking.
 T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigReturn | Secondary$ True | TriggerDescription$ Whenever NICKNAME enters or attacks, return target creature card with power 2 or less from your graveyard to the battlefield. If she is attacking, you may have that creature enter tapped and attacking.
