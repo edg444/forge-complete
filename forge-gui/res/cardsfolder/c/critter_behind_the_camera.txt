@@ -1,0 +1,12 @@
+Name:Critter, Behind the Camera
+ManaCost:G U R
+Types:Legendary Creature Critter
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When NICKNAME enters, create an Equipment token named Camera with "Whenever equipped creature attacks, surveil 1" and equip {1}. Attach it to NICKNAME.
+SVar:TrigToken:DB$ Token | TokenScript$ camera | AttachedTo$ Self
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl+equipped | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever an equipped creature you control deals combat damage to a player, exile target card from that player's graveyard with a recording counter on it.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ValidTgts$ Card | TargetsWithDefinedController$ TriggeredTarget | TgtPrompt$ Select target card in that player's graveyard | WithCountersType$ RECORDING
+A:AB$ Play | Cost$ T Sac<1/Equipment> | Valid$ Card.counters_GE1_RECORDING | ValidZone$ Exile | ValidSA$ Spell | WithoutManaCost$ True | Optional$ True | SpellDescription$ You may cast a card from exile with a recording counter on it without paying its mana cost.
+DeckHas:Ability$Token|Sacrifice|Graveyard & Type$Equipment|Artifact
+DeckHints:Type$Equipment
+Oracle:When Critter enters, create an Equipment token named Camera with "Whenever equipped creature attacks, surveil 1" and equip {1}. Attach it to Critter.\nWhenever an equipped creature you control deals combat damage to a player, exile target card from that player's graveyard with a recording counter on it.\n{T}, Sacrifice an Equipment: You may cast a card from exile with a recording counter on it without paying its mana cost.

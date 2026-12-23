@@ -1,0 +1,17 @@
+Name:The Sabertooth Wizard
+ManaCost:2 B G
+Types:Legendary Creature Squirrel Wizard
+PT:3/2
+S:Mode$ Continuous | Affected$ Creature.Legendary+YouCtrl | AddPower$ X | AddToughness$ X | Description$ Each legendary creature you control gets +1/+1 for each legendary creature you control whose name begins with "The."
+SVar:X:Count$Valid Creature.Legendary+YouCtrl+nameBeginsWithWord_The
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Whenever CARDNAME attacks, mill cards equal to its power. Then choose a creature or planeswalker card in your graveyard whose name begins with "The." You may pay {W}{U}{B}{R}{G}. If you do, return it to the battlefield. If you don't, return it to your hand. If you can't choose a creature card this way, create a Treasure token.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ Y | SubAbility$ DBChoose
+SVar:Y:TriggeredAttacker$CardPower
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouOwn+nameBeginsWithWord_The,Planeswalker.YouOwn+nameBeginsWithWord_The | ChoiceZone$ Graveyard | ChoiceTitle$ Choose a creature or planeswalker card whose name begins with "The" | Mandatory$ True | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenScript$ c_a_treasure_sac | ConditionCheckSVar$ Z | ConditionSVarCompare$ EQ0 | SubAbility$ DBReturn
+SVar:Z:Count$ValidGraveyard Creature.YouOwn+nameBeginsWithWord_The
+SVar:DBReturn:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Graveyard | Destination$ Battlefield | UnlessCost$ W U B R G | UnlessPayer$ You | UnlessSwitched$ True | ConditionDefined$ ChosenCard | ConditionPresent$ Card | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+DeckHas:Ability$Mill|Graveyard|Token & Type$Treasure|Artifact
+Oracle:Each legendary creature you control gets +1/+1 for each legendary creature you control whose name begins with "The."\nWhenever The Sabertooth Wizard attacks, mill cards equal to its power. Then choose a creature or planeswalker card in your graveyard whose name begins with "The." You may pay {W}{U}{B}{R}{G}. If you do, return it to the battlefield. If you don't, return it to your hand. If you can't choose a creature card this way, create a Treasure token.

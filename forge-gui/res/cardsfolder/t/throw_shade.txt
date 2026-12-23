@@ -1,0 +1,12 @@
+Name:Throw Shade
+ManaCost:1 B
+Types:Sorcery
+A:SP$ Token | TokenScript$ br_1_1_shade_haste_pump | RememberTokens$ True | SubAbility$ DBDelay | SpellDescription$ Create a 1/1 black and red Shade creature token with haste and "{B}: This token gets +1/+1 until end of turn." At the beginning of your next end step, sacrifice that token. When you do, it deals damage equal to its power to target creature an opponent controls.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | RememberObjects$ Remembered | Execute$ TrigSac | SubAbility$ DBCleanup | TriggerDescription$ At the beginning of your next end step, sacrifice that token. When you do, it deals damage equal to its power to target creature an opponent controls.
+SVar:TrigSac:DB$ SacrificeAll | Defined$ DelayTriggerRememberedLKI | Controller$ You | RememberSacrificed$ True | SubAbility$ DBImmediate
+SVar:DBImmediate:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | RememberObjects$ RememberedLKI | Execute$ TrigDamage | SubAbility$ DBCleanup | TriggerDescription$ When you do, it deals damage equal to its power to target creature an opponent controls.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | DamageSource$ DelayTriggerRememberedLKI | NumDmg$ X
+SVar:X:TriggerRemembered$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+DeckHas:Ability$Token|Sacrifice & Type$Shade
+Oracle:Create a 1/1 black and red Shade creature token with haste and "{B}: This token gets +1/+1 until end of turn." At the beginning of your next end step, sacrifice that token. When you do, it deals damage equal to its power to target creature an opponent controls.

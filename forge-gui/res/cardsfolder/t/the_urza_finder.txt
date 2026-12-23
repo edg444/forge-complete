@@ -1,0 +1,10 @@
+Name:The Urza Finder
+ManaCost:2 W U
+Types:Legendary Creature Human Scotsman Artificer
+PT:0/0
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCast | TriggerDescription$ Whenever CARDNAME enters or attacks, choose a random Eternal-legal nonland card with the word "Urza" in its name. You may cast a copy of it without paying its mana cost. (Many Magic search engines have random card features. Some even have "random card from search" buttons.)
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCast | Secondary$ True | TriggerDescription$ Whenever CARDNAME enters or attacks, choose a random Eternal-legal nonland card with the word "Urza" in its name. You may cast a copy of it without paying its mana cost.
+SVar:TrigCast:DB$ Play | AnySupportedCard$ Names:Glasses of Urza,Karn; Scion of Urza,Liberator; Urza's Battlethopter,Sunglasses of Urza,Tawnos; Urza's Apprentice,Urza Assembles the Titans,Urza; Chief Artificer,Urza; Lord High Artificer,Urza; Lord Protector,Urza; Powerstone Prodigy,Urza; Prince of Kroog,Urza's Armor,Urza's Avenger,Urza's Bauble,Urza's Blueprints,Urza's Chalice,Urza's Command,Urza's Engine,Urza's Filter,Urza's Guilt,Urza's Incubator,Urza's Miter,Urza's Rage,Urza's Rebuff,Urza's Ruinous Blast,Urza's Sylex,Urza's Tome | RandomCopied$ True | RandomNum$ 1 | CopyCard$ True | WithoutManaCost$ True | ValidSA$ Spell | Optional$ True | Controller$ You
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | AddToughness$ X | Description$ CARDNAME gets +1/+1 for each different card name with "Urza" in it from among permanents you control. ("Urza's" counts.)
+SVar:X:Count$Valid Permanent.YouCtrl+nameHasWord_Urza$DifferentCardNames
+Oracle:Whenever The Urza Finder enters or attacks, choose a random Eternal-legal nonland card with the word "Urza" in its name. You may cast a copy of it without paying its mana cost. (Many Magic search engines have random card features. Some even have "random card from search" buttons.)\nThe Urza Finder gets +1/+1 for each different card name with "Urza" in it from among permanents you control. ("Urza's" counts.)

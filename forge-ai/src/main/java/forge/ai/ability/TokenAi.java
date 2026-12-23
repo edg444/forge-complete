@@ -523,7 +523,8 @@ public class TokenAi extends SpellAbilityAi {
      * cards) is judged by the general rules.
      */
     private boolean paysToDenyNonCreatureToken(final Player payer, final Cost cost, final Card source, final SpellAbility sa) {
-        if (cost.getTotalMana() == null || cost.getCostParts().size() != 1) {
+        // a cost with no mana in it still has a total of {0} (Red Smothering Tithe: 2 damage, paid at 1 life)
+        if (!cost.isOnlyManaCost() || cost.getCostParts().size() != 1) {
             return ComputerUtilCost.checkLifeCost(payer, cost, source, 4, sa)
                     && ComputerUtilCost.checkDamageCost(payer, cost, source, 4, sa);
         }

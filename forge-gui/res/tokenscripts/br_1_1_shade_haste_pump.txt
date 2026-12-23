@@ -1,0 +1,8 @@
+Name:Shade Token
+ManaCost:no cost
+Colors:black,red
+Types:Creature Shade
+PT:1/1
+K:Haste
+A:AB$ Pump | Cost$ B | Defined$ Self | NumAtt$ +1 | NumDef$ +1 | SpellDescription$ This token gets +1/+1 until end of turn.
+Oracle:Haste\n{B}: This token gets +1/+1 until end of turn.

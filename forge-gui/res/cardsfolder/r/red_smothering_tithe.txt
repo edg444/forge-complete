@@ -1,0 +1,7 @@
+Name:Red Smothering Tithe
+ManaCost:3 R
+Types:Enchantment
+T:Mode$ Drawn | ValidCard$ Card.OppOwn | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever an opponent draws a card, that player may have this enchantment deal 2 damage to them. If the player doesn't, you create a Treasure token.
+SVar:TrigToken:DB$ Token | UnlessCost$ DamageYou<2> | UnlessPayer$ TriggeredCardController | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+DeckHas:Ability$Token & Type$Treasure|Artifact
+Oracle:Whenever an opponent draws a card, that player may have this enchantment deal 2 damage to them. If the player doesn't, you create a Treasure token.

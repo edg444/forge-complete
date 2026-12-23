@@ -1,0 +1,16 @@
+Name:Strixhaven Film Student
+ManaCost:4 R
+Types:Creature Human Advisor
+PT:4/3
+T:Mode$ DamageDone | ValidSource$ Creature.Legendary+YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigPrepare | TriggerDescription$ Whenever a legendary creature you control deals combat damage to a player, CARDNAME becomes prepared.
+SVar:TrigPrepare:DB$ AlterAttribute | Attributes$ Prepared
+AlternateMode:Prepare
+Oracle:Whenever a legendary creature you control deals combat damage to a player, Strixhaven Film Student becomes prepared.
+
+ALTERNATE
+
+Name:Cut
+ManaCost:1 R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Creature | NumDmg$ 4 | SpellDescription$ CARDNAME deals 4 damage to target creature.
+Oracle:Cut deals 4 damage to target creature.

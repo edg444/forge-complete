@@ -1,0 +1,7 @@
+Name:Proud Parent
+ManaCost:1 W
+Types:Legendary Enchantment Background
+S:Mode$ Continuous | Affected$ Creature.IsCommander+wasCastByYou | AffectedZone$ Stack | AddKeyword$ Offspring:2:NonLegendary | Description$ Commander creature spells you cast gain offspring {2} as you cast them. Tokens created this way aren't legendary. (You may pay an additional {2} generic mana as you cast a commander creature spell. If you do, when that creature enters, create a 1/1 token copy of it.)
+DeckHas:Ability$Token
+AI:RemoveDeck:NonCommander
+Oracle:Commander creature spells you cast gain offspring {2} as you cast them. Tokens created this way aren't legendary. (You may pay an additional {2} generic mana as you cast a commander creature spell. If you do, when that creature enters, create a 1/1 token copy of it.)

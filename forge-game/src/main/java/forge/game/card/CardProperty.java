@@ -2480,6 +2480,12 @@ public class CardProperty {
             if (!hasReminder) {
                 return false;
             }
+        } else if (property.startsWith("nameBeginsWithWord_")) {
+            // The Sabertooth Wizard: "whose name begins with 'The.'" - the word, so not Thelon of Havenwood
+            final String word = java.util.regex.Pattern.quote(property.substring("nameBeginsWithWord_".length()));
+            if (!java.util.regex.Pattern.compile("(?i)^" + word + "($|[^\\p{L}])").matcher(card.getName()).find()) {
+                return false;
+            }
         } else if (property.startsWith("nameHasWord_")) {
             // The Water Maro: nameHasWord_Maro - the word on its own, not inside another word
             final String word = java.util.regex.Pattern.quote(property.substring("nameHasWord_".length()));

@@ -1,0 +1,13 @@
+Name:Feldon's Candy Cane
+ManaCost:1 R W
+Types:Artifact
+T:Mode$ ChangesZoneAll | Origin$ Graveyard | Destination$ Any | ValidCards$ Card.YouOwn | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever one or more cards leave your graveyard, create a Food token. (You can use candy to represent Food tokens!)
+SVar:TrigToken:DB$ Token | TokenScript$ c_a_food_sac
+T:Mode$ Sacrificed | ValidPlayer$ You | ValidCard$ Food | ByOwnAbility$ True | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever you sacrifice a Food by eating it, exile the top card of your library. You may play that card this turn. (You can eat it if it's candy!)
+SVar:TrigExile:DB$ Dig | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STPlay | RememberObjects$ Remembered | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may play the exiled card this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+DeckHas:Ability$Token & Type$Food
+DeckHints:Ability$Graveyard & Type$Food
+Oracle:Whenever one or more cards leave your graveyard, create a Food token. (You can use candy to represent Food tokens!)\nWhenever you sacrifice a Food by eating it, exile the top card of your library. You may play that card this turn. (You can eat it if it's candy!)

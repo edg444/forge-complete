@@ -1,0 +1,7 @@
+Name:Camera
+ManaCost:no cost
+Types:Artifact Equipment
+T:Mode$ Attacks | ValidCard$ Card.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigSurveil | TriggerDescription$ Whenever equipped creature attacks, surveil 1.
+SVar:TrigSurveil:DB$ Surveil | Defined$ You | Amount$ 1
+K:Equip:1
+Oracle:Whenever equipped creature attacks, surveil 1.\nEquip {1}

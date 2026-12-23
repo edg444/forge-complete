@@ -1,0 +1,14 @@
+Name:The Radioactive Gravymaker
+ManaCost:2 B G
+Types:Legendary Creature Human Bard
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPutCounter | TriggerDescription$ Whenever CARDNAME enters or attacks, for each player, put a gravy counter on up to one target nonland permanent that player controls. Then proliferate.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPutCounter | Secondary$ True | TriggerDescription$ Whenever CARDNAME enters or attacks, for each player, put a gravy counter on up to one target nonland permanent that player controls. Then proliferate.
+SVar:TrigPutCounter:DB$ PutCounter | ValidTgts$ Permanent.nonLand | TargetMin$ 0 | TargetMax$ OneEach | TargetsForEachPlayer$ True | TgtPrompt$ For each player, choose up to one target nonland permanent that player controls | CounterType$ GRAVY | CounterNum$ 1 | SubAbility$ DBProliferate
+SVar:OneEach:PlayerCountPlayers$Amount
+SVar:DBProliferate:DB$ Proliferate
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Permanent.counters_GE1_GRAVY | TriggerZones$ Battlefield | Execute$ TrigRadiation | TriggerDescription$ Whenever a permanent with a gravy counter on it dies, its controller gets a rad counter for each gravy counter it had on it.
+SVar:TrigRadiation:DB$ Radiation | Defined$ TriggeredCardController | Num$ X
+SVar:X:TriggeredCard$CardCounters.GRAVY
+DeckHas:Ability$Counters|Proliferate
+Oracle:Whenever The Radioactive Gravymaker enters or attacks, for each player, put a gravy counter on up to one target nonland permanent that player controls. Then proliferate.\nWhenever a permanent with a gravy counter on it dies, its controller gets a rad counter for each gravy counter it had on it. (Yeah, we have to double check how rad works too.)

@@ -63,6 +63,11 @@ public class TriggerSacrificed extends Trigger {
         if (!matchesValidParam("ValidCause", runParams.get(AbilityKey.Cause))) {
             return false;
         }
+        // Feldon's Candy Cane: "sacrifice a Food by eating it" - as the cost of its own ability
+        if (hasParam("ByOwnAbility") && !(runParams.get(AbilityKey.Cause) instanceof SpellAbility cause && cause.isActivatedAbility()
+                && runParams.get(AbilityKey.Card) instanceof Card c && c.equals(cause.getHostCard()))) {
+            return false;
+        }
         if (hasParam("WhileKeyword") && !whileKeywordCheck(getParam("WhileKeyword"), runParams)) {
             return false;
         }

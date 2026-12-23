@@ -1,0 +1,15 @@
+Name:The No Mana Bard
+ManaCost:B B
+Types:Legendary Creature Human Bard
+PT:2/2
+R:Event$ CreateToken | ActiveZones$ Battlefield | ValidToken$ Treasure | ReplaceWith$ DBInstead | Description$ If a player would create a Treasure token, instead an opponent of your choice loses 2 life.
+SVar:DBInstead:DB$ ReplaceToken | Type$ Instead | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ Repeat | MaxRepeat$ Count | RepeatSubAbility$ DBChoose
+SVar:DBChoose:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | ChoiceTitle$ Choose an opponent to lose 2 life | AILogic$ Curse | SubAbility$ DBLoseLife
+SVar:DBLoseLife:DB$ LoseLife | Defined$ ChosenPlayer | LifeAmount$ 2
+SVar:Count:SVar$ReplacedTokens
+SVar:ReplacedTokens:Number$0
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPut | TriggerDescription$ Whenever CARDNAME attacks, you may pay {5}{R}{G}. If you do, you may put a creature card from your hand onto the battlefield tapped and attacking.
+SVar:TrigPut:AB$ ChangeZone | Cost$ 5 R G | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature.YouCtrl | ChangeNum$ 1 | Tapped$ True | Attacking$ True
+DeckHints:Type$Treasure
+Oracle:If a player would create a Treasure token, instead an opponent of your choice loses 2 life.\nWhenever The No Mana Bard attacks, you may pay {5}{R}{G}. If you do, you may put a creature card from your hand onto the battlefield tapped and attacking.

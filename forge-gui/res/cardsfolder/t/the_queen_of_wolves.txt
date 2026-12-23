@@ -1,0 +1,11 @@
+Name:The Queen of Wolves
+ManaCost:3 R G
+Types:Legendary Creature Wolf Noble
+PT:5/5
+S:Mode$ Continuous | Affected$ Creature.Wolf+Other+YouCtrl,Creature.Werewolf+Other+YouCtrl | AddPower$ 1 | AddToughness$ 1 | Description$ Other Wolves and Werewolves you control get +1/+1.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever CARDNAME attacks, create a tapped and attacking token that's a copy of a random Wolf creature card. (Many Magic search engines have random card features. Some even have "random card from search" buttons.)
+SVar:TrigCopy:DB$ CopyPermanent | ValidSupportedCopy$ Creature.Wolf | RandomCopied$ True | RandomNum$ 1 | TokenTapped$ True | TokenAttacking$ True
+K:Partner:King and Queen
+DeckHas:Ability$Token & Type$Wolf
+DeckHints:Type$Wolf|Werewolf
+Oracle:Other Wolves and Werewolves you control get +1/+1.\nWhenever The Queen of Wolves attacks, create a tapped and attacking token that's a copy of a random Wolf creature card. (Many Magic search engines have random card features. Some even have "random card from search" buttons.)\nPartner—King and Queen (You can have two commanders if they both have this ability.)

@@ -1,0 +1,7 @@
+Name:Raccoon
+ManaCost:G
+Types:Creature Raccoon
+PT:1/2
+A:AB$ Bookkeeping | Cost$ Forage | PlayerTurn$ True | SpellDescription$ You may forage during your turn. (To forage, exile three cards from your graveyard or sacrifice a Food. You can do this as many times as you want. There's no benefit, really, but this l'il guy sure appreciates it. He'd probably like it if you drew him, too.)
+DeckHints:Type$Food
+Oracle:You may forage during your turn. (To forage, exile three cards from your graveyard or sacrifice a Food. You can do this as many times as you want. There's no benefit, really, but this l'il guy sure appreciates it. He'd probably like it if you drew him, too.)

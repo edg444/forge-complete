@@ -1,0 +1,10 @@
+Name:Shroomsday, Feast Spoiler
+ManaCost:3 B G
+Types:Legendary Creature Plant
+PT:4/5
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | AddToughness$ X | Description$ NICKNAME gets +X/+X, where X is the number of poison counters among players.
+SVar:X:PlayerCountPlayers$Counters.POISON
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ At the beginning of each player's upkeep, they create a Food token with vanishing 2 and "When the last time counter is removed from this Food, you lose 3 life and get two poison counters." (They can still eat it before it goes bad.)
+SVar:TrigToken:DB$ Token | TokenScript$ c_a_food_sac_vanishing_spoils | TokenOwner$ TriggeredPlayer
+DeckHas:Ability$Token & Type$Food
+Oracle:Shroomsday gets +X/+X, where X is the number of poison counters among players.\nAt the beginning of each player's upkeep, they create a Food token with vanishing 2 and "When the last time counter is removed from this Food, you lose 3 life and get two poison counters." (They can still eat it before it goes bad.)

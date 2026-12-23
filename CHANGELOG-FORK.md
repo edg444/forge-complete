@@ -491,6 +491,17 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+- **Unknown Event, November 2026** (UNK), 12 of the 30 new cards: Red Smothering Tithe, Throw Shade, Proud Parent, The No
+  Mana Bard, The Radioactive Gravymaker, Shroomsday, Raccoon, The Urza Finder, Critter, The Queen of Wolves (Partner - King
+  and Queen), The Sabertooth Wizard and Strixhaven Film Student // Cut. Also Feldon's Candy Cane (HHO). Tested in
+  `UnknownEvent202611Test`.
+  - New: the `Sacrificed` trigger's `ByOwnAbility$` (a Food "by eating it"), `Offspring:N:NonLegendary`, and the
+    `nameBeginsWithWord_` card property. Creature types Critter and Scotsman.
+  - The Urza Finder picks from the 27 castable nonland cards with "Urza" in the name that are legal in an eternal format
+    (Scryfall 2026-12-22), listed in its script.
+  - AI fix: asked to pay damage or life to stop an opponent's noncreature token, it always paid, even when that killed it. It
+    now keeps to its usual life limits.
+
 - **Prismatic Pride** (PUNK): 19 of the 20 cards scripted (Alesha, Who Makes History is waiting on a ruling). Tested in
   `PrismaticPrideTest`.
   - Commander pairs: "If she is, a Nissa card can also be your commander" (Chandra/Nissa, Huatli/Saheeli, Ral/Tomik) and

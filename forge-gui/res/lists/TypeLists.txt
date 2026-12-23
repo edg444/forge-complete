@@ -102,6 +102,7 @@ Cow:Cows
 Coward:Cowards
 Coyote:Coyotes
 Crab:Crabs
+Critter:Critters
 Crocodile:Crocodiles
 Custodes:Custodes
 Cyberman:Cybermen
@@ -342,6 +343,7 @@ Scarecrow:Scarecrows
 Scientist:Scientists
 Scion:Scions
 Scorpion:Scorpions
+Scotsman:Scotsmen
 Scout:Scouts
 Sculpture:Sculptures
 Seal:Seals

@@ -1,0 +1,9 @@
+Name:Food Token
+ManaCost:no cost
+Types:Artifact Food
+A:AB$ GainLife | Cost$ 2 T Sac<1/CARDNAME/this token> | LifeAmount$ 3 | SpellDescription$ You gain 3 life.
+K:Vanishing:2
+T:Mode$ CounterRemoved | ValidCard$ Card.Self | TriggerZones$ Battlefield | CounterType$ TIME | NewCounterAmount$ 0 | Execute$ TrigSpoil | TriggerDescription$ When the last time counter is removed from this Food, you lose 3 life and get two poison counters.
+SVar:TrigSpoil:DB$ LoseLife | Defined$ You | LifeAmount$ 3 | SubAbility$ DBPoison
+SVar:DBPoison:DB$ Poison | Defined$ You | Num$ 2
+Oracle:{2}, {T}, Sacrifice this token: You gain 3 life.\nVanishing 2\nWhen the last time counter is removed from this Food, you lose 3 life and get two poison counters.
