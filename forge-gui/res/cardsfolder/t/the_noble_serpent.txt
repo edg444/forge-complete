@@ -1,0 +1,12 @@
+Name:The Noble Serpent
+ManaCost:5 B G U
+Types:Legendary Creature Serpent Noble
+PT:7/9
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | IsPresent$ Card.StrictlySelf | PresentZone$ Command | CheckSVar$ Turns | SVarCompare$ EQ1 | Execute$ TrigMill | TriggerDescription$ At the beginning of your first upkeep, if CARDNAME is in your command zone, mill four cards.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 4
+SVar:Turns:Count$YourTurns
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ At the beginning of your end step, return target sea monster creature card from your graveyard to the battlefield. (Krakens, Leviathans, Octopuses, Serpents, and Whales are sea monsters.)
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Creature.Kraken+YouOwn,Creature.Leviathan+YouOwn,Creature.Octopus+YouOwn,Creature.Serpent+YouOwn,Creature.Whale+YouOwn | TgtPrompt$ Select target sea monster creature card in your graveyard
+DeckHas:Ability$Mill|Graveyard
+DeckNeeds:Type$Kraken|Leviathan|Octopus|Serpent|Whale
+Oracle:At the beginning of your first upkeep, if The Noble Serpent is in your command zone, mill four cards.\nAt the beginning of your end step, return target sea monster creature card from your graveyard to the battlefield. (Krakens, Leviathans, Octopuses, Serpents, and Whales are sea monsters.)

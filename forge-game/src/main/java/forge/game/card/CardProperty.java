@@ -2830,6 +2830,11 @@ public class CardProperty {
                 return false;
             }
             return card.getCastSA().isEscape();
+        } else if (property.equals("emerged")) {
+            if (card.getCastSA() == null) {
+                return false;
+            }
+            return card.getCastSA().isEmerge();
         } else if (property.equals("evoked")) {
             if (card.getCastSA() == null) {
                 return false;

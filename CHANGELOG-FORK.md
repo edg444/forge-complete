@@ -491,6 +491,11 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+- **Previewed cards** scripted ahead of release (Scryfall 2026-12-22): Nauctis: The Sunken Realm Commander's The Noble
+  Serpent and Xeketh, Revenist Faithful. New `emerged` card property (cast for its emerge cost, whichever card gave it
+  emerge). The AI keeps Xeketh over a plain creature of the same size when it pays for emerge. Tested in
+  `PreviewCards20261222Test`.
+
 ### 2026-12-22, fifty-eighth deploy (desktop, Android, GitHub) - upstream merge
 
 - **Upstream merge** (15 commits, 24 conflicting files): Shark Pup (NAC, #13429), Darigaaz's hatched dragons trigger
