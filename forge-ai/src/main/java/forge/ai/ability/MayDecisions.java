@@ -61,6 +61,9 @@ public final class MayDecisions {
     /** "You may remove a counter" from itself with nothing in return: not a good counter. */
     public static boolean removeCounter(final Player ai, final SpellAbility sa) {
         final String type = sa.getParam("CounterType");
+        if ("Any".equals(type) && sa.hasParam("Choices") && sa.getSubAbility() == null) {
+            return false; // Ham Sandwich: any counter from one of its own permanents
+        }
         if (type == null || sa.getSubAbility() != null || !"Self".equals(sa.getParamOrDefault("Defined", "")) || type.equals("Any")
                 || type.equals("All") || type.startsWith("Choose") || type.contains(",")) {
             return true;

@@ -123,7 +123,7 @@ public class CostTapSequence extends CostTap {
                 pauseBetweenSteps();
             }
             if (steps.charAt(i) == 'Q') {
-                if (hostCard.untap()) {
+                if (hostCard.untap(null, payer)) {
                     final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
                     final Map<Player, CardCollection> map = Maps.newHashMap();
                     map.put(payer, new CardCollection(hostCard));

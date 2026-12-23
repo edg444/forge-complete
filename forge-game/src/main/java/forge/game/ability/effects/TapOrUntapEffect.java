@@ -71,7 +71,7 @@ public class TapOrUntapEffect extends SpellAbilityEffect {
             }
             if (tap) {
                 if (gameCard.tap(sa, tapper)) tapped.add(gameCard);
-            } else if (gameCard.untap()) {
+            } else if (gameCard.untap(null, tapper)) {
                 untapMap.computeIfAbsent(tapper, i -> new CardCollection()).add(gameCard);
             }
         }

@@ -127,6 +127,8 @@ public enum CounterEnumType implements CounterType {
 
     DIVINITY("DVNTY", 0, 233, 255, CounterAiCategory.Positive),
 
+    DONT("Don't", "DON'T", 214, 69, 65, CounterAiCategory.Positive),
+
     DOOM("DOOM", 255, 104, 118, CounterAiCategory.Negative),
 
     DREAD ("DREAD", 205, 170, 240, CounterAiCategory.Positive),
@@ -445,6 +447,8 @@ public enum CounterEnumType implements CounterType {
 
     STUDY("STUDY", 226, 192, 165, CounterAiCategory.Positive),
 
+    STYLE("STYLE", 255, 105, 180, CounterAiCategory.Positive),
+
     STUN("STUN", 226, 192, 165, CounterAiCategory.Negative),
 
     SUPPLY("SPPLY", 70, 105, 60, CounterAiCategory.Positive),
@@ -466,6 +470,8 @@ public enum CounterEnumType implements CounterType {
     TOWER("tower", "TOWER", 0, 239, 255, CounterAiCategory.Positive),
 
     TRAINING("TRAIN", 220, 201, 0, CounterAiCategory.Neutral),
+
+    TRANSFORMATION("TRNSF", 120, 220, 130, CounterAiCategory.Positive),
 
     TRAP("TRAP", 255, 121, 86, CounterAiCategory.Positive),
 

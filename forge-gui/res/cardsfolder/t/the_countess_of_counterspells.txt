@@ -1,0 +1,12 @@
+Name:The Countess of Counterspells
+ManaCost:1 U
+Types:Legendary Creature Faerie Artist
+PT:1/3
+K:Flying
+T:Mode$ SpellCast | ValidCard$ Permanent | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a permanent spell, you may counter it. If you do, create a token that's a copy of it, except the token is a Nail artifact. (The token isn't any of the spell's other types.)
+SVar:TrigCounter:DB$ Counter | Defined$ TriggeredSpellAbility | RememberCountered$ True | SubAbility$ DBCopy
+SVar:DBCopy:DB$ CopyPermanent | Defined$ TriggeredCardLKICopy | RemoveCardTypes$ True | RemoveSubTypes$ True | AddTypes$ Artifact & Nail | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Counter | Cost$ U U | TargetType$ Spell | TgtPrompt$ Select target spell | ValidTgts$ Card | IsPresent$ Permanent.Nail+YouCtrl | PresentCompare$ GE10 | SpellDescription$ Counter target spell. Activate this ability only if you control ten or more Nails.
+DeckHas:Ability$Token & Type$Artifact|Nail
+Oracle:Flying\nWhenever you cast a permanent spell, you may counter it. If you do, create a token that's a copy of it, except the token is a Nail artifact. (The token isn't any of the spell's other types.)\n{U}{U}: Counter target spell. Activate this ability only if you control ten or more Nails.

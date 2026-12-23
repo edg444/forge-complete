@@ -1,0 +1,13 @@
+Name:The Kinnan Hirer
+ManaCost:3 G U
+Types:Legendary Creature Bird Druid
+PT:2/2
+K:Flying
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCopy | TriggerDescription$ Whenever CARDNAME enters or deals combat damage to a player, create a Kinnan, Bonder Prodigy token, except it's not legendary.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigCopy | Secondary$ True | TriggerDescription$ Whenever CARDNAME enters or deals combat damage to a player, create a Kinnan, Bonder Prodigy token, except it's not legendary.
+SVar:TrigCopy:DB$ CopyPermanent | DefinedName$ Kinnan, Bonder Prodigy | NonLegendary$ True
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+A:AB$ ActivateAbility | Cost$ 5 G U | AbilityCost$ 5 G U | ValidCards$ Creature.YouCtrl+namedKinnan; Bonder Prodigy | SpellDescription$ Activate the {5}{G}{U} ability of each creature named Kinnan, Bonder Prodigy you control.
+DeckHas:Ability$Token
+Oracle:Flying, vigilance\nWhenever The Kinnan Hirer enters or deals combat damage to a player, create a Kinnan, Bonder Prodigy token, except it's not legendary.\n{T}: Add one mana of any color.\n{5}{G}{U}: Activate the {5}{G}{U} ability of each creature named Kinnan, Bonder Prodigy you control.

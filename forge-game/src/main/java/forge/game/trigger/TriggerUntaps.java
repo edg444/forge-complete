@@ -21,6 +21,9 @@ import java.util.Map;
 
 import forge.game.ability.AbilityKey;
 import forge.game.card.Card;
+import forge.game.phase.PhaseHandler;
+import forge.game.phase.PhaseType;
+import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
 import forge.util.Localizer;
 
@@ -56,6 +59,14 @@ public class TriggerUntaps extends Trigger {
     public final boolean performTest(final Map<AbilityKey, Object> runParams) {
         if (!matchesValidParam("ValidCard", runParams.get(AbilityKey.Card))) {
             return false;
+        }
+        final Player untapper = (Player) runParams.get(AbilityKey.Player);
+        if (hasParam("ValidPlayer") && (untapper == null || !matchesValidParam("ValidPlayer", untapper))) {
+            return false;
+        }
+        if (hasParam("OutsideOwnUntapStep")) {
+            final PhaseHandler ph = getHostCard().getGame().getPhaseHandler();
+            return !ph.is(PhaseType.UNTAP) || !ph.isPlayerTurn(getHostCard().getController());
         }
 
         return true;

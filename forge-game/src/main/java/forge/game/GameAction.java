@@ -4446,6 +4446,18 @@ public class GameAction {
         game.getTriggerHandler().runTrigger(TriggerType.BecomeMonarch, runParams, false);
     }
 
+    public void becomeHeadChef(final Player p, final String set) {
+        final Player previous = game.getHeadChef();
+        if (p == null || p.equals(previous)) {
+            return;
+        }
+        if (previous != null) {
+            previous.removeHeadChefEffect();
+        }
+        p.createHeadChefEffect(set);
+        game.setHeadChef(p);
+    }
+
     public void takeInitiative(final Player p, final String set) {
         final Player previous = game.getHasInitiative();
         if (p == null) {

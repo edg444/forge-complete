@@ -4,10 +4,15 @@ import static forge.util.TextUtil.toManaString;
 
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import forge.game.card.CardUtil;
 import forge.util.Infinity;
 import org.apache.commons.lang3.StringUtils;
+
+import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
 
 import forge.card.ColorSet;
 import forge.card.MagicColor;
@@ -206,6 +211,28 @@ public class ManaEffect extends SpellAbilityEffect {
         }
     }
 
+    private static final Pattern HYBRID = Pattern.compile("\\{([^{}/]+(?:/[^{}/]+)+)\\}");
+
+    /** The hybrid mana symbols printed on a permanent, in its mana cost and its text ({W/P} is Phyrexian, not hybrid). */
+    private static List<ManaCostShard> hybridSymbolsOn(final Card c) {
+        final List<ManaCostShard> result = Lists.newArrayList();
+        for (final ManaCostShard s : c.getManaCost()) {
+            result.add(s);
+        }
+        if (c.getOracleText() != null && !c.isFaceDown()) {
+            final Matcher m = HYBRID.matcher(c.getOracleText());
+            while (m.find()) {
+                try {
+                    result.add(ManaCostShard.parseNonGeneric(m.group(1).replace("/", "")));
+                } catch (final RuntimeException e) {
+                    // not a mana symbol
+                }
+            }
+        }
+        result.removeIf(s -> s == null || !s.isHybrid());
+        return result;
+    }
+
     public static void handleSpecialMana(Player chooser, AbilityManaPart abMana, SpellAbility sa, boolean resolve) {
         String type = abMana.getOrigProduced().split("Special ")[1];
         Card host = sa.getHostCard();
@@ -261,6 +288,25 @@ public class ManaEffect extends SpellAbilityEffect {
                     }
                 }
                 abMana.setExpressChoice(sb.toString().trim());
+            } else if (type.startsWith("HybridSymbolOn_")) {
+                // Southport Keep: one mana of each color of a hybrid symbol on one of those permanents, text box included
+                final Map<SpellAbility, ManaCostShard> symbols = Maps.newLinkedHashMap();
+                for (Card c : AbilityUtils.getDefinedCards(host, type.split("_", 2)[1], sa)) {
+                    for (ManaCostShard s : hybridSymbolsOn(c)) {
+                        if (!symbols.containsValue(s)) {
+                            final SpellAbility label = new SpellAbility.EmptySa(c, chooser);
+                            label.setDescription(s + " (" + c.getDisplayName() + ")");
+                            symbols.put(label, s);
+                        }
+                    }
+                }
+                if (symbols.isEmpty()) {
+                    return;
+                }
+                final SpellAbility picked = symbols.size() == 1 ? symbols.keySet().iterator().next()
+                        : chooser.getController().chooseSingleSpellForEffect(List.copyOf(symbols.keySet()), sa, "Choose a hybrid symbol", Map.of());
+                final ManaCostShard symbol = picked == null ? symbols.values().iterator().next() : symbols.get(picked);
+                abMana.setExpressChoice(ColorSet.fromMask(symbol.getColorMask()));
             } else if (type.startsWith("DoubleManaInPool")) {
                 StringBuilder sb = new StringBuilder();
                 for (byte color : ManaAtom.MANATYPES) {

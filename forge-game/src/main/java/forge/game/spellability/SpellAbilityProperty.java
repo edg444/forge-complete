@@ -219,6 +219,9 @@ public class SpellAbilityProperty {
             String comparator = k[1].substring(0, 2);
             int y = AbilityUtils.calculateAmount(source, k[1].substring(2), spellAbility);
             return Expressions.compare(sa.getTotalManaSpent(), comparator, y);
+        } else if (property.equals("RainbowManaSpent")) {
+            // {Z}, "one mana from any source that could add two or more colors of mana"
+            return sa.getPayingMana().stream().anyMatch(Mana::isFromMultiColorSource);
         } else if (property.startsWith("ManaFrom")) {
             String fromWhat = property.substring(8);
             String[] parts = null;

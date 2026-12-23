@@ -1,0 +1,10 @@
+Name:The Sayer of Don't
+ManaCost:5 Z
+Colors:white,blue,black,red,green
+Types:Legendary Creature Human Performer
+PT:3/3
+T:Mode$ SpellCast | ValidCard$ Card | ValidSA$ Spell.RainbowManaSpent | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPutCounter | TriggerDescription$ Whenever you cast a spell, if rainbow mana was spent to cast it, put a don't counter on CARDNAME.
+SVar:TrigPutCounter:DB$ PutCounter | Defined$ Self | CounterType$ DONT | CounterNum$ 1
+A:AB$ Counter | Cost$ RemoveAnyCounter<2/Any/CARDNAME> | TargetType$ Spell | TgtPrompt$ Select target spell | ValidTgts$ Card | SpellDescription$ Counter target spell.
+DeckHas:Ability$Counters
+Oracle:({Z} is rainbow mana, one mana from any source that could add two or more colors of mana. This card is all colors.)\nWhenever you cast a spell, if rainbow mana was spent to cast it, put a don't counter on The Sayer of Don't.\nRemove two counters from The Sayer of Don't: Counter target spell.

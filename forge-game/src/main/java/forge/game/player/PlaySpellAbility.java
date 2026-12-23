@@ -39,6 +39,7 @@ import forge.game.spellability.MayPlayPermission;
 import forge.game.spellability.SpellAbility;
 import forge.game.staticability.StaticAbilityCastAs;
 import forge.game.staticability.StaticAbilityManaConvert;
+import forge.game.trigger.TriggerDeclinedCost;
 import forge.game.zone.Zone;
 import forge.game.zone.ZoneType;
 import forge.util.Aggregates;
@@ -629,7 +630,11 @@ public class PlaySpellAbility {
         sa.setActivatingPlayer(player);
 
         final PlaySpellAbility req = new PlaySpellAbility(controller, sa);
-        return req.playAbility(!useOldTargets, false, true);
+        final boolean played = req.playAbility(!useOldTargets, false, true);
+        if (!played) {
+            TriggerDeclinedCost.run(player, sa.getPayCosts());
+        }
+        return played;
     }
 
     public final boolean playAbility(final boolean mayChooseTargets, final boolean isFree, final boolean skipStack) {

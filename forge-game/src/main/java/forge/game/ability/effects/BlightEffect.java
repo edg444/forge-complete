@@ -18,6 +18,10 @@ import forge.util.Localizer;
 import java.util.List;
 
 public class BlightEffect extends SpellAbilityEffect {
+    public static final String[] OPTIONAL_PARAMS = {
+        "Defined", "Num", "RememberBlighted",
+    };
+
     @Override
     protected String getStackDescription(SpellAbility sa) {
         final Card card = sa.getHostCard();
@@ -52,6 +56,9 @@ public class BlightEffect extends SpellAbilityEffect {
             }
 
             tgt.addCounter(CounterEnumType.M1M1, amount, p, table);
+            if (sa.hasParam("RememberBlighted")) {
+                host.addRemembered(tgt);
+            }
         }
 
         table.replaceCounterEffect(game, sa);

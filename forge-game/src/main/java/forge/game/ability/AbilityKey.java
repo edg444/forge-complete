@@ -39,6 +39,7 @@ public enum AbilityKey {
     Championed("Championed"),
     ClassLevel("ClassLevel"),
     CombinedDice("CombinedDice"),
+    Cost("Cost"),
     CostStack("CostStack"),
     CounterAmount("CounterAmount"),
     CounterNum("CounterNum"),

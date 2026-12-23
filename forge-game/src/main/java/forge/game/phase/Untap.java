@@ -162,7 +162,7 @@ public class Untap extends Phase {
         }
 
         for (final Card c : active.getAllOtherPlayers().filter(p -> !p.sharesTurnWith(active)).getCardsIn(ZoneType.Battlefield)) {
-            if (c.isTapped() && StaticAbilityUntapOtherPlayer.untap(c, active) && c.untap(active)) {
+            if (c.isTapped() && StaticAbilityUntapOtherPlayer.untap(c, active) && c.untap(active, c.getController())) {
                 untapMap.computeIfAbsent(c.getController(), i -> new CardCollection()).add(c);
             }
         }
@@ -204,7 +204,7 @@ public class Untap extends Phase {
                 forge.game.ability.AbilityUtils.resolve(notUntapped);
             }
         }
-        if (untap && !c.untap(phase)) {
+        if (untap && !c.untap(phase, phase)) {
             untap = false;
         }
         return untap;

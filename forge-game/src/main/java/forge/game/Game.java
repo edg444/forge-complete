@@ -157,6 +157,7 @@ public class Game {
 
     private Player initiative;
     private Player monarch;
+    private Player headChef;
     private Player monarchBeginTurn;
     private Player startingPlayer;
 
@@ -297,6 +298,14 @@ public class Game {
     }
     public void setMonarch(final Player p) {
         monarch = p;
+    }
+
+    /** Ms. Bumbleflower, No Longer Kind: like the monarch, but with Food. */
+    public Player getHeadChef() {
+        return headChef;
+    }
+    public void setHeadChef(final Player p) {
+        headChef = p;
     }
 
     public Player getMonarchBeginTurn() {
@@ -1528,6 +1537,11 @@ public class Game {
             } else {
                 getAction().becomeMonarch(getPhaseHandler().getPlayerTurn(), p.getMonarchSet());
             }
+        }
+
+        if (p.isHeadChef()) {
+            getAction().becomeHeadChef(p.equals(getPhaseHandler().getPlayerTurn()) ? getNextPlayerAfter(p)
+                    : getPhaseHandler().getPlayerTurn(), p.getHeadChefSet());
         }
 
         if (p.hasInitiative()) {

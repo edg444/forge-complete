@@ -71,6 +71,7 @@ public enum TriggerType {
     DamageDoneOnceByController(TriggerDamageDoneOnceByController.class),
     DamagePreventedOnce(TriggerDamagePreventedOnce.class),
     DayTimeChanges (TriggerDayTimeChanges.class),
+    DeclinedCost(TriggerDeclinedCost.class),
     Destroyed(TriggerDestroyed.class),
     Devoured(TriggerDevoured.class),
     Discarded(TriggerDiscarded.class),

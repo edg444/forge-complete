@@ -157,7 +157,7 @@ public class ControlGainEffect extends SpellAbilityEffect {
             long tStamp = game.getNextTimestamp();
             tgtC.addTempController(newController, tStamp);
 
-            if (untap && tgtC.untap()) {
+            if (untap && tgtC.untap(null, activator)) {
                 untapped.add(tgtC);
             }
 

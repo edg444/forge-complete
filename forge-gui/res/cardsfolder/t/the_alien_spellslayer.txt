@@ -1,0 +1,14 @@
+Name:The Alien Spellslayer
+ManaCost:3 Z
+Colors:white,blue,black,red,green
+Types:Legendary Creature Alien Performer
+PT:1/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPutCounter | TriggerDescription$ Whenever CARDNAME enters or attacks, put a transformation counter on up to one target non-Alien creature. It becomes an Alien that's all colors.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPutCounter | Secondary$ True | TriggerDescription$ Whenever CARDNAME enters or attacks, put a transformation counter on up to one target non-Alien creature. It becomes an Alien that's all colors.
+SVar:TrigPutCounter:DB$ PutCounter | ValidTgts$ Creature.nonAlien | TgtPrompt$ Select up to one target non-Alien creature | AITgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | CounterType$ TRANSFORMATION | CounterNum$ 1 | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Types$ Alien | RemoveCreatureTypes$ True | Colors$ White,Blue,Black,Red,Green | OverwriteColors$ True | Duration$ Permanent
+T:Mode$ Attacks | ValidCard$ Creature.Alien+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigEffect | TriggerDescription$ Whenever an Alien you control attacks, it can't be blocked this combat.
+SVar:TrigEffect:DB$ Effect | RememberObjects$ TriggeredAttackerLKICopy | StaticAbilities$ Unblockable | Duration$ UntilEndOfCombat | ExileOnMoved$ Battlefield
+SVar:Unblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ This creature can't be blocked this combat.
+DeckHas:Ability$Counters
+Oracle:({Z} is rainbow mana, one mana from any source that could add two or more colors of mana. This card is all colors.)\nWhenever The Alien Spellslayer enters or attacks, put a transformation counter on up to one target non-Alien creature. It becomes an Alien that's all colors.\nWhenever an Alien you control attacks, it can't be blocked this combat.

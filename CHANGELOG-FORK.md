@@ -491,6 +491,25 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+- **Unknown Event, November 2026, second batch** (UNK), 12 more cards: The Lorwyn Lizard, The King of Grixis, The Countess of
+  Counterspells, The Kinnan Hirer, The Roaming Guild Pack, The Rhystic Friends, Ham Sandwich, Ms. Bumbleflower, and the four
+  {Z} performers (The Sayer of Don't, The Stylish Spellslayer, Gigi Wellplayed, The Alien Spellslayer). Also Southport Keep
+  (PH23). Tested in `UnknownEvent202611Batch2Test`.
+  - New designation, the head chef (`BecomeHeadChef`, `Player.isHeadChef`): works and passes like the monarch, with a Food
+    token at the end step.
+  - New trigger `DeclinedCost` (`Cost$ 1`): a player was offered an optional mana cost and didn't pay it, by choice or because
+    they couldn't. Covers "unless they pay" and "you may pay" costs and unpaid optional casting costs (kicker, offspring,
+    squad...); taxes on attacking or casting aren't optional costs and don't count.
+  - The `Untaps` trigger knows who untapped the permanent (`ValidPlayer$`, `OutsideOwnUntapStep$`).
+  - Guilds: `Pledge` can switch to the guild of a card's colors (`GuildOf$`, `RememberLeavers$`); the guild is the same one
+    Guildmark pledges to, and it's now kept in game snapshots.
+  - `ActivateAbility` with `AbilityCost$` activates that ability of each matching permanent without paying again (The Kinnan
+    Hirer: the cost was paid once, for all of them).
+  - Also: `Produced$ Special HybridSymbolOn_` (mana cost and text box), `Spell.RainbowManaSpent`, `hasNewCreatureType_`,
+    `Count$CreatureTypesAmong_`, Play's `AnySupportedCard$ Colors:`, Blight's `RememberBlighted$`, `NonLegendary$` for tokens
+    copied by name, counters don't/style/transformation, artifact type Nail.
+  - AI: doesn't counter its own spells for The Countess, and never removes its own counters for Ham Sandwich.
+
 - **Unknown Event, November 2026** (UNK), 12 of the 30 new cards: Red Smothering Tithe, Throw Shade, Proud Parent, The No
   Mana Bard, The Radioactive Gravymaker, Shroomsday, Raccoon, The Urza Finder, Critter, The Queen of Wolves (Partner - King
   and Queen), The Sabertooth Wizard and Strixhaven Film Student // Cut. Also Feldon's Candy Cane (HHO). Tested in

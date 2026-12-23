@@ -1,0 +1,24 @@
+Name:The Roaming Guild Pack
+ManaCost:2
+Types:Legendary Creature Human
+PT:2/2
+S:Mode$ Continuous | Affected$ Card.Self | CharacteristicDefining$ True | SetColor$ All | Description$ CARDNAME is all colors.
+T:Mode$ SpellCast | ValidCard$ Card.numColorsEQ2 | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigJoin | TriggerDescription$ Whenever you cast a spell that's exactly two colors, you may join that Ravnican guild. If you leave another guild this way, put two +1/+1 counters on CARDNAME.
+SVar:TrigJoin:DB$ Pledge | Defined$ You | GuildOf$ TriggeredCardLKICopy | RememberLeavers$ True | SubAbility$ DBPutCounter
+SVar:DBPutCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | ConditionCheckSVar$ Left | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Left:Count$RememberedSize
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigWhite | TriggerDescription$ At the beginning of your upkeep, you gain 2 life if you're in a white guild. Draw a card if you're in a blue guild. Each opponent loses 2 life if you're in a black guild. Create a 1/1 red Goblin creature token if you're in a red guild. You may play an additional land this turn if you're in a green guild.
+SVar:TrigWhite:DB$ GainLife | LifeAmount$ 2 | ConditionCheckSVar$ InWhite | ConditionSVarCompare$ GE1 | SubAbility$ DBBlue
+SVar:DBBlue:DB$ Draw | ConditionCheckSVar$ InBlue | ConditionSVarCompare$ GE1 | SubAbility$ DBBlack
+SVar:DBBlack:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2 | ConditionCheckSVar$ InBlack | ConditionSVarCompare$ GE1 | SubAbility$ DBRed
+SVar:DBRed:DB$ Token | TokenScript$ r_1_1_goblin | ConditionCheckSVar$ InRed | ConditionSVarCompare$ GE1 | SubAbility$ DBGreen
+SVar:DBGreen:DB$ Effect | StaticAbilities$ Exploration | ConditionCheckSVar$ InGreen | ConditionSVarCompare$ GE1
+SVar:Exploration:Mode$ Continuous | Affected$ You | AdjustLandPlays$ 1 | Description$ You may play an additional land this turn.
+SVar:InWhite:PlayerCountPropertyYou$HasPropertyinGuildOfwhite
+SVar:InBlue:PlayerCountPropertyYou$HasPropertyinGuildOfblue
+SVar:InBlack:PlayerCountPropertyYou$HasPropertyinGuildOfblack
+SVar:InRed:PlayerCountPropertyYou$HasPropertyinGuildOfred
+SVar:InGreen:PlayerCountPropertyYou$HasPropertyinGuildOfgreen
+DeckHas:Ability$Counters|LifeGain|Token & Type$Goblin
+Oracle:The Roaming Guild Pack is all colors.\nWhenever you cast a spell that's exactly two colors, you may join that Ravnican guild. If you leave another guild this way, put two +1/+1 counters on The Roaming Guild Pack.\nAt the beginning of your upkeep you gain 2 life if you're in a white guild. Draw a card if you're in a blue guild. Each opponent loses 2 life if you're in a black guild. Create a 1/1 red Goblin creature token if you're in a red guild. You may play an additional land this turn if you're in a green guild.

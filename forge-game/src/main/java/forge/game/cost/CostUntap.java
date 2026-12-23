@@ -87,7 +87,7 @@ public class CostUntap extends CostPart {
     public boolean payAsDecided(Player ai, PaymentDecision decision, SpellAbility ability, final boolean effect) {
         final Card c = ability.getHostCard();
         // Recheck at payment time (as CostTap does): an untapped source has nothing to untap, and the cost is not paid
-        if (!canPay(ability, ai, effect) || !c.untap()) {
+        if (!canPay(ability, ai, effect) || !c.untap(null, ai)) {
             return false;
         }
         final Map<AbilityKey, Object> runParams = AbilityKey.newMap();

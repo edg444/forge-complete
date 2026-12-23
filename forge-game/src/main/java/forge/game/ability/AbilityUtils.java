@@ -35,6 +35,7 @@ import forge.game.player.PlayerPredicates;
 import forge.game.player.RegisteredPlayer;
 import forge.game.spellability.*;
 import forge.game.trigger.Trigger;
+import forge.game.trigger.TriggerDeclinedCost;
 import forge.game.trigger.TriggerType;
 import forge.game.zone.CostPaymentStack;
 import forge.game.zone.ZoneType;
@@ -1543,6 +1544,9 @@ public class AbilityUtils implements IHasForgeParams {
             if (paid && !alreadyPaid && cost.hasManaCost()) {
                 game.payTax(java.util.Map.of(sa.getActivatingPlayer(), cost.getTotalMana().getCMC()), payer);
             }
+            if (!paid && !alreadyPaid) {
+                TriggerDeclinedCost.run(payer, cost);
+            }
             alreadyPaid |= paid;
         }
 
@@ -2491,6 +2495,16 @@ public class AbilityUtils implements IHasForgeParams {
         }
         // You and Ooze Army?: Count$CreatureTypesAmong <valid>. A creature with every creature type (a changeling)
         // adds none: "Don't count changelings. That would be ridiculous."
+        // The Lorwyn Lizard: Count$CreatureTypesAmong_Elf_Goblin <valid>, how many of the listed ones, "without changeling"
+        if (l[0].startsWith("CreatureTypesAmong_")) {
+            final String[] parts = l[0].split(" ", 2);
+            final CardCollection list = CardLists.getValidCards(game.getCardsIn(ZoneType.Battlefield), parts[1],
+                    player != null ? player : c.getController(), c, ctb);
+            list.removeIf(each -> each.hasKeyword(Keyword.CHANGELING));
+            final long among = Arrays.stream(parts[0].substring("CreatureTypesAmong_".length()).split("_"))
+                    .filter(type -> list.anyMatch(each -> each.getType().hasCreatureType(type))).count();
+            return doXMath((int) among, expr, c, ctb);
+        }
         if (l[0].startsWith("CreatureTypesAmong ")) {
             final Set<String> types = Sets.newHashSet();
             for (final Card each : CardLists.getValidCards(game.getCardsIn(ZoneType.Battlefield),

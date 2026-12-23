@@ -15,6 +15,7 @@ import com.google.common.collect.Lists;
 import forge.StaticData;
 import forge.card.CardRarity;
 import forge.card.CardRulesPredicates;
+import forge.card.CardType;
 import forge.card.CardStateName;
 import forge.game.Game;
 import forge.game.ability.AbilityUtils;
@@ -292,6 +293,9 @@ public class CopyPermanentEffect extends TokenEffectBase {
             String name = TextUtil.fastReplace(TextUtil.fastReplace(original.getName(), ",", ""), " ", "_").toLowerCase();
             String set = sa.getOriginalHost().getSetCode();
             copy.getCurrentState().setRarity(CardRarity.Token);
+            if (sa.hasParam("NonLegendary")) {
+                copy.getCurrentState().removeType(CardType.Supertype.Legendary);
+            }
             copy.getCurrentState().setSetCode(set);
             copy.getCurrentState().setImageKey(StaticData.instance().getOtherImageKey(name, set));
         } else {

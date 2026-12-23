@@ -1,0 +1,11 @@
+Name:The Lorwyn Lizard
+ManaCost:2 G
+Types:Legendary Creature Kithkin Lizard Druid
+PT:2/2
+T:Mode$ SpellCast | ValidCard$ Creature.hasNewCreatureType_Elemental_Elf_Faerie_Giant_Goblin_Kithkin_Merfolk_Treefolk | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you cast a creature spell with a Lorwyn creature type you don't already control, draw a card. (The Lorwyn creature types are Elemental, Elf, Faerie, Giant, Goblin, Kithkin, Merfolk, and Treefolk.)
+SVar:TrigDraw:DB$ Draw
+A:AB$ Mana | Cost$ T | Produced$ Any | Amount$ X | SubAbility$ DBAllEight | SpellDescription$ Add X mana of any one color, where X is the number of different Lorwyn creature types among creatures you control without changeling. If you control all eight, add an additional {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}.
+SVar:DBAllEight:DB$ Mana | Produced$ W W U U B B R R G G | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ8
+SVar:X:Count$CreatureTypesAmong_Elemental_Elf_Faerie_Giant_Goblin_Kithkin_Merfolk_Treefolk Creature.YouCtrl
+DeckHints:Type$Elemental|Elf|Faerie|Giant|Goblin|Kithkin|Merfolk|Treefolk
+Oracle:Whenever you cast a creature spell with a Lorwyn creature type you don't already control, draw a card. (The Lorwyn creature types are Elemental, Elf, Faerie, Giant, Goblin, Kithkin, Merfolk, and Treefolk.)\n{T}: Add X mana of any one color, where X is the number of different Lorwyn creature types among creatures you control without changeling. If you control all eight, add an additional {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}.

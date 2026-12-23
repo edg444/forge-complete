@@ -432,6 +432,7 @@ public class WrappedAbility extends Ability {
                 if (decider.getGame().getJudge() != null) {
                     decider.getGame().getJudge().checkDeclined(decider, this, getHostCard().getName());
                 }
+                TriggerDeclinedCost.run(decider, sa.getPayCosts());
                 return;
             }
         }

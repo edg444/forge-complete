@@ -273,6 +273,7 @@ public class Player extends GameEntity implements Comparable<Player> {
     private DetachedCardEffect commanderEffect = null;
 
     private Card monarchEffect;
+    private Card headChefEffect;
     private Card initiativeEffect;
     private Card blessingEffect;
     private Card enduringStoryEffect;
@@ -3947,12 +3948,14 @@ public class Player extends GameEntity implements Comparable<Player> {
     public void copyEffectCardsToSnapshot(Player toPlayer, Function<Card, Card> mapper) {
         toPlayer.keywordEffect = mapEffectCard(keywordEffect, mapper);
         toPlayer.monarchEffect = mapEffectCard(monarchEffect, mapper);
+        toPlayer.headChefEffect = mapEffectCard(headChefEffect, mapper);
         toPlayer.initiativeEffect = mapEffectCard(initiativeEffect, mapper);
         toPlayer.blessingEffect = mapEffectCard(blessingEffect, mapper);
         toPlayer.enduringStoryEffect = mapEffectCard(enduringStoryEffect, mapper);
         toPlayer.contraptionSprocketEffect = mapEffectCard(contraptionSprocketEffect, mapper);
         toPlayer.radiationEffect = mapEffectCard(radiationEffect, mapper);
         toPlayer.speedEffect = mapEffectCard(speedEffect, mapper);
+        toPlayer.guild = guild;
     }
 
     private static Card mapEffectCard(Card effect, Function<Card, Card> mapper) {
@@ -4804,6 +4807,48 @@ public class Player extends GameEntity implements Comparable<Player> {
     }
     public boolean canBecomeMonarch() {
         return !StaticAbilityCantBecomeMonarch.anyCantBecomeMonarch(this);
+    }
+
+    public boolean isHeadChef() {
+        return equals(game.getHeadChef());
+    }
+
+    public String getHeadChefSet() {
+        return headChefEffect != null ? headChefEffect.getSetCode() : null;
+    }
+
+    public void createHeadChefEffect(final String set) {
+        final PlayerZone com = getZone(ZoneType.Command);
+        if (headChefEffect == null) {
+            headChefEffect = new Card(game.nextCardId(), null, game);
+            headChefEffect.setOwner(this);
+            headChefEffect.setGamePieceType(GamePieceType.EFFECT);
+            headChefEffect.setImageKey(StaticData.instance().getOtherImageKey("head_chef", set));
+            headChefEffect.setSetCode(set);
+            headChefEffect.setName("The Head Chef");
+
+            final Trigger food = TriggerHandler.parseTrigger("Mode$ Phase | Phase$ End of Turn | TriggerZones$ Command | "
+                    + "ValidPlayer$ You | TriggerDescription$ At the beginning of your end step, create a Food token.", headChefEffect, true);
+            food.setOverridingAbility(AbilityFactory.getAbility("DB$ Token | TokenScript$ c_a_food_sac", headChefEffect));
+            headChefEffect.addTrigger(food);
+
+            final Trigger damage = TriggerHandler.parseTrigger("Mode$ DamageDone | ValidSource$ Creature | ValidTarget$ You | "
+                    + "CombatDamage$ True | TriggerZones$ Command | TriggerDescription$ Whenever a creature deals combat damage to you, "
+                    + "its controller becomes the head chef.", headChefEffect, true);
+            damage.setOverridingAbility(AbilityFactory.getAbility("DB$ BecomeHeadChef | Defined$ TriggeredSourceController", headChefEffect));
+            headChefEffect.addTrigger(damage);
+            headChefEffect.updateStateForView();
+        }
+        com.add(headChefEffect);
+        this.updateZoneForView(com);
+    }
+
+    public void removeHeadChefEffect() {
+        if (headChefEffect != null) {
+            final PlayerZone com = getZone(ZoneType.Command);
+            com.remove(headChefEffect);
+            this.updateZoneForView(com);
+        }
     }
 
     public String getInitiativeSet() {

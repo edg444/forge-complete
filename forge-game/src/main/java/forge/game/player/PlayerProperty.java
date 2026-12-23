@@ -121,6 +121,16 @@ public class PlayerProperty {
             if (!player.isMonarch()) {
                 return false;
             }
+        } else if (property.equals("isHeadChef")) {
+            if (!player.isHeadChef()) {
+                return false;
+            }
+        } else if (property.startsWith("inGuildOf")) {
+            // The Roaming Guild Pack: "if you're in a white guild"
+            if (player.getGuild() == null || !forge.game.ability.effects.PledgeEffect.GUILDS.get(player.getGuild())
+                    .contains(property.substring("inGuildOf".length()))) {
+                return false;
+            }
         } else if (property.equals("hasInitiative")) {
             if (!player.hasInitiative()) {
                 return false;

@@ -268,6 +268,13 @@ public class CounterAi extends SpellAbilityAi {
     protected AiAbilityDecision doTriggerNoCost(Player ai, SpellAbility sa, boolean mandatory) {
         final Game game = ai.getGame();
 
+        // The Countess of Counterspells: "you may counter it", its own spell
+        if (!mandatory && !sa.usesTargeting() && "TriggeredSpellAbility".equals(sa.getParam("Defined"))
+                && AbilityUtils.getDefinedSpellAbilities(sa.getHostCard(), "TriggeredSpellAbility", sa).stream()
+                        .allMatch(s -> ai.equals(s.getActivatingPlayer()))) {
+            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
+
         if (sa.usesTargeting()) {
             if (game.getStack().isEmpty()) {
                 return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);

@@ -1,0 +1,13 @@
+Name:Ham Sandwich
+ManaCost:5
+Types:Artifact Food
+A:AB$ Mana | Cost$ T | Produced$ Any | SubAbility$ DBDamage | SpellDescription$ Add one mana of any color. This artifact deals 1 damage to each opponent. You may remove a counter from a permanent you control.
+SVar:DBDamage:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1 | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveCounter | Choices$ Permanent.YouCtrl+HasCounters | CounterType$ Any | CounterNum$ 1 | Optional$ True
+T:Mode$ Untaps | ValidCard$ Permanent.nonFood+Other | ValidPlayer$ You | OutsideOwnUntapStep$ True | TriggerZones$ Battlefield | Execute$ TrigUntap | TriggerDescription$ Whenever you untap another non-Food permanent outside of your untap step, mill one or more cards, or one or more creatures you control enter, untap this artifact.
+T:Mode$ MilledOnce | ValidPlayer$ You | ValidCard$ Card | TriggerZones$ Battlefield | Execute$ TrigUntap | Secondary$ True | TriggerDescription$ Whenever you untap another non-Food permanent outside of your untap step, mill one or more cards, or one or more creatures you control enter, untap this artifact.
+T:Mode$ ChangesZoneAll | ValidCards$ Creature.YouCtrl | Destination$ Battlefield | TriggerZones$ Battlefield | Execute$ TrigUntap | Secondary$ True | TriggerDescription$ Whenever you untap another non-Food permanent outside of your untap step, mill one or more cards, or one or more creatures you control enter, untap this artifact.
+SVar:TrigUntap:DB$ Untap | Defined$ Self
+A:AB$ GainLife | Cost$ 2 T Sac<1/CARDNAME/this artifact> | LifeAmount$ 3 | SpellDescription$ You gain 3 life.
+DeckHas:Ability$LifeGain|Sacrifice
+Oracle:{T}: Add one mana of any color. This artifact deals 1 damage to each opponent. You may remove a counter from a permanent you control.\nWhenever you untap another non-Food permanent outside of your untap step, mill one or more cards, or one or more creatures you control enter, untap this artifact.\n{2}{T}, Sacrifice this artifact: You gain 3 life.

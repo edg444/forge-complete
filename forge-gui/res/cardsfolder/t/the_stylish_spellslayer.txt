@@ -1,0 +1,11 @@
+Name:The Stylish Spellslayer
+ManaCost:4 Z
+Colors:white,blue,black,red,green
+Types:Legendary Creature Demon Assassin Performer
+PT:4/4
+S:Mode$ Continuous | Affected$ Creature.Other+YouCtrl | AddPower$ AffectedX | AddToughness$ AffectedX | Description$ Each other creature you control gets +1/+1 for each differently named counter on it plus another +1/+1 for each color it is.
+SVar:AffectedX:Count$DifferentCounterKinds_Card.Self/Plus.AffectedY
+SVar:AffectedY:Count$CardNumColors
+A:AB$ PutCounter | Cost$ 1 Z | ValidTgts$ Creature | AITgts$ Creature.YouCtrl+Other+counters_EQ0_STYLE | CounterType$ STYLE | CounterNum$ 1 | SpellDescription$ Put a style counter on target creature.
+DeckHas:Ability$Counters
+Oracle:({Z} is rainbow mana, one mana from any source that could add two or more colors of mana. This card is all colors.)\nEach other creature you control gets +1/+1 for each differently named counter on it plus another +1/+1 for each color it is.\n{1}{Z}: Put a style counter on target creature.

@@ -1,0 +1,7 @@
+Name:Southport Keep
+ManaCost:no cost
+Types:Legendary Land
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Mana | Cost$ T | Produced$ Special HybridSymbolOn_Valid Permanent.YouCtrl | PrecostDesc$ Hybrid Work — | SpellDescription$ Choose a hybrid symbol on a permanent you control. Add one mana of each of its colors.
+A:AB$ Animate | Cost$ 5 | PrecostDesc$ Mitzy's Might — | Defined$ Self | Power$ 4 | Toughness$ 4 | Types$ Creature,Dragon | RemoveCreatureTypes$ True | Colors$ Red | OverwriteColors$ True | Keywords$ Flying & Vigilance | SpellDescription$ CARDNAME becomes a 4/4 red Dragon creature with flying and vigilance until end of turn. It's still a land.
+Oracle:{T}: Add {C}.\nHybrid Work — {T}: Choose a hybrid symbol on a permanent you control. Add one mana of each of its colors.\nMitzy's Might — {5}: Southport Keep becomes a 4/4 red Dragon creature with flying and vigilance until end of turn. It's still a land.

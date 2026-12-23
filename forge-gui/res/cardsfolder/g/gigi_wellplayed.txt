@@ -1,0 +1,11 @@
+Name:Gigi Wellplayed
+ManaCost:4 Z
+Colors:white,blue,black,red,green
+Types:Legendary Creature Human Performer
+PT:3/4
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFlip | TriggerDescription$ At the beginning of combat on your turn, flip a coin until you lose a flip.
+SVar:TrigFlip:DB$ FlipCoin | FlipUntilYouLose$ True
+T:Mode$ FlippedCoin | ValidPlayer$ Player | ValidResult$ Win | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever a player wins a coin flip, create a Treasure token.
+SVar:TrigToken:DB$ Token | TokenScript$ c_a_treasure_sac
+DeckHas:Ability$Token|Sacrifice & Type$Treasure|Artifact
+Oracle:({Z} is rainbow mana, one mana from any source that could add two or more colors of mana. This card is all colors.)\nAt the beginning of combat on your turn, flip a coin until you lose a flip.\nWhenever a player wins a coin flip, create a Treasure token.

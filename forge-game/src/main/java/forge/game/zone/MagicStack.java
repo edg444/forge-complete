@@ -43,6 +43,7 @@ import forge.game.spellability.SpellAbilityStackInstance;
 import forge.game.spellability.SpellAbilityView;
 import forge.game.spellability.TargetChoices;
 import forge.game.trigger.Trigger;
+import forge.game.trigger.TriggerDeclinedCost;
 import forge.game.trigger.TriggerType;
 import forge.util.IterableUtil;
 import forge.util.TextUtil;
@@ -420,6 +421,7 @@ public class MagicStack /* extends MyObservable */ implements Iterable<SpellAbil
                     forge.game.staticability.StaticAbilityCastAs.recordCast(sp);
                 }
                 game.getTriggerHandler().runTrigger(TriggerType.SpellCast, runParams, true);
+                TriggerDeclinedCost.runForCast(sp);
             }
 
             // Fixed commander ninjutsu: using it from the command zone counts toward the commander tax

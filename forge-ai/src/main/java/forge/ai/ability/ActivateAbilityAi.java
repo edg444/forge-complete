@@ -4,6 +4,7 @@ import forge.ai.AiAbilityDecision;
 import forge.ai.AiPlayDecision;
 import forge.ai.SpellAbilityAi;
 import forge.game.ability.AbilityUtils;
+import forge.game.ability.effects.ActivateAbilityEffect;
 import forge.game.card.Card;
 import forge.game.card.CardLists;
 import forge.game.player.Player;
@@ -18,6 +19,10 @@ public class ActivateAbilityAi extends SpellAbilityAi {
 
     @Override
     protected AiAbilityDecision checkApiLogic(Player ai, SpellAbility sa) {
+        if (sa.hasParam("AbilityCost")) {
+            return ActivateAbilityEffect.abilitiesWithCost(sa).isEmpty() ? new AiAbilityDecision(0, AiPlayDecision.MissingNeededCards)
+                    : new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
         final Card source = sa.getHostCard();
         final Player opp = ai.getStrongestOpponent();
 

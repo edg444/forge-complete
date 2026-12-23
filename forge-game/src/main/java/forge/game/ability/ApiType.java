@@ -30,6 +30,7 @@ public enum ApiType {
     Assimilate (AssimilateEffect.class),
     AssignGroup (AssignGroupEffect.class),
     Balance (BalanceEffect.class),
+    BecomeHeadChef (BecomeHeadChefEffect.class),
     BecomeMonarch (BecomeMonarchEffect.class),
     BecomesBlocked (BecomesBlockedEffect.class),
     BidLife (BidLifeEffect.class),

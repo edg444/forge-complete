@@ -494,7 +494,7 @@ public class CostAdjustment {
             cost.decreaseShard(conv.getValue(), 1);
             if (!test) {
                 sa.addUntappedForConvoke(c);
-                c.untap();
+                c.untap(null, payer);
             }
         }
     }

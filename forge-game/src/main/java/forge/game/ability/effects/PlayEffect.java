@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import forge.card.CardDb;
 import forge.card.CardStateName;
+import forge.card.ColorSet;
 import forge.card.GamePieceType;
 import forge.item.PaperCardPredicates;
 import forge.util.*;
@@ -144,6 +145,11 @@ public class PlayEffect extends SpellAbilityEffect {
                 final String type = valid.substring(5);
                 StaticData.instance().ensureAllCardsLoaded();
                 cards = cardDb.streamUniqueCards().filter(pc -> pc.getRules().getType().hasStringType(type));
+            } else if (valid.startsWith("Colors:")) {
+                // The King of Grixis: "Colors:blue_black_red" - every card that's exactly those colors
+                final byte mask = ColorSet.fromNames(valid.substring(7).split("_")).getColor();
+                StaticData.instance().ensureAllCardsLoaded();
+                cards = cardDb.streamUniqueCards().filter(pc -> pc.getRules().getColor().getColor() == mask);
             } else {
                 //Could just return a stream of all cards, but that should probably be a specific option rather than a fallback.
                 //Could also just leave it null but there's currently nothing else that can happen that case.

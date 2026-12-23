@@ -1,0 +1,10 @@
+Name:The Rhystic Friends
+ManaCost:2 U
+Types:Legendary Creature Human Wizard
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigStudies | TriggerDescription$ When CARDNAME enter, each player creates a Rhystic Study token. (C'mon, you know what it does.)
+SVar:TrigStudies:DB$ CopyPermanent | DefinedName$ Rhystic Study | Controller$ Player
+T:Mode$ DeclinedCost | Cost$ 1 | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigPutCounter | TriggerDescription$ Whenever a player doesn't pay the 1, put a +1/+1 counter on CARDNAME. (This will trigger for any optional cost of {1}, not only Rhystic Study.)
+SVar:TrigPutCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+DeckHas:Ability$Token|Counters
+Oracle:When The Rhystic Friends enter, each player creates a Rhystic Study token. (C'mon, you know what it does.)\nWhenever a player doesn't pay the 1, put a +1/+1 counter on The Rhystic Friends (This will trigger for any optional cost of {1}, not only Rhystic Study.)

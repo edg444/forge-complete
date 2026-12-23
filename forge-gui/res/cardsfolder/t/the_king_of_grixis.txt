@@ -1,0 +1,13 @@
+Name:The King of Grixis
+ManaCost:3 U B R
+Types:Legendary Creature Human Noble
+PT:7/7
+S:Mode$ Continuous | Affected$ Creature.attacking+YouCtrl | AddKeyword$ Deathtouch | Description$ Attacking creatures you control have deathtouch.
+T:Mode$ DamageDoneOnce | CombatDamage$ True | ValidSource$ Creature.Other+YouCtrl | ValidTarget$ Player | TriggerZones$ Battlefield | Execute$ TrigSacrifice | TriggerDescription$ Whenever one or more other creatures you control deal combat damage to a player, sacrifice one of them. You may cast a Grixis spell from your hand without paying its mana cost. If you don't, choose a random Grixis card and create a copy of it. You may cast the copy without paying its mana cost. (A Grixis spell is exactly blue, black, and red.)
+SVar:TrigSacrifice:DB$ Sacrifice | SacValid$ Creature.TriggeredSources+Other | SacMessage$ creature that dealt combat damage | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Valid$ Card.nonLand+YouOwn | ValidSA$ Spell.numColorsEQ3+Blue+Black+Red | ValidZone$ Hand | WithoutManaCost$ True | Amount$ 1 | Controller$ You | Optional$ True | RememberPlayed$ True | SubAbility$ DBRandom
+SVar:DBRandom:DB$ Play | AnySupportedCard$ Colors:blue_black_red | RandomCopied$ True | RandomNum$ 1 | CopyCard$ True | WithoutManaCost$ True | ValidSA$ Spell | Optional$ True | Controller$ You | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Partner:King and Queen
+DeckHas:Ability$Sacrifice
+Oracle:Attacking creatures you control have deathtouch.\nWhenever one or more other creatures you control deal combat damage to a player, sacrifice one of them. You may cast a Grixis spell from your hand without paying its mana cost. If you don't, choose a random Grixis card and create a copy of it. You may cast the copy without paying its mana cost. (A Grixis spell is exactly blue, black, and red.)\nPartner—King and Queen (You can have two commanders if they both have this ability)

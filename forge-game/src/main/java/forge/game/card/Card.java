@@ -6020,9 +6020,10 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
     }
 
     public final boolean untap() {
-        return untap(null);
+        return untap(null, null);
     }
-    public final boolean untap(Player phase) {
+    /** @param untapper whose effect or cost untaps it, for "whenever you untap a permanent" (Ham Sandwich) */
+    public final boolean untap(Player phase, Player untapper) {
         if (!tapped) { return false; }
         if (phase != null && isExertedBy(phase)) {
             return false;
@@ -6034,7 +6035,10 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
             return false;
         }
 
-        getGame().getTriggerHandler().runTrigger(TriggerType.Untaps, AbilityKey.mapFromCard(this), false);
+        final Map<AbilityKey, Object> untapParams = AbilityKey.mapFromCard(this);
+        untapParams.put(AbilityKey.Player, untapper);
+
+        getGame().getTriggerHandler().runTrigger(TriggerType.Untaps, untapParams, false);
 
         runUntapCommands();
         setTapped(false);

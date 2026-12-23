@@ -1603,6 +1603,15 @@ public class CardProperty {
                     return false;
                 }
             }
+        } else if (property.startsWith("hasNewCreatureType_")) {
+            // The Lorwyn Lizard: one of the listed types that no permanent you control has yet
+            final CardCollectionView yours = sourceController.getCardsIn(ZoneType.Battlefield);
+            for (final String type : property.substring("hasNewCreatureType_".length()).split("_")) {
+                if (card.getType().hasCreatureType(type) && !yours.anyMatch(c -> c.getType().hasCreatureType(type))) {
+                    return true;
+                }
+            }
+            return false;
         } else if (property.startsWith("sharesCreatureTypeWith")) {
             if (property.equals("sharesCreatureTypeWith")) {
                 if (!card.sharesCreatureTypeWith(source)) {

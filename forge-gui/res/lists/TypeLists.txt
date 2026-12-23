@@ -492,6 +492,7 @@ Junk
 Lander:Landers
 Map
 Mutagen
+Nail:Nails
 Note:Notes
 Powerstone:Powerstones
 Scythe:Scythes

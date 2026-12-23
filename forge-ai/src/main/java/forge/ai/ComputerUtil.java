@@ -63,6 +63,7 @@ import forge.game.staticability.StaticAbility;
 import forge.game.staticability.StaticAbilityChoosesTargets;
 import forge.game.staticability.StaticAbilityMode;
 import forge.game.trigger.Trigger;
+import forge.game.trigger.TriggerDeclinedCost;
 import forge.game.trigger.TriggerType;
 import forge.game.trigger.WrappedAbility;
 import forge.game.zone.MagicStack;
@@ -355,6 +356,7 @@ public class ComputerUtil {
     public static final boolean playNoStack(final Player ai, SpellAbility sa, final Game game, final boolean effect) {
         // TODO: We should really restrict what doesn't use the Stack
         if (!ComputerUtilCost.canPayCost(sa, ai, effect)) {
+            TriggerDeclinedCost.run(ai, sa.getPayCosts());
             return false;
         }
 
@@ -371,6 +373,7 @@ public class ComputerUtil {
             return true;
         }
 
+        TriggerDeclinedCost.run(ai, cost);
         return false;
     }
 

@@ -311,6 +311,9 @@ public class GameSnapshot {
         if (fromGame.getMonarch() != null) {
             toGame.setMonarch(findBy(toGame, fromGame.getMonarch()));
         }
+        if (fromGame.getHeadChef() != null) {
+            toGame.setHeadChef(findBy(toGame, fromGame.getHeadChef()));
+        }
         if (fromGame.getMonarchBeginTurn() != null) {
             toGame.setMonarchBeginTurn(findBy(toGame, fromGame.getMonarchBeginTurn()));
         }

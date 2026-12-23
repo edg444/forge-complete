@@ -1,0 +1,16 @@
+Name:Ms. Bumbleflower, No Longer Kind
+ManaCost:2 B R
+Types:Legendary Creature Rabbit Horror
+PT:5/1
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChef | TriggerDescription$ When NICKNAME enters, you become the head chef. (It's like the monarch but you create a Food token rather than draw a card.)
+SVar:TrigChef:DB$ BecomeHeadChef | Defined$ You
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigBlight | TriggerDescription$ Whenever you cast a spell, each opponent blights 1. The blighted creature loses flying until end of turn. If this is the second spell you've cast this turn and you're the head chef, each opponent gets a poison counter.
+SVar:TrigBlight:DB$ Blight | Defined$ Player.Opponent | Num$ 1 | RememberBlighted$ True | SubAbility$ DBGround
+SVar:DBGround:DB$ Debuff | Defined$ Remembered | Keywords$ Flying | SubAbility$ DBPoison
+SVar:DBPoison:DB$ Poison | Defined$ Player.Opponent | Num$ 1 | ConditionCheckSVar$ SecondAsChef | ConditionSVarCompare$ EQ2 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:SecondAsChef:TriggerObjectsCurrentCastSpells$Valid Card.YouCtrl/Times.Chef
+SVar:Chef:PlayerCountPropertyYou$HasPropertyisHeadChef
+DeckHas:Ability$Token & Type$Food
+Oracle:Menace\nWhen Ms. Bumbleflower enters, you become the head chef. (It's like the monarch but you create a Food token rather than draw a card.)\nWhenever you cast a spell, each opponent blights 1. The blighted creature loses flying until end of turn. If this is the second spell you've cast this turn and you're the head chef, each opponent gets a poison counter.
