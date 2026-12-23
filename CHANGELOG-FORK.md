@@ -491,6 +491,21 @@ off, a human plays through the prompts of phases 1 and 2).
 
 ### Unreleased
 
+### 2026-12-23, fifty-ninth deploy (desktop, Android, GitHub) - Unknown Event November 2026, Prismatic Pride; upstream merge
+
+- **Upstream merge** (18 commits, 11 conflicting files): silver-border dice rolling rewritten around static abilities
+  (`RollDiceReroll`, `RollDiceIncrement`, `RollDiceReplace` in `StaticAbilityRollDiceMod`, #13172), and optional map objects
+  in Adventure (#13460). Resolutions:
+  - `RollDiceEffect` runs upstream's dice modifications for Monitor Monitor, Clam-I-Am, Xenosquirrels and Night Shift of the
+    Living Dead; rerolls go through the fork's `rollPhysicalDie`, so Krark's Other Thumb, Wall of Fortune, Pippa and installed
+    results apply to them. The Big Idea, Goblin Bookie and Pokey work as before.
+  - The fork keeps its own Pippa, Snickering Squirrel, Socketed Sprocketer, Squirrel-Powered Scheme, Wall of Fortune and Die
+    token (the AI plays them). Upstream's `clam_I_Am.txt` would collide with the fork's `clam_i_am.txt` on Windows, so
+    its script went into the fork's file.
+  - Planar dice: ignored rolls use `IgnoreChosen` now (Probability Flux follows), and the planar die can be rerolled.
+  - AI: Clam-I-Am rerolls a 3, and Centaur of Attention keeps its biggest set of results and rerolls the others (it
+    rerolled everything). Tested in `DiceRerollMergeTest`.
+
 - **Unknown Event, November 2026, last batch** (UNK), all 30 now scripted: The Bird Pool, The Tale of Jimothy, The Charitable
   Kids, The Gaming Explainer, The Mystery Booster and The Wondrous Architect. Also Heroes of Bloomburrow (HHO). Tested in
   `UnknownEvent202611Batch3Test`.

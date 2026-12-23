@@ -1024,13 +1024,24 @@ public class PlayerControllerAi extends PlayerController {
     }
 
     @Override
-    public List<Integer> chooseDiceToReroll(List<Integer> rolls) {
-        //TODO create AI logic for this
-        return new ArrayList<>();
+    public List<RollDiceEffect.DieRollResult> chooseDiceToReroll(List<RollDiceEffect.DieRollResult> rolls, int min, int max) {
+        if (min > 0) {
+            return Aggregates.random(rolls, min);
+        }
+        if (max == 1) {
+            // Clam-I-Am: a die that came up below average is worth another try
+            final RollDiceEffect.DieRollResult lowest = rolls.stream().filter(r -> r.getPlanarDice() == null)
+                    .min(java.util.Comparator.comparingInt(RollDiceEffect.DieRollResult::getModifiedValue)).orElse(null);
+            return lowest != null && lowest.getModifiedValue() * 2 <= lowest.getSides() ? Lists.newArrayList(lowest) : new ArrayList<>();
+        }
+        // Centaur of Attention counts matching results, so keep the biggest set and try again with the others
+        final Map<Integer, Long> counts = rolls.stream().collect(Collectors.groupingBy(RollDiceEffect.DieRollResult::getModifiedValue, Collectors.counting()));
+        final int keep = counts.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(0);
+        return rolls.stream().filter(r -> r.getModifiedValue() != keep).limit(max).collect(Collectors.toList());
     }
 
     @Override
-    public Integer chooseRollToModify(List<Integer> rolls) {
+    public RollDiceEffect.DieRollResult chooseRollToModify(List<RollDiceEffect.DieRollResult> rolls) {
         //TODO create AI logic for this
         return Aggregates.random(rolls);
     }
@@ -1045,6 +1056,13 @@ public class PlayerControllerAi extends PlayerController {
     public String chooseRollSwapValue(List<String> swapChoices, Integer currentResult, int power, int toughness) {
         //TODO create AI logic for this
         return Aggregates.random(swapChoices);
+    }
+
+    @Override
+    public StaticAbility chooseAbilityToModifyWith(List<StaticAbility> abilities, String message) {
+        // a free reroll of a low result (Clam-I-Am); the ones that cost something are left alone
+        return abilities.stream().filter(st -> st.checkMode(forge.game.staticability.StaticAbilityMode.RollDiceReroll)
+                && !st.hasParam("Cost") && st.hasParam("ValidResult")).findFirst().orElse(null);
     }
 
     /** Momir Basic and MoJhoSto: every deck is basic lands, the avatar in the command zone is the whole game. */

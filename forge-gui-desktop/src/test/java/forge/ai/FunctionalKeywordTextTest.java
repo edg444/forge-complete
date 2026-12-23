@@ -102,10 +102,10 @@ public class FunctionalKeywordTextTest extends AITest {
         Player me = game.getPlayers().get(1);
         Card squirrels = addCard("Xenosquirrels", me);
         squirrels.addCounterInternal(CounterEnumType.P1P1, 1, me, false, null, null);
-        List<Card> modifiers = RollDiceEffect.getIncrementCards(me,
-                "After you roll a die, you may remove a +1/+1 counter from Xenosquirrels. If you do, increase or decrease the result by 1.",
-                "After you roll a die, you may pay 1 life. If you do, increase or decrease the result by 1. Do this only once each turn.");
-        AssertJUnit.assertTrue(modifiers.contains(squirrels));
+        AssertJUnit.assertTrue(forge.game.staticability.StaticAbilityRollDiceMod.getDiceModAbilities(
+                forge.game.staticability.StaticAbilityMode.RollDiceIncrement, me, me,
+                RollDiceEffect.getResultsList(List.of(3), 6, me), List.of(), false).stream()
+                .anyMatch(st -> st.getHostCard().equals(squirrels)));
         AssertJUnit.assertTrue(text(squirrels), text(squirrels).contains(
                 "After you roll a die, you may remove a +1/+1 counter from this creature. If you do, increase or decrease the result by 1."));
     }

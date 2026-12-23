@@ -8,8 +8,6 @@ SVar:TrigEffect:DB$ Effect | ReplacementEffects$ FluxRoll,FluxPlanar | Duration$
 SVar:FluxRoll:Event$ RollDice | ValidPlayer$ Player | ReplaceWith$ PlusRoll | Description$ Until your next turn, if a player would roll one or more dice, instead they roll that many dice plus one and ignore one.
 SVar:PlusRoll:DB$ ReplaceEffect | VarName$ Number | VarValue$ ReplaceCount$Number/Plus.1 | SubAbility$ IgnoreRoll
 SVar:IgnoreRoll:DB$ ReplaceEffect | VarName$ IgnoreChosen | VarType$ Map | VarKey$ ReplacedAffected | VarValue$ 1
-SVar:FluxPlanar:Event$ RollPlanarDice | ValidPlayer$ Player | ReplaceWith$ PlusPlanar | Secondary$ True | Description$ Until your next turn, if a player would roll one or more dice, instead they roll that many dice plus one and ignore one.
-SVar:PlusPlanar:DB$ ReplaceEffect | VarName$ Number | VarValue$ ReplaceCount$Number/Plus.1 | SubAbility$ IgnorePlanar
-SVar:IgnorePlanar:DB$ ReplaceEffect | VarName$ Ignore | VarValue$ ReplaceCount$Ignore/Plus.1
+SVar:FluxPlanar:Event$ RollPlanarDice | ValidPlayer$ Player | ReplaceWith$ PlusRoll | Secondary$ True | Description$ Until your next turn, if a player would roll one or more dice, instead they roll that many dice plus one and ignore one.
 SVar:PWAway:DB$ Planeswalk
 Oracle:Until your next turn, if a player would roll one or more dice, instead they roll that many dice plus one and ignore one.
